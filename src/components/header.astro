@@ -1,0 +1,43 @@
+---
+import { Search } from '@lucide/astro';
+import NosLogo from '@/assets/nos-logo.svg';
+import Button from '@/components/button.astro';
+
+const base = import.meta.env.BASE_URL;
+const isRoles = Astro.url.pathname.startsWith(`${base}roles/`);
+---
+
+<header class="@container sticky top-0 z-30 border-b-2 border-[#2A2E30] bg-[#101010]">
+  <nav aria-label="サイト" class="mx-auto flex max-w-280 items-center gap-x-4 gap-y-3 px-5 py-3">
+    <a
+      href={base}
+      class="flex flex-none items-center gap-2.5 font-bold transition-colors hover:text-hover"
+    >
+      <NosLogo class="h-7 w-auto" />
+      <span class="@max-[520px]:hidden">公式Wiki</span>
+    </a>
+
+    <form role="search" action={`${base}search/`} class="min-w-0 flex-[1_1_260px]">
+      <label for="header-q" class="sr-only">役職をさがす</label>
+      <div
+        class="panel-sheen flex h-14 transition-colors items-center gap-1.5 rounded-lg border-5 border-[#5A6163] pr-1.5 outline-2 outline-[#080C10] focus-within:border-hover"
+      >
+        <input
+          id="header-q"
+          name="q"
+          type="search"
+          placeholder="今日は闇鍋の気分？"
+          autocomplete="off"
+          class="h-full min-w-0 flex-1 bg-transparent pr-1 pl-4.5 font-bold text-ellipsis text-[#F2F2F2] placeholder:truncate placeholder:font-medium placeholder:text-[#A6ABAD] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+        />
+        <Button type="submit" aria-label="検索" class="size-10">
+          <Search size={22} stroke-width={3} aria-hidden="true" />
+        </Button>
+      </div>
+    </form>
+
+    <Button href={`${base}roles/`} aria-current={isRoles ? 'page' : undefined} class="min-h-11 px-4 py-1">
+      役職一覧
+    </Button>
+  </nav>
+</header>

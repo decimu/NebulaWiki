@@ -1,1 +1,52 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-jp);
+  --font-redhat: var(--font-red-hat-display);
+}
+
+@theme {
+  --color-hover: #29ebc6;
+
+  /* 陣営色 */
+  --color-crewmate: #8cffff;
+  --color-impostor: #ff5a5a;
+  --color-neutral: #ffc93c;
+  --color-modifier: #c9c3e6;
+  --color-ghost: #b79cff;
+}
+
+:root {
+  /* Background_Inner.png の光沢 */
+  --panel-sheen: linear-gradient(162deg, #181818 0 28%, #121212 28% 33%, #181818 33% 71%, #141414 71% 78%, #181818 78%);
+}
+
+@utility panel-sheen {
+  background-image: var(--panel-sheen);
+}
+
+/* tint-crewmate, tint-[#6c32a0] */
+@utility tint-* {
+  --tint: --value(--color-*, [color]);
+}
+
+/* 役職一覧の陣営パネル */
+@utility panel-tint-top {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--tint) 22%, transparent) 0, color-mix(in srgb, var(--tint) 6%, transparent) 72px, transparent 150px),
+    var(--panel-sheen);
+}
+
+/* トップの陣営ボタン */
+@utility panel-tint-left {
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--tint) 18%, transparent) 0, transparent 220px),
+    var(--panel-sheen);
+}
+
+/* Background_Frame.png の金属枠 */
+@utility frame {
+  border: 5px solid #5a6163;
+  outline: 2px solid #080c10;
+  border-radius: 8px;
+}

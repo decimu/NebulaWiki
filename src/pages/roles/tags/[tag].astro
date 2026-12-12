@@ -1,0 +1,15 @@
+---
+import Layout from '@/layouts/index.astro';
+import RoleList from '@/components/role-list.astro';
+import { tags } from '@/data/meta';
+
+export function getStaticPaths() {
+  return tags.map((tag) => ({ params: { tag: tag.key }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+---
+
+<Layout title={`タグ「${tag.label}」の役職`} description={`ゲーム内タグ「${tag.label}」が付いている役職の一覧です。${tag.desc}`}>
+  <RoleList tag={tag} />
+</Layout>

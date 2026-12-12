@@ -1,6 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-
+import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
@@ -8,6 +7,31 @@ export default defineConfig({
   site: 'https://dolly1016.github.io',
   base: '/NebulaWiki/',
   trailingSlash: 'always',
+
+  fonts: [
+    {
+      name: 'Noto Sans JP',
+      cssVariable: '--font-noto-sans-jp',
+      provider: fontProviders.google(),
+      weights: ['500', '700', '900'],
+      styles: ['normal'],
+      subsets: ['japanese', 'latin'],
+      formats: ['woff2'],
+      fallbacks: ['sans-serif'],
+      // 和文の字幅で計算されて Arial が倍近くになるので切る
+      optimizedFallbacks: false,
+    },
+    {
+      name: 'Red Hat Display',
+      cssVariable: '--font-red-hat-display',
+      provider: fontProviders.google(),
+      weights: ['600'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      formats: ['woff2'],
+      fallbacks: ['sans-serif'],
+    },
+  ],
 
   server: {
     host: '127.0.0.1',

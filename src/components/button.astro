@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+// href があれば <a>、なければ <button>
+type Props = HTMLAttributes<'a'> & HTMLAttributes<'button'>;
+
+const { href, class: className, type = 'button', ...rest } = Astro.props;
+
+const classes = [
+  'inline-flex flex-none items-center justify-center gap-2 rounded-lg border-3 border-[#F2F2F2] bg-[#101010] font-bold text-[#F2F2F2]',
+  'transition-colors hover:border-hover hover:text-hover',
+  'active:border-[#2CB59C] active:bg-[#2CB59C] active:text-[#101010]',
+  'aria-[current=page]:border-[#2CB59C] aria-[current=page]:bg-[#2CB59C] aria-[current=page]:text-[#101010]',
+  'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover',
+  className,
+];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

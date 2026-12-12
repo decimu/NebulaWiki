@@ -1,0 +1,84 @@
+---
+import roleIcons from '@/assets/roleicons.webp';
+import { roleHref, tagByKey, type Role } from '@/data/meta';
+
+interface Props {
+  role: Role;
+  detail?: boolean;
+  win?: string;
+}
+
+const { role, detail = false, win = '' } = Astro.props;
+
+// roleicons.webp は 120px 間隔のスプライト
+const scale = 64 / 120;
+const iconStyle = [
+  `background-image: url(${roleIcons.src})`,
+  `background-size: ${roleIcons.width * scale}px ${roleIcons.height * scale}px`,
+  `background-position: -${role.ix * scale}px -${role.iy * scale}px`,
+].join(';');
+
+// 役職色のままだと暗いので白に寄せる
+const lighten = (hex: string, t: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const m = (v: number) => Math.round(v + (255 - v) * t);
+  return `rgb(${m((n >> 16) & 255)} ${m((n >> 8) & 255)} ${m(n & 255)})`;
+};
+
+const roleTags = detail ? role.tags.map(tagByKey).filter((t) => t !== undefined) : [];
+const cardId = `card-${role.id.replace('/', '-')}`;
+---
+
+<a
+  href={roleHref(role)}
+  aria-describedby={cardId}
+  data-pop
+  class="group relative flex flex-col items-center gap-1.5 rounded-lg border-3 border-transparent px-1 pt-2.5 pb-2 text-center leading-[1.35] font-bold text-[#F2F2F2] [line-break:strict] transition-colors hover:border-hover hover:text-hover focus-visible:border-hover focus-visible:outline-none @max-[520px]:px-0.5 @max-[520px]:pt-2 @max-[520px]:pb-1.5"
+>
+  <span aria-hidden="true" class="block size-16 flex-none bg-no-repeat" style={iconStyle}></span>
+  <span class={role.jp.length >= 7 ? 'text-[12.5px]' : 'text-sm'}>{role.jp}</span>
+
+  {
+    roleTags.length > 0 && (
+      <span aria-hidden="true" class="absolute top-1 right-1 flex flex-col gap-0.5">
+        {roleTags.map((t) => (
+          <img src={t.icon.src} alt="" width="22" height="22" class="block" />
+        ))}
+      </span>
+    )
+  }
+
+  <span
+    id={cardId}
+    role="tooltip"
+    data-pop-card="above"
+    class="pointer-events-none invisible absolute bottom-full left-1/2 z-20 w-75 translate-x-[calc(-50%+var(--pop-shift,0px))] pb-2 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2 data-below:pb-0"
+  >
+    <span class="block rounded-lg border-3 border-[#5A6163] bg-[#181818] px-3.5 pt-3 pb-3.5 text-sm leading-[1.7] font-medium text-[#F2F2F2] outline-2 outline-[#080C10]">
+      <b class="block text-[17px] leading-[1.4] font-black">
+        {role.jp}<span class="ml-2 font-redhat text-[13px] font-semibold text-[#A6ABAD]">{role.en}</span>
+      </b>
+      {role.bl && <span class="mt-1.5 block text-[15px] font-black" style={`color: ${lighten(role.c, 0.45)}`}>{role.bl}</span>}
+      <span class="mt-1 block text-[#C9CCCE]">{role.doc}</span>
+      {
+        roleTags.length > 0 && (
+          <span class="mt-2 flex flex-wrap gap-x-3.5 gap-y-1">
+            {roleTags.map((t) => (
+              <span class="inline-flex items-center gap-1 font-bold">
+                <img src={t.icon.src} alt="" width="22" height="22" class="block" />
+                {t.label}
+              </span>
+            ))}
+          </span>
+        )
+      }
+      {
+        win && (
+          <span class="mt-2 block border-t-2 border-[#2A2E30] pt-2 whitespace-pre-line text-[#C9CCCE]">
+            <b class="text-[#F2F2F2]">勝利条件</b>　{win}
+          </span>
+        )
+      }
+    </span>
+  </span>
+</a>

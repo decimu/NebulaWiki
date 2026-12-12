@@ -1,0 +1,31 @@
+// [data-pop-card] が画面外やヘッダーの裏に出ないようにずらす
+const MARGIN = 8;
+
+function place(trigger: Element) {
+  const card = trigger.querySelector<HTMLElement>('[data-pop-card]');
+  if (!card) return;
+
+  card.style.setProperty('--pop-shift', '0px');
+  card.removeAttribute('data-below');
+
+  let rect = card.getBoundingClientRect();
+  const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+  if (card.dataset.popCard === 'above' && rect.top < headerBottom + MARGIN) {
+    card.setAttribute('data-below', '');
+    rect = card.getBoundingClientRect();
+  }
+
+  const viewportWidth = document.documentElement.clientWidth;
+  let shift = 0;
+  if (rect.left < MARGIN) shift = MARGIN - rect.left;
+  else if (rect.right > viewportWidth - MARGIN) shift = viewportWidth - MARGIN - rect.right;
+  card.style.setProperty('--pop-shift', `${shift}px`);
+}
+
+function onEnter(event: Event) {
+  const trigger = event.target instanceof Element ? event.target.closest('[data-pop]') : null;
+  if (trigger) place(trigger);
+}
+
+document.addEventListener('pointerover', onEnter);
+document.addEventListener('focusin', onEnter);

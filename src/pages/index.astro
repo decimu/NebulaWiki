@@ -1,7 +1,131 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '@/layouts/index.astro';
+import Button from '@/components/button.astro';
+import RoleTile from '@/components/role-tile.astro';
+import nebula from '@/assets/nebula.png';
+import { factionHref, factions as factionList, roles, tagHref, tags as tagList } from '@/data/meta';
+
+const base = import.meta.env.BASE_URL;
+const github = 'https://github.com/Dolly1016/Nebula';
+const discord = 'https://discord.gg/kHNZD4pq9E';
+
+const factions = factionList.map((f) => ({ ...f, count: roles.filter((r) => r.f === f.key).length }));
+const tags = tagList.map((t) => ({ ...t, count: roles.filter((r) => r.tags.includes(t.key)).length }));
+const beginners = roles.filter((r) => r.tags.includes('beginner'));
+const tagBeginner = tagList[0].icon;
+
+const sectionTitle = 'm-0 text-2xl leading-normal font-black';
+const textLink = 'underline transition-colors hover:text-hover';
 ---
 
 <Layout>
-	<h1>Nebula on the Ship 公式Wiki</h1>
+  <main class="@container mx-auto max-w-280 px-5 pt-7 pb-20">
+    <div class="frame overflow-hidden bg-[#0b1418]">
+      <Image
+        src={nebula}
+        alt=""
+        widths={[640, 1120, 1600, 2240]}
+        sizes="(max-width: 1120px) 100vw, 1070px"
+        loading="eager"
+        class="block aspect-[31/10] w-full object-cover"
+      />
+    </div>
+
+    <div class="mt-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+      <div class="min-w-0 flex-[1_1_520px]">
+        <h1 class="m-0 text-[clamp(28px,7vw,40px)] leading-[1.3] font-black">Nebula on the Ship 公式Wiki</h1>
+        <p class="mt-3 max-w-[40em]">
+          Nebula on the Ship（NoS）は、Among Us にさまざまな役職や新機能を追加する MOD です。このWikiでは、全 {roles.length} 役職の能力・勝利条件・立ち回りのコツをまとめています。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <Button href={`${base}roles/`} class="min-h-11 px-4 py-1">役職一覧を見る</Button>
+        <Button href={github} target="_blank" rel="noopener" class="min-h-11 px-4 py-1">NoS をダウンロード（GitHub）</Button>
+      </div>
+    </div>
+
+    <section aria-labelledby="sec-begin" class="frame panel-sheen mt-12">
+      <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 px-5 pt-4">
+        <Image src={tagBeginner} alt="" width={40} height={40} class="block" />
+        <h2 id="sec-begin" class={sectionTitle}>はじめての人に</h2>
+        <p class="m-0 flex-[1_1_320px] text-[15px] text-[#A6ABAD]">
+          ゲーム内で「初心者向け」のタグが付いている役職です。操作が簡単で、最初の数ゲームにおすすめです。
+        </p>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-1 px-3 pt-2 pb-4 @max-[520px]:grid-cols-3 @max-[520px]:gap-0.5 @max-[520px]:px-1 @max-[520px]:pt-1.5 @max-[520px]:pb-3">
+        {beginners.map((role) => <RoleTile role={role} />)}
+      </div>
+    </section>
+
+    <div class="mt-12 grid grid-cols-2 gap-8 @max-[760px]:grid-cols-1">
+      <section aria-labelledby="sec-f">
+        <h2 id="sec-f" class={sectionTitle}>陣営から探す</h2>
+        <div class="mt-3 flex flex-col gap-2.5">
+          {
+            factions.map((f) => (
+              <a
+                href={factionHref(f.key)}
+                class:list={[
+                  'frame panel-tint-left flex items-center gap-3 py-2.5 pr-4 pl-2.5 text-[#F2F2F2] transition-colors hover:border-hover focus-visible:border-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover',
+                  f.tint,
+                ]}
+              >
+                <Image src={f.emblem} alt="" width={48} height={48} class="block flex-none" />
+                <span class="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+                  <b class:list={['text-[19px] font-black', f.text]}>{f.label}</b>
+                  <span class="font-redhat text-sm font-semibold text-[#A6ABAD]">{f.en}</span>
+                </span>
+                <span class="flex-none text-[15px] text-[#A6ABAD]">{f.count}役職</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-t">
+        <h2 id="sec-t" class={sectionTitle}>ゲーム内タグから探す</h2>
+        <p class="mt-1 text-[15px] text-[#A6ABAD]">ゲームの役職設定に表示されるタグと同じものです。</p>
+        <div class="mt-2 flex flex-col gap-0.5">
+          {
+            tags.map((t) => (
+              <a
+                href={tagHref(t.key)}
+                class="flex gap-3 rounded-lg border-3 border-transparent px-3.5 py-3 text-[#F2F2F2] transition-colors hover:border-hover focus-visible:border-hover focus-visible:outline-none"
+              >
+                <Image src={t.icon} alt="" width={40} height={40} class="block flex-none" />
+                <span class="min-w-0">
+                  <span class="flex items-baseline gap-2.5">
+                    <b class="text-lg font-black">{t.label}</b>
+                    <span class="text-sm text-[#A6ABAD]">{t.count}役職</span>
+                  </span>
+                  <span class="block text-[15px] leading-[1.7] text-[#C9CCCE]">{t.desc}</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 gap-8 border-t-2 border-[#2A2E30] pt-8 @max-[760px]:grid-cols-1">
+      <section aria-labelledby="sec-inst">
+        <h2 id="sec-inst" class={sectionTitle}>遊ぶには</h2>
+        <p class="mt-2">
+          NoS は <a href={github} target="_blank" rel="noopener" class={textLink}>GitHub</a> で配布しているインストーラから、お使いの PC にインストールできます。
+        </p>
+        <p class="mt-2 text-[#C9CCCE]">PC 以外の端末（Android・iOS・Switch など）にはインストールできません。</p>
+      </section>
+
+      <section aria-labelledby="sec-link">
+        <h2 id="sec-link" class={sectionTitle}>各種リンク</h2>
+        <ul class="mt-3 flex flex-wrap gap-3">
+          <li><Button href={github} target="_blank" rel="noopener" class="min-h-11 px-4 py-1">GitHub</Button></li>
+          <li><Button href={discord} target="_blank" rel="noopener" class="min-h-11 px-4 py-1">Discord</Button></li>
+          <li><Button href="https://twitter.com/NebulaOnTheShip" target="_blank" rel="noopener" class="min-h-11 px-4 py-1">開発者の X</Button></li>
+        </ul>
+        <p class="mt-2.5 text-[15px] text-[#A6ABAD]">更新のお知らせや不具合の報告は Discord で受け付けています。</p>
+      </section>
+    </div>
+  </main>
 </Layout>

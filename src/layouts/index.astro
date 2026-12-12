@@ -1,15 +1,55 @@
 ---
-import '../styles/global.css';
+import '@/styles/global.css';
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import Header from '@/components/header.astro';
+import Footer from '@/components/footer.astro';
+import Kofi from '@/components/kofi.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	keywords?: string[];
+}
+
+const siteName = 'Nebula on the Ship 公式Wiki';
+const {
+	title,
+	description = 'Nebula on the Ship（NoS）の公式Wikiです。Among Usに多彩な役職や新機能を追加するModの導入方法、役職・設定の解説をまとめています。',
+	keywords = ['Nebula on the Ship', 'NoS', 'Nebula', 'Among Us', 'アモングアス', 'Mod', '役職', 'Wiki', '導入方法'],
+}: Props = Astro.props;
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const url = new URL(Astro.url.pathname, Astro.site);
+const base = import.meta.env.BASE_URL;
+const image = new URL(`${base}images/ogp.png`, Astro.site);
 ---
 
-<html lang="ja">
+<html lang="ja" class="motion-safe:scroll-smooth">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" href="/NebulaWiki/favicon.ico" />
+		<link rel="icon" href={`${base}favicon.ico`} />
 		<meta name="viewport" content="width=device-width" />
-		<title>Nebula on the Ship 公式Wiki</title>
+		<Font cssVariable="--font-noto-sans-jp" />
+		<Font cssVariable="--font-red-hat-display" />
+		<ClientRouter />
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
+		<meta name="keywords" content={keywords.join(', ')} />
+		<meta property="og:type" content={title ? 'article' : 'website'} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={url} />
+		<meta property="og:image" content={image} />
+		<meta name="twitter:card" content="summary_large_image" />
 	</head>
-	<body>
+	<body class="bg-[#101010] font-sans leading-[1.85] font-medium text-[#F2F2F2]">
+		<Header />
 		<slot />
+		<Footer />
+		<Kofi />
+		<script>
+			import '@/scripts/popover';
+			import '@/scripts/keep-scroll';
+		</script>
 	</body>
 </html>
