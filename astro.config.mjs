@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://dolly1016.github.io',
+  // フォークで公開するときは Actions から SITE が渡される
+  site: process.env.SITE ?? 'https://dolly1016.github.io',
   base: '/NebulaWiki/',
   trailingSlash: 'always',
 
