@@ -1,10 +1,14 @@
 @import 'tailwindcss';
 
 /* 隠れている役職カードが画面の外にはみ出して、横スクロールが出ないようにする */
+/* 短いページでもスクロールバーの幅を空けて、ページごとにヘッダーが左右にずれないようにする */
 @layer base {
   html,
   body {
     overflow-x: clip;
+  }
+  html {
+    scrollbar-gutter: stable;
   }
 }
 

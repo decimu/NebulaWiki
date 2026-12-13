@@ -59,7 +59,7 @@ const groupData = [
     label: '死体',
     groups: [
       ['carry-body', '死体を運ぶ', 'reaper necromancer jester poltergeist'],
-      ['erase-body', '死体を消す', 'cleaner destroyer bubblegun vulture whammy'],
+      ['erase-body', '死体を消す', 'cleaner viper destroyer bubblegun vulture whammy'],
       ['find-body', '死体の位置がわかる', 'quack dancer vulture noisemaker psychic seer'],
       ['revive', '死亡後の蘇生', 'necromancer busker'],
       ['on-death', '死亡時に発動する', 'bait noisemaker provocateur madmate dyingmessage damned bloody avenger seer'],
