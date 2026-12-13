@@ -57,49 +57,54 @@ const textLink = 'underline transition-colors hover:text-hover';
       </div>
     </section>
 
-    <section aria-labelledby="sec-f" class="mt-12">
-      <h2 id="sec-f" class={sectionTitle}>陣営から探す</h2>
-      <div class="mt-3 grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3">
-        {
-          factions.map((f) => (
-            <a
-              href={factionHref(f.key)}
-              class:list={[
-                'frame panel-tint-left flex items-center gap-3 py-2.5 pr-4 pl-2.5 text-[#F2F2F2] transition-colors hover:border-hover focus-visible:border-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover',
-                f.tint,
-              ]}
-            >
-              <Image src={f.emblem} alt="" width={48} height={48} class="block flex-none" />
-              <span class="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
-                <b class:list={['text-[19px] font-black', f.text]}>{f.label}</b>
-                <span class="font-redhat text-sm font-semibold text-[#A6ABAD]">{f.en}</span>
-              </span>
-              <span class="flex-none text-[15px] text-[#A6ABAD]">{f.count}役職</span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
+    <div class="mt-12 grid grid-cols-2 gap-8 @max-[760px]:grid-cols-1">
+      <section aria-labelledby="sec-f">
+        <h2 id="sec-f" class={sectionTitle}>陣営から探す</h2>
+        <div class="mt-3 flex flex-col gap-2.5">
+          {
+            factions.map((f) => (
+              <a
+                href={factionHref(f.key)}
+                class:list={[
+                  'frame panel-tint-left flex items-center gap-3 py-2.5 pr-4 pl-2.5 text-[#F2F2F2] transition-colors hover:border-hover focus-visible:border-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover',
+                  f.tint,
+                ]}
+              >
+                <Image src={f.emblem} alt="" width={48} height={48} class="block flex-none" />
+                <span class="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+                  <b class:list={['text-[19px] font-black', f.text]}>{f.label}</b>
+                  <span class="font-redhat text-sm font-semibold text-[#A6ABAD]">{f.en}</span>
+                </span>
+                <span class="flex-none text-[15px] text-[#A6ABAD]">{f.count}役職</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
 
-    <section aria-labelledby="sec-g" class="mt-12">
-      <h2 id="sec-g" class={sectionTitle}>能力グループから探す</h2>
-      <p class="mt-1 text-[15px] text-[#A6ABAD]">やりたいことから役職を探せます。陣営はまたがって出ます。</p>
-      <div class="mt-4 flex flex-col gap-3.5">
-        {
-          groupCategories.map((c) => (
-            <div class="flex flex-wrap items-center gap-2.5">
-              <b class="w-full text-[15px] font-black text-[#A6ABAD] @min-[760px]:w-20 @min-[760px]:flex-none">{c.label}</b>
-              {c.groups.map((g) => (
-                <Button href={groupHref(g.key)} class="min-h-10 px-3.5 py-0.5 text-[15px]">
-                  {g.label}
-                  <span class="font-medium opacity-75">{g.roles.length}</span>
-                </Button>
-              ))}
-            </div>
-          ))
-        }
-      </div>
-    </section>
+      <section aria-labelledby="sec-g" class="flex flex-col">
+        <h2 id="sec-g" class={sectionTitle}>能力グループから探す</h2>
+        <div class="frame panel-sheen relative mt-3 min-h-0 flex-1 @min-[760px]:min-h-60">
+          <div class="flex flex-col gap-4 overflow-y-auto px-4 py-3.5 [scrollbar-color:#5A6163_transparent] @min-[760px]:absolute @min-[760px]:inset-0">
+            {
+              groupCategories.map((c) => (
+                <div>
+                  <b class="block text-[15px] font-black text-[#A6ABAD]">{c.label}</b>
+                  <div class="mt-1.5 flex flex-wrap gap-2">
+                    {c.groups.map((g) => (
+                      <Button href={groupHref(g.key)} class="min-h-10 px-3.5 py-0.5 text-[15px]">
+                        {g.label}
+                        <span class="font-medium opacity-75">{g.roles.length}</span>
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+    </div>
 
     <div class="mt-12 grid grid-cols-2 gap-8 border-t-2 border-[#2A2E30] pt-8 @max-[760px]:grid-cols-1">
       <section aria-labelledby="sec-inst">
