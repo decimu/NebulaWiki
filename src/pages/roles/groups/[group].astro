@@ -1,0 +1,15 @@
+---
+import Layout from '@/layouts/index.astro';
+import RoleList from '@/components/role-list.astro';
+import { groups } from '@/data/meta';
+
+export function getStaticPaths() {
+  return groups.map((group) => ({ params: { group: group.key }, props: { group } }));
+}
+
+const { group } = Astro.props;
+---
+
+<Layout title={`「${group.label}」役職`} description={`能力グループ「${group.label}」に入る役職の一覧です。`}>
+  <RoleList group={group} />
+</Layout>

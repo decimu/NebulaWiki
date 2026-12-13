@@ -44,7 +44,90 @@ export type Tag = (typeof tags)[number];
 
 export const tagByKey = (key: string) => tags.find((t) => t.key === key);
 
+// 能力グループ。役職は ID の後半（小文字）で指定する
+const groupData = [
+  {
+    label: 'キル',
+    groups: [
+      ['remote-kill', '遠隔キル', 'sniper raider rokurokubi cupid'],
+      ['mass-kill', '大量キルが狙える', 'bountyhunter gimlet berserker zeal cupid'],
+      ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger'],
+      ['delayed-kill', '遅延キル', 'creeping thurifer'],
+    ],
+  },
+  {
+    label: '死体',
+    groups: [
+      ['carry-body', '死体を運ぶ', 'reaper necromancer jester poltergeist'],
+      ['erase-body', '死体を消す', 'cleaner destroyer bubblegun vulture whammy'],
+      ['find-body', '死体の位置がわかる', 'quack dancer vulture noisemaker psychic seer'],
+      ['revive', '死亡後の蘇生', 'necromancer busker'],
+      ['on-death', '死亡時に発動する', 'bait noisemaker provocateur madmate dyingmessage damned bloody avenger seer'],
+    ],
+  },
+  {
+    label: '情報',
+    groups: [
+      ['track', '位置を追跡する', 'nicetracker eviltracker bountyhunter'],
+      ['remote-watch', '遠隔で状況を把握する', 'jailer marionette echo ubiquitous'],
+      ['investigate', '情報を集める', 'investigator collator oracle doctor'],
+      ['guess', '役職を推察する', 'guesser niceguesser evilguesser'],
+      ['fake-info', '偽の情報をつくる', 'alien graffiti'],
+    ],
+  },
+  {
+    label: '妨害',
+    groups: [
+      ['block-move', '移動を妨害する', 'cannon disturber clog navvy eviltrapper nicetrapper'],
+      ['vision', '視界を変える', 'comet phosphorus lumine nighty nightmare spectre'],
+      ['device', '端末・設備を妨害する', 'alien ubiquitous quack jailer doctor'],
+      ['task', 'タスク・サボを妨害する', 'whammy stirrer alien'],
+    ],
+  },
+  {
+    label: 'だます',
+    groups: [
+      ['disguise', '見た目を変える', 'camouflager morphing painter illusioner confused'],
+      ['invisible', '透明になる', 'effacer comet spectre'],
+      ['fake-player', '偽のプレイヤー', 'doppelganger sculptor marionette hallucination grudge'],
+      ['vote', '投票を操作する', 'niceswapper evilswapper mayor tiebreaker fixer justice scarlet'],
+      ['swap-role', '役職を操作する', 'snatcher chainshifter'],
+    ],
+  },
+];
+
+const shortId = (role: Role) => role.id.split('/')[1].toLowerCase();
+
+export const groupCategories = groupData.map((c) => ({
+  label: c.label,
+  groups: c.groups.map(([key, label, ids]) => {
+    const names = ids.split(' ');
+    return { key, label, category: c.label, roles: roles.filter((r) => names.includes(shortId(r))) };
+  }),
+}));
+
+export const groups = groupCategories.flatMap((c) => c.groups);
+
+export type Group = (typeof groups)[number];
+
+export const groupsOf = (role: Role) => groups.filter((g) => g.roles.includes(role));
+
+export const roleById = (id: string) => {
+  const role = roles.find((r) => r.id === id);
+  if (!role) throw new Error(`unknown role: ${id}`);
+  return role;
+};
+
+export const factionOf = (role: Role) => factions.find((f) => f.key === role.f)!;
+
+// 役職色は暗いものが多いので、文字に使うときは白に寄せる
+export const lighten = (hex: string, t = 0.45) => {
+  const n = parseInt(hex.slice(1), 16);
+  const m = (v: number) => Math.round(v + (255 - v) * t);
+  return `rgb(${m((n >> 16) & 255)} ${m((n >> 8) & 255)} ${m(n & 255)})`;
+};
+
 // TODO: 役職ページを作ったら URL を合わせる
 export const roleHref = (role: Role) => `${base}roles/${role.id.split('/')[1]}/`;
 export const factionHref = (key: string) => `${base}roles/#f-${key}`;
-export const tagHref = (key: string) => `${base}roles/tags/${key}/`;
+export const groupHref = (key: string) => `${base}roles/groups/${key}/`;

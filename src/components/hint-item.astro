@@ -1,0 +1,10 @@
+---
+interface Props {
+  term: string;
+}
+---
+
+<span class="block">
+  <b class="block font-black">{Astro.props.term}</b>
+  <span class="block text-[#C9CCCE]"><slot /></span>
+</span>

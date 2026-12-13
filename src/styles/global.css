@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+/* 隠れている役職カードが画面の外にはみ出して、横スクロールが出ないようにする */
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-noto-sans-jp);
   --font-redhat: var(--font-red-hat-display);
@@ -49,4 +57,17 @@
   border: 5px solid #5a6163;
   outline: 2px solid #080c10;
   border-radius: 8px;
+}
+
+/* 能力のボタン名 */
+@utility key {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 3px solid #f2f2f2;
+  border-radius: 8px;
+  background: #101010;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: nowrap;
 }

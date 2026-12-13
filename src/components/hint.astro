@@ -1,0 +1,27 @@
+---
+// リンク先のない補足。PC はホバー、スマホはタップで本文の下に開く
+interface Props {
+  id: string;
+  title: string;
+  source?: string;
+}
+
+const { id, title, source } = Astro.props;
+---
+
+<span class="group/hint relative" data-pop
+  ><span tabindex="0" aria-describedby={id} class="cursor-help underline underline-offset-3 transition-colors hover:text-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover"
+    ><slot name="term" /></span
+  ><span
+    id={id}
+    role="tooltip"
+    data-pop-card
+    class="invisible absolute top-full left-0 z-20 block w-[min(540px,calc(100vw-40px))] translate-x-[var(--pop-shift,0px)] pt-2.5 opacity-0 transition-[opacity,visibility] duration-150 group-hover/hint:visible group-hover/hint:opacity-100 group-focus-within/hint:visible group-focus-within/hint:opacity-100 pointer-coarse:hidden pointer-coarse:group-focus-within/hint:static pointer-coarse:group-focus-within/hint:block pointer-coarse:group-focus-within/hint:w-auto"
+  >
+    <span class="block rounded-lg border-3 border-[#5A6163] bg-[#181818] px-4 pt-3.5 pb-4 text-[15px] leading-[1.7] font-medium text-[#F2F2F2] outline-2 outline-[#080C10]">
+      <b class="block text-[17px] font-black">{title}</b>
+      <span class="mt-2.5 flex flex-col gap-2"><slot /></span>
+      {source && <span class="mt-2.5 block text-[13px] text-[#A6ABAD]">{source}</span>}
+    </span>
+  </span></span
+>
