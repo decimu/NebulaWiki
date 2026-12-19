@@ -20,16 +20,15 @@ export const factions = [
     key: 'crew',
     label: 'クルーメイト',
     en: 'Crewmate',
-    color: '#8CFFFF',
     tint: 'tint-crewmate',
     text: 'text-crewmate',
     emblem: embCrew,
     win: 'インポスターを全員追放するか、タスクをすべて完了する（クルーメイト共通）',
   },
-  { key: 'imp', label: 'インポスター', en: 'Impostor', color: '#FF5A5A', tint: 'tint-impostor', text: 'text-impostor', emblem: embImp, win: 'インポスター陣営と同じ' },
-  { key: 'neu', label: '第三陣営', en: 'Neutral', color: '#FFC93C', tint: 'tint-neutral', text: 'text-neutral', emblem: embNeu, win: '' },
-  { key: 'mod', label: 'モディファイア', en: 'Modifier', color: '#C9C3E6', tint: 'tint-modifier', text: 'text-modifier', emblem: embMod, win: '' },
-  { key: 'ghost', label: '幽霊役職', en: 'Ghost', color: '#B79CFF', tint: 'tint-ghost', text: 'text-ghost', emblem: embGhost, win: '' },
+  { key: 'imp', label: 'インポスター', en: 'Impostor', tint: 'tint-impostor', text: 'text-impostor', emblem: embImp, win: 'インポスター陣営と同じ' },
+  { key: 'neu', label: '第三陣営', en: 'Neutral', tint: 'tint-neutral', text: 'text-neutral', emblem: embNeu, win: '' },
+  { key: 'mod', label: 'モディファイア', en: 'Modifier', tint: 'tint-modifier', text: 'text-modifier', emblem: embMod, win: '' },
+  { key: 'ghost', label: '幽霊役職', en: 'Ghost', tint: 'tint-ghost', text: 'text-ghost', emblem: embGhost, win: '' },
 ] as const;
 
 // 説明文は Role.dat の configuration.tag.* から
@@ -119,6 +118,12 @@ export const roleById = (id: string) => {
 };
 
 export const factionOf = (role: Role) => factions.find((f) => f.key === role.f)!;
+
+// モディファイアと幽霊役職は陣営ではないので「陣営」を付けない
+export const factionName = (role: Role) => {
+  const faction = factionOf(role);
+  return faction.key === 'mod' || faction.key === 'ghost' ? faction.label : `${faction.label}陣営`;
+};
 
 // 役職色は暗いものが多いので、文字に使うときは白に寄せる
 export const lighten = (hex: string, t = 0.45) => {
