@@ -1,0 +1,10 @@
+---
+interface Props {
+  name: string;
+}
+---
+
+<div>
+  <dt><span class="key">{Astro.props.name}</span></dt>
+  <dd class="mt-2"><slot /></dd>
+</div>

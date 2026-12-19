@@ -19,10 +19,10 @@ const cardId = `card-${role.id.replace('/', '-')}`;
   href={roleHref(role)}
   aria-describedby={cardId}
   data-pop
-  class="group relative flex flex-col items-center gap-1.5 rounded-lg border-3 border-transparent px-1 pt-2.5 pb-2 text-center leading-[1.35] font-bold text-[#F2F2F2] [line-break:strict] transition-colors hover:border-hover hover:text-hover focus-visible:border-hover focus-visible:outline-none @max-[520px]:px-0.5 @max-[520px]:pt-2 @max-[520px]:pb-1.5"
+  class="group relative flex flex-col items-center gap-1.5 rounded-lg border-3 border-transparent px-1 pt-2.5 pb-2 text-center leading-[1.35] font-bold text-text [line-break:strict] transition-colors hover:border-hover hover:text-hover focus-visible:border-hover focus-visible:outline-none @max-[520px]:px-0.5 @max-[520px]:pt-2 @max-[520px]:pb-1.5"
 >
   <RoleIcon role={role} size={64} />
-  <span class={role.jp.length >= 7 ? 'text-[12.5px]' : 'text-sm'}>{role.jp}</span>
+  <span class:list={['text-balance', role.jp.length >= 7 ? 'text-[12.5px]' : 'text-sm']}>{role.jp}</span>
 
   {
     roleTags.length > 0 && (
@@ -38,7 +38,7 @@ const cardId = `card-${role.id.replace('/', '-')}`;
     id={cardId}
     role="tooltip"
     data-pop-card="above"
-    class="pointer-events-none invisible absolute bottom-full left-1/2 z-20 pointer-coarse:hidden w-75 translate-x-[calc(-50%+var(--pop-shift,0px))] pb-2 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2 data-below:pb-0"
+    class="pointer-events-none invisible absolute bottom-full left-1/2 z-20 pointer-coarse:hidden w-80 translate-x-[calc(-50%+var(--pop-shift,0px))] pb-2 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2 data-below:pb-0"
   >
     <RoleCard role={role} win={win} showTags={detail} />
   </span>

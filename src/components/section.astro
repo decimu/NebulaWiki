@@ -1,0 +1,14 @@
+---
+// 役職ページの本文セクション。見出しの大きさと間隔をここで決める
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section aria-labelledby={id} class="mx-auto mt-12 max-w-170">
+  <h2 id={id} class="title-section">{title}</h2>
+  <slot />
+</section>
