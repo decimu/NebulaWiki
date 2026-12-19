@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+
+// スクショ・動画の枠。素材がまだ無いときは公開ページには何も出さず、
+// 開発中（bun dev）だけ「何を入れるか」のメモを枠で表示する
+interface Props {
+  image?: ImageMetadata;
+  video?: string;
+  alt?: string;
+  note?: string;
+  class?: string;
+}
+
+const { image, video, alt = '', note, class: className } = Astro.props;
+const showNote = !image && !video && note && import.meta.env.DEV;
+---
+
+{
+  (image || video || showNote) && (
+    <figure class:list={['frame m-0 flex aspect-video w-full items-center justify-center overflow-hidden bg-well', className]}>
+      {image && <Image src={image} alt={alt} class="block size-full object-cover" />}
+      {video && <video src={video} controls preload="metadata" aria-label={alt} class="block size-full" />}
+      {showNote && <span class="px-4 text-center text-sm text-mute">{note}</span>}
+    </figure>
+  )
+}

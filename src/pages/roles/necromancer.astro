@@ -1,13 +1,19 @@
 ---
 import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
 import Hint from '@/components/hint.astro';
 import HintItem from '@/components/hint-item.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Media from '@/components/media.astro';
 import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
 ---
 
 <RoleLayout
   id="crewmates/necromancer"
-  shot="ネクロマンサーが死体を運んでいるゲーム画面"
+  shotNote="[スクショ] ネクロマンサーが死体を運んでいるゲーム画面"
   related={[
     { title: '死体を運べる役職', ids: ['impostors/reaper', 'neutral/jester'] },
     { title: '復活に関係する役職', ids: ['crewmates/busker'] },
@@ -17,37 +23,26 @@ import RoleLink from '@/components/role-link.astro';
     <p>死体を運んで復活させられるクルーメイトです。<br />死んだらおしまいの Among Us で、常識を覆す異端児的役職！<br />死体を運ぶところを見られると後々面倒かも？</p>
   </Fragment>
 
-  <section aria-labelledby="ability" class="mx-auto mt-16 max-w-170">
-    <h2 id="ability" class="text-[clamp(24px,6vw,30px)] font-black">能力の解説</h2>
-    <p class="mt-3.5 text-xl leading-normal font-black">
-      <span class="mr-2.5 text-sm font-bold text-[#A6ABAD]">固有能力</span>禁忌の降霊術
-    </p>
-    <p class="mt-2 text-[17px]">
-      死体を<Hint id="hint-room" title="復活部屋の決まり方">
-        <Fragment slot="term">希望する場所</Fragment>
-        <HintItem term="候補になる部屋">ホストが設定した最小距離以上、最大距離以内にある部屋。その中からランダムに1つ選ばれます。最大距離以内に部屋がひとつもないときは、最小距離より外でいちばん近い部屋になります。</HintItem>
-        <HintItem term="選ばれない部屋">エアシップの Ventilation と、ザ・ファングルの派生マップで使わない部屋。</HintItem>
-      </Hint>に運ぶと<b class="font-black">復活</b>の儀式を行えます。自分のすぐ近く（設定によっては周辺）に死体があると、画面が紫がかります。
-    </p>
+  <Section id="ability" title="能力の解説">
+    <Ability name="禁忌の降霊術">
+      <p>
+        死体を<Hint id="hint-room" title="復活部屋の決まり方">
+          <Fragment slot="term">希望する場所</Fragment>
+          <HintItem term="候補になる部屋">ホストが設定した最小距離以上、最大距離以内にある部屋。その中からランダムに1つ選ばれます。最大距離以内に部屋がひとつもないときは、最小距離より外でいちばん近い部屋になります。</HintItem>
+          <HintItem term="選ばれない部屋">エアシップの Ventilation と、ザ・ファングルの派生マップで使わない部屋。</HintItem>
+        </Hint>に運ぶと<b class="font-black">復活</b>の儀式を行えます。自分のすぐ近く（設定によっては周辺）に死体があると、画面が紫がかります。
+      </p>
+    </Ability>
 
-    <figure class="frame mt-6 flex aspect-video items-center justify-center bg-black px-4 text-center text-sm text-[#A6ABAD]">
-      [動画] 死体を運んで復活させるまで（字幕つき）
-    </figure>
+    <Media note="[動画] 死体を運んで復活させるまで（字幕つき）" class="mt-6" />
 
-    <dl class="mt-6 flex flex-col gap-5">
-      <div>
-        <dt><span class="key">掴む／離す</span></dt>
-        <dd class="mt-2">死体を掴んで運べます。矢印が示す復活部屋に死体を連れていくと復活させられます。復活部屋は死体ごとに異なります。</dd>
-      </div>
-      <div>
-        <dt><span class="key">復活</span></dt>
-        <dd class="mt-2">復活部屋の中で死体を掴んでいると、復活の儀式ができます。儀式を終えると、死んだプレイヤーがその場に蘇ります。</dd>
-      </div>
-    </dl>
+    <KeyList>
+      <KeyItem name="掴む／離す">死体を掴んで運べます。矢印が示す復活部屋に死体を連れていくと復活させられます。復活部屋は死体ごとに異なります。</KeyItem>
+      <KeyItem name="復活">復活部屋の中で死体を掴んでいると、復活の儀式ができます。儀式を終えると、死んだプレイヤーがその場に蘇ります。</KeyItem>
+    </KeyList>
 
-    <aside aria-labelledby="tips" class="panel-sheen mt-7 rounded border-2 border-[#2A2E30] px-5.5 py-4">
-      <h3 id="tips" class="text-[17px] font-black">Tips</h3>
-      <p class="mt-1.5"><RoleLink id="impostors/reaper" />・<RoleLink id="neutral/jester" />も死体を運べます。複数の「運べる役職」を一緒に入れると、推理の幅が広がります。</p>
-    </aside>
-  </section>
+    <Tips>
+      <p><RoleLink id="impostors/reaper" />・<RoleLink id="neutral/jester" />も死体を運べます。複数の「運べる役職」を一緒に入れると、推理の幅が広がります。</p>
+    </Tips>
+  </Section>
 </RoleLayout>

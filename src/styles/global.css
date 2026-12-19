@@ -18,7 +18,22 @@
 }
 
 @theme {
+  /* 地と枠 */
+  --color-bg: #101010;
+  --color-panel: #181818;
+  --color-well: #0a0a0a; /* 画像・動画の下地 */
+  --color-edge: #5a6163;
+  --color-edge-dark: #080c10;
+  --color-line: #2a2e30;
+
+  /* 文字 */
+  --color-text: #f2f2f2;
+  --color-sub: #c9ccce;
+  --color-mute: #a6abad;
+
+  /* 操作 */
   --color-hover: #29ebc6;
+  --color-active: #2cb59c;
 
   /* 陣営色 */
   --color-crewmate: #8cffff;
@@ -58,18 +73,45 @@
 
 /* Background_Frame.png の金属枠 */
 @utility frame {
-  border: 5px solid #5a6163;
-  outline: 2px solid #080c10;
+  border: 5px solid var(--color-edge);
+  outline: 2px solid var(--color-edge-dark);
   border-radius: 8px;
+}
+
+/* 説明カード・Tips の細い枠 */
+@utility card {
+  border: 3px solid var(--color-edge);
+  outline: 2px solid var(--color-edge-dark);
+  border-radius: 8px;
+  background-color: var(--color-panel);
+}
+
+/* 見出し。ページ名、セクション、パネル内の3段 */
+@utility title-page {
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1.3;
+  font-weight: 900;
+}
+
+@utility title-section {
+  font-size: 24px;
+  line-height: 1.5;
+  font-weight: 900;
+}
+
+@utility title-panel {
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 900;
 }
 
 /* 能力のボタン名 */
 @utility key {
   display: inline-block;
   padding: 2px 12px;
-  border: 3px solid #f2f2f2;
+  border: 3px solid var(--color-text);
   border-radius: 8px;
-  background: #101010;
+  background: var(--color-bg);
   font-weight: 900;
   font-size: 15px;
   line-height: 1.6;
