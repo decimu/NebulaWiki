@@ -1,5 +1,5 @@
 {
-  "_source": "Dolly1016/Nebula-Public master 248edcb（v3.8.2.5、2026-12-12）の Language/Japanese/Roles から手で写した設定項目。desc が null の項目は旧サイトの同名項目（legacy があればその名前の項目）の説明を使う",
+  "_source": "Dolly1016/Nebula-Public master 831aa81（v3.8.6、2026-12-22）の Language/Japanese/Roles から手で写した設定項目。desc が null の項目は旧サイトの同名項目（legacy があればその名前の項目）の説明を使う",
   "crewmates/agent": [
     {
       "name": "ベントオプション",
