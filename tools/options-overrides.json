@@ -647,5 +647,24 @@
       "name": "ドアハッキングの有効範囲",
       "desc": null
     }
+  ],
+  "neutral/nemesis": [
+    {
+      "name": "勝利に必要な推察成功回数",
+      "desc": null
+    },
+    {
+      "name": "1回の会議での最大推察回数",
+      "desc": null,
+      "legacy": "会議ごとの推察可能回数"
+    },
+    {
+      "name": "ミス許容回数",
+      "desc": null
+    },
+    {
+      "name": "ミス後の連続した推察",
+      "desc": null
+    }
   ]
 }
