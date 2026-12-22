@@ -2085,6 +2085,123 @@
       "desc": null
     }
   ],
+  "modifiers/bloody": [
+    {
+      "name": "血の足跡の効果時間",
+      "desc": null
+    }
+  ],
+  "modifiers/confused": [
+    {
+      "name": "見た目のシャッフル確率",
+      "desc": null
+    },
+    {
+      "name": "会議ごとの最大シャッフル回数",
+      "desc": null
+    }
+  ],
+  "modifiers/damned": [
+    {
+      "name": "呪いアクション",
+      "desc": ""
+    },
+    {
+      "name": "呪いがキラーをキルする",
+      "desc": null
+    },
+    {
+      "name": "呪いによるキルの遅延",
+      "desc": null
+    },
+    {
+      "name": "ダムドを自覚可能",
+      "desc": ""
+    },
+    {
+      "name": "自覚に必要なタスク数",
+      "desc": ""
+    }
+  ],
+  "modifiers/disclosure": [
+    {
+      "name": "匿名カーソル",
+      "desc": null
+    },
+    {
+      "name": "投票終盤のカーソル表示",
+      "desc": ""
+    }
+  ],
+  "modifiers/dyingMessage": [
+    {
+      "name": "メッセージの書き込み時間",
+      "desc": null
+    }
+  ],
+  "modifiers/extraMission": [],
+  "modifiers/guesser": [
+    {
+      "name": "推察可能回数",
+      "desc": ""
+    },
+    {
+      "name": "会議ごとの推察可能回数",
+      "desc": ""
+    },
+    {
+      "name": "緊急会議ボタンの使用",
+      "desc": ""
+    }
+  ],
+  "modifiers/jailer": [
+    {
+      "name": "アドミンマップを開きながらの移動",
+      "desc": null
+    },
+    {
+      "name": "会議中のアドミンの使用",
+      "desc": ""
+    },
+    {
+      "name": "アドミン上での死体の識別",
+      "desc": null
+    },
+    {
+      "name": "アドミン上でのインポスターの識別",
+      "desc": null
+    }
+  ],
+  "modifiers/lover": [
+    {
+      "name": "ラバーズのペア数",
+      "desc": null
+    },
+    {
+      "name": "割当確率",
+      "desc": ""
+    },
+    {
+      "name": "インポスターの割り当て確率",
+      "desc": null
+    },
+    {
+      "name": "ラバーズの追加勝利",
+      "desc": "オンにすると、相方が生きて勝利すれば自身も一緒に勝利できます。"
+    },
+    {
+      "name": "クルーメイト勝利による追加勝利",
+      "desc": ""
+    },
+    {
+      "name": "役職による勝利をブロック",
+      "desc": "オンにすると、自身の役職によって勝利できなくなります。<br><br>・オフの場合: ラバーズとして勝利できなくとも、自身の役職で勝利すれば勝利できます。<br>・オンの場合: ラバーズの勝利条件以外で勝利できなくなります。"
+    },
+    {
+      "name": "アヴェンジャーモード",
+      "desc": null
+    }
+  ],
   "neutral/avenger": [
     {
       "name": "キルクールダウン",
@@ -2121,6 +2238,99 @@
     {
       "name": "滞在タスク数",
       "desc": ""
+    }
+  ],
+  "modifiers/nighty": [
+    {
+      "name": "おやすみボムの設置クールダウン",
+      "desc": null
+    },
+    {
+      "name": "おやすみボムの当たり判定",
+      "desc": null
+    },
+    {
+      "name": "おやすみボムの有効時間",
+      "desc": null
+    },
+    {
+      "name": "視野縮小の効果時間",
+      "desc": null
+    }
+  ],
+  "modifiers/obsessional": [
+    {
+      "name": "自身が死亡していても勝利可能",
+      "desc": null
+    },
+    {
+      "name": "執着対象が死亡していても勝利可能",
+      "desc": null
+    },
+    {
+      "name": "執着対象の死亡による後追い自殺",
+      "desc": null
+    },
+    {
+      "name": "インポスターオブセッショナルの執着対象候補",
+      "desc": null
+    }
+  ],
+  "modifiers/secret": [
+    {
+      "name": "インポスターの覚醒条件",
+      "desc": null
+    },
+    {
+      "name": "覚醒に必要なキル数",
+      "desc": null
+    },
+    {
+      "name": "覚醒に必要なタスク数",
+      "desc": null
+    }
+  ],
+  "modifiers/tieBreaker": [],
+  "modifiers/trilemma": [
+    {
+      "name": "最大組数",
+      "desc": ""
+    },
+    {
+      "name": "割当確率",
+      "desc": ""
+    },
+    {
+      "name": "インポスターへの割り当て",
+      "desc": null,
+      "legacy": "インポスター/第三陣営への割り当て"
+    },
+    {
+      "name": "第三陣営への割り当て",
+      "desc": null,
+      "legacy": "インポスター/第三陣営への割り当て"
+    },
+    {
+      "name": "トリレンマの勝利条件",
+      "desc": "トリレンマの勝利(ブロック)条件を設定します。<br> -<b>ブロックのみ</b>: 死亡するか、他二人が生存していると勝利条件を失います。<br> -<b>追加勝利</b>: 他二人が死亡して自身が生存していれば追加勝利します。<br> -<b>乗っ取り勝利</b>: 他二人が死亡しかつ自身が生存しながら勝利すれば、勝利を乗っ取ります。"
+    }
+  ],
+  "modifiers/twin": [
+    {
+      "name": "双子のペア数",
+      "desc": null
+    },
+    {
+      "name": "割当確率",
+      "desc": ""
+    },
+    {
+      "name": "自己犠牲までの遅延",
+      "desc": null
+    },
+    {
+      "name": "自己犠牲までの遅延のばらつき",
+      "desc": "自己犠牲で死亡するまでの遅延にばらつきを設けます。"
     }
   ],
   "impostors/viper": [
