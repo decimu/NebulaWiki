@@ -2333,6 +2333,66 @@
       "desc": "自己犠牲で死亡するまでの遅延にばらつきを設けます。"
     }
   ],
+  "ghostRoles/clog": [
+    {
+      "name": "幽霊の出現時間",
+      "desc": null
+    },
+    {
+      "name": "出現可能な幽霊の数",
+      "desc": null
+    },
+    {
+      "name": "幽霊の当たり判定",
+      "desc": null
+    }
+  ],
+  "ghostRoles/hallucination": [
+    {
+      "name": "幻像クールダウン",
+      "desc": null
+    },
+    {
+      "name": "幻像の操作可能時間",
+      "desc": null
+    }
+  ],
+  "ghostRoles/grudge": [
+    {
+      "name": "勝利に必要な佇みの合計時間",
+      "desc": null
+    }
+  ],
+  "ghostRoles/lumine": [
+    {
+      "name": "光の大きさ",
+      "desc": null
+    },
+    {
+      "name": "光の有効時間",
+      "desc": null
+    }
+  ],
+  "ghostRoles/poltergeist": [
+    {
+      "name": "ポルターガイストクールダウン",
+      "desc": null
+    }
+  ],
+  "ghostRoles/noiseghost": [
+    {
+      "name": "アラートの効果時間",
+      "desc": "ノイズメーカーの「アラートの効果時間」と共通の設定です。"
+    },
+    {
+      "name": "アラートの使用可能回数",
+      "desc": ""
+    },
+    {
+      "name": "アラートのクールダウン",
+      "desc": "「アラートの使用可能回数」が2以上のときに設定できます。"
+    }
+  ],
   "impostors/viper": [
     {
       "name": "キルクールダウン",
