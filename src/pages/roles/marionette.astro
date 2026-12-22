@@ -1,0 +1,47 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import decoyButton from '@/assets/buttons/decoyButton.png';
+import decoyDestroyButton from '@/assets/buttons/decoyDestroyButton.png';
+import decoyMonitorButton from '@/assets/buttons/decoyMonitorButton.png';
+import decoySwapButton from '@/assets/buttons/decoySwapButton.png';
+---
+
+<RoleLayout
+  id="impostors/marionette"
+  related={[
+    { title: '偽のプレイヤーをつくる役職', ids: ['impostors/sculptor', 'crewmates/doppelganger', 'ghostRoles/hallucination'] },
+    { title: '離れた場所の状況がわかる役職', ids: ['impostors/jailer', 'impostors/quack'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>自分と位置を入れ替えられる人形を操るインポスターです。<br />人形の目で様子をうかがい、一瞬でそこへ移る。遠く離れた場所がそのままアリバイになります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="マリオネット人形">
+      <p>その場に人形を設置できます。人形の見た目は設定で決まり、マネキンか、マリオネット本人と同じ見た目になります。</p>
+      <p>人形には有効時間があり、時間が過ぎるとなくなります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="設置" icon={decoyButton}>その場に人形を設置します。</KeyItem>
+      <KeyItem name="破壊" icon={decoyDestroyButton}>人形を撤去します。</KeyItem>
+      <KeyItem name="監視" icon={decoyMonitorButton}>人形とマリオネット自身のあいだで視点を切り替えます。人形を監視しているあいだ、自分はその場で硬直します。</KeyItem>
+      <KeyItem name="スワップ" icon={decoySwapButton}>人形と自分の位置を入れ替えます。</KeyItem>
+      <KeyItem name="矢印">マリオネットには人形の位置を指す矢印が見えます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>人形は会議を挟むと撤去されます。</p>
+      <p>人形を置いてから離れた場所でキルし、スワップで人形の場所へ戻れば、現場から一瞬で離れられます。</p>
+      <p>人形の視点で、近くに人がいないかを確かめてからスワップしましょう。入れ替わる瞬間を見られると、言い逃れができません。</p>
+      <p>人形を監視しているあいだは動けません。自分のまわりに人が来ない場所で監視しましょう。</p>
+      <p>人形の見た目が「プレイヤー」の部屋では、人形を置いた場所にマリオネットがいるように見せかけられます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import sampleButton from '@/assets/buttons/sampleButton.png';
+import paintButton from '@/assets/buttons/paintButton.png';
+---
+
+<RoleLayout
+  id="impostors/painter"
+  related={[
+    { title: '見た目を変える役職', ids: ['impostors/illusioner', 'impostors/morphing', 'impostors/camouflager'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>ほかのプレイヤーの見た目を塗り替えられるインポスターです。<br />見たままを話す目撃者ほど、嘘つきになる。誰が誰なのかをわからなくしてしまいましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="悪意のボディペイント">
+      <p>プレイヤーから採取した見た目をほかのプレイヤーに塗り付けられます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="採取" icon={sampleButton}>プレイヤーの現在の見た目を採取します。採取した見た目を会議のあとに持ち越せるかどうかは、設定で変わります。</KeyItem>
+      <KeyItem name="ペイント" icon={paintButton}>プレイヤーに、採取した見た目を塗ります。見た目がその場で変わるか、会議のあとに変わるかは設定で変わります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>仲間のインポスターにクルーメイトの見た目を塗れば、仲間のキルを目撃されても、疑いはそのクルーメイトに向かいます。</p>
+      <p>クルーメイトどうしを同じ見た目にすれば、目撃した証言がどちらのことなのかわからなくなります。</p>
+      <p>塗られた本人はまわりから別人に見えています。本人の言い分とまわりの証言が食い違うので、会議が混乱します。</p>
+      <p>ペイントは相手のそばで使います。塗るところを見られないようにしましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

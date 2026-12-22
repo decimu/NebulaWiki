@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="impostors/quack"
+  related={[
+    { title: 'バイタルに関係する役職', ids: ['crewmates/doctor', 'impostors/alien'] },
+    { title: '離れた場所の状況がわかる役職', ids: ['impostors/jailer', 'impostors/marionette'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>どこからでも死体を通報できるインポスターです。<br />現場にいなかった人がいちばん疑われにくい。遠く離れた場所から、都合のいいときに会議を始めましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="藪医者の仕事道具">
+      <p>バイタル端末のある場所まで行かなくても、いつでもバイタル情報を確認できます。</p>
+      <p>さらに、この能力で開いたバイタルを通じて、死亡しているプレイヤーの<b class="font-black">死体を通報</b>できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="バイタル">バイタルを開きます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>キルしたあとに現場から十分に離れてから通報すれば、自分で会議を始めつつアリバイをつくれます。</p>
+      <p>仲間がキルした死体も通報できます。仲間が現場を離れたのを見計らって通報しましょう。</p>
+      <p>バイタルで、誰が死亡しているかをいつでも確かめられます。自分や仲間のほかに、キルをした誰かがいることにも気づけます。</p>
+      <p>通報した人が誰なのかは会議でわかります。死体から遠い場所にいたのになぜ通報できたのかを聞かれたときの言い分を考えておきましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

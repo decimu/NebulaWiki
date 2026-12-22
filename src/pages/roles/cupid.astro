@@ -1,0 +1,43 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import cupidLoverButton from '@/assets/buttons/cupidLoverButton.png';
+import cupidStringButton from '@/assets/buttons/cupidStringButton.png';
+---
+
+<RoleLayout
+  id="impostors/cupid"
+  related={[
+    { title: '大量キルが狙える役職', ids: ['impostors/raider', 'impostors/gimlet', 'impostors/berserker'] },
+    { title: '離れた相手をキルできる役職', ids: ['impostors/sniper', 'impostors/rokurokubi'] },
+    { title: '役職を操作する役職', ids: ['impostors/snatcher', 'impostors/amalgam'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>ラバーズをつくれるインポスターです。さらに、ラバーズのあいだに赤い糸を顕現させて大量キルを狙えます。<br />結ばれた2人のあいだに立った者は助からない。2人を結ぶ赤い糸で、まとめて仕留めましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="恋という名の呪縛">
+      <p>2人のプレイヤーを選び、<b class="font-black">ラバーズ</b>として結びつけられます。</p>
+      <p>2人を選ぶと、ラバーズのあいだに<b class="font-black">赤い糸</b>を顕現させられるようになります。赤い糸に触れたプレイヤーは死亡します。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="選択" icon={cupidLoverButton}>ラバーズとして結びつけるプレイヤーを選びます。2人選ぶと、赤い糸が使えるようになります。</KeyItem>
+      <KeyItem name="赤い糸" icon={cupidStringButton}>ラバーズのあいだに赤い糸を顕現させます。赤い糸はボタンを押してから設定された秒数が経つと現れます。顕現させられるのは、ラバーズがそれぞれ1回ずつとキューピッドが2回の、合計4回です。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ラバーズとキューピッドは互いに<b class="font-black">味方ではありません</b>。ゲームが終わるまでに、どうにかして処理しましょう。</p>
+      <p>キューピッドは、自分がつくったラバーズをキルできません。仲間のインポスターにキルしてもらうか、会議で追放する必要があります。</p>
+      <p>2人目を選ぶときか、はじめて赤い糸を顕現させるときに、選んだプレイヤーが死亡していた場合は、そのプレイヤーが選択から外れ、もう一度選べます。</p>
+      <p>赤い糸に触れて死亡したプレイヤーの死因は「赤い糸」になります。</p>
+      <p>赤い糸は2人のあいだにまっすぐ現れます。2人が離れているほど、多くのプレイヤーを巻き込めます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

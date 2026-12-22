@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import berserkButton from '@/assets/buttons/berserkButton.png';
+import berserkCalmButton from '@/assets/buttons/berserkCalmButton.png';
+---
+
+<RoleLayout
+  id="impostors/berserker"
+  related={[
+    { title: '大量キルが狙える役職', ids: ['impostors/raider', 'impostors/gimlet', 'impostors/zeal'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>暴走して大量のキルを一気に決める、短期決戦型のインポスターです。<br />正体を隠すつもりはない。姿を現したそのひとときで、勝負を決めます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="忘我の咆哮">
+      <p>インポスターの本性を現し、姿を変えて<b class="font-black">暴走</b>します。暴走中はキルクールダウンが短くなり、移動速度が上がります。</p>
+      <p>暴走中にキルを重ねると、しだいに我を失います。一度の暴走で設定された回数キルすると<b class="font-black">忘我</b>状態になり、プレイヤーを見た目で区別できなくなります。</p>
+      <p>忘我状態では敵味方に関係なくプレイヤーをキルできるようになってしまいます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="暴走" icon={berserkButton}>姿を変えてパワーアップします。このとき、まわりのプレイヤーに咆哮が聞こえます。咆哮が聞こえる範囲は設定で変わります。</KeyItem>
+      <KeyItem name="鎮静化" icon={berserkCalmButton}>このボタンを押すか、効果時間が終わると元の姿に戻ります。元の姿に戻るときは、わずかに硬直します。「鎮静化可能」がオンの部屋でだけ使えます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>緊急会議が始まるか、死亡すると暴走は解除されます。</p>
+      <p>暴走中は姿が変わり、咆哮も響くので、正体は隠せません。目撃者ごとキルできる場面や、通報されても勝てる終盤で使いましょう。</p>
+      <p>忘我状態では仲間のインポスターもキルできてしまいます。仲間は暴走中のバーサーカーに近づかないようにしましょう。</p>
+      <p>「鎮静化可能」がオフの部屋では、ボタンでも時間切れでも暴走は終わりません。緊急会議が始まるか死亡するまで続きます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

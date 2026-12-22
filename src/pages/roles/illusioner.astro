@@ -1,0 +1,43 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import sampleButton from '@/assets/buttons/sampleButton.png';
+import morphButton from '@/assets/buttons/morphButton.png';
+import paintButton from '@/assets/buttons/paintButton.png';
+---
+
+<RoleLayout
+  id="impostors/illusioner"
+  related={[
+    { title: '見た目を変える役職', ids: ['impostors/morphing', 'impostors/painter', 'impostors/camouflager'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>変身したり、ほかのプレイヤーの見た目を塗り替えたりできるインポスターです。<br />自分が誰かになり、誰かを別の誰かにする。目に見えるものすべてを疑わしくしてしまいましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="混迷のイリュージョン">
+      <p><RoleLink id="impostors/morphing" />の変身能力と、<RoleLink id="impostors/painter" />の塗り替え能力の両方を併せ持っています。</p>
+      <p>プレイヤーから採取した見た目は、<b class="font-black">変身</b>と<b class="font-black">ペイント</b>のどちらにも使えます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="採取" icon={sampleButton}>プレイヤーの見た目を採取します。採取するのがそのプレイヤーの現在の見た目か本来の見た目かは、設定で変わります。採取した見た目を会議のあとに持ち越せるかどうかも、設定で変わります。</KeyItem>
+      <KeyItem name="変身" icon={morphButton}>採取した見た目に変身します。効果時間が終わるか、変身中にもう一度能力を使うと、元の見た目に戻ります。</KeyItem>
+      <KeyItem name="ペイント" icon={paintButton}>プレイヤーに、採取した見た目を塗ります。見た目がその場で変わるか、会議のあとに変わるかは設定で変わります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>採取、変身、ペイントのクールダウンは、それぞれ別に設定されています。</p>
+      <p>クルーメイトに変身してキルすれば、目撃者はそのクルーメイトがキルしたと証言します。</p>
+      <p>ペイントで2人を同じ見た目にすれば、目撃した証言がどちらのことなのかわからなくなります。</p>
+      <p>変身した相手本人と鉢合わせすると、同じ見た目が2人いることになり、変身がばれます。相手のいる場所から離れて動きましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

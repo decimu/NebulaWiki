@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import emiButton from '@/assets/buttons/emiButton.png';
+import alienButton from '@/assets/buttons/alienButton.png';
+---
+
+<RoleLayout
+  id="impostors/alien"
+  related={[
+    { title: '偽の情報をつくる役職', ids: ['impostors/graffiti', 'impostors/stirrer', 'crewmates/spy'] },
+    { title: '端末・設備を妨害する役職', ids: ['crewmates/navvy', 'neutral/havoc'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>アドミンやバイタルの情報を巧みに操作し、クルーメイトを混乱させるインポスターです。<br />端末に映るものがいつも正しいとは限らない。情報を止めて、消して、推理を狂わせましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="スペースインベイダー">
+      <p>アドミン端末とバイタル端末を妨害する、2つの能力を持ちます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="E.M.I." icon={emiButton}>しばらくのあいだ、アドミン端末とバイタル端末の情報の更新を止めます。</KeyItem>
+      <KeyItem name="無効化" icon={alienButton}>近くのプレイヤーをアドミン端末とバイタル端末の上から消し去ります。使える回数は設定で決まっています。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>E.M.I. の効果時間のあいだ、端末には発動した時点の情報が映り続けます。キルの直前に使えば、バイタルを見ているクルーメイトに死亡を気づかれにくくなります。</p>
+      <p>無効化したプレイヤーはその試合のあいだ端末に映らなくなります。仲間のインポスターに使えば、アドミンで居場所を追われなくなります。</p>
+      <p>クルーメイトを無効化すると、アドミンに映る人数と実際の人数が合わなくなります。アドミンを頼りにしている相手ほど、推理が狂います。</p>
+      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボ役職です（元の役職は「コウモリ」と「クラッカー」）。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

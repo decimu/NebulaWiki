@@ -1,0 +1,33 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="impostors/bountyHunter"
+  related={[
+    { title: '位置を追跡する役職', ids: ['impostors/evilTracker', 'crewmates/niceTracker'] },
+    { title: '大量キルが狙える役職', ids: ['impostors/zeal', 'impostors/berserker'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>賞金首をキルして、より短いキルクールダウンを得られるインポスターです。<br />狙う相手は自分では選べない。それでも指名どおりに仕留め続ければ、短いクールダウンでキルを重ねられます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="賞金首" label="役職の特徴">
+      <p>生存者の中から1人が<b class="font-black">賞金首</b>に選ばれます。賞金首をキルすると、次のキルクールダウンが短くなります。</p>
+      <p>賞金首は一定の時間ごとに更新されます。賞金首をキルしたときも、すぐに次の賞金首に更新されます。</p>
+      <p>賞金首<b class="font-black">以外</b>のプレイヤーをキルすると、次のキルクールダウンが長くなってしまいます。</p>
+      <p>設定によっては、賞金首のいる方向を指す矢印が表示されます。矢印が指す位置は一定の間隔で更新されます。</p>
+    </Ability>
+
+    <Tips>
+      <p>賞金首が遠くにいるときや、まわりに人目があるときは、無理に追いかけず更新を待つのも手です。</p>
+      <p>賞金首以外をキルすると、次のキルまでが長くなります。目撃者を消したいときなどは、それでもキルする価値があるかを考えてから動きましょう。</p>
+      <p>賞金首をキルし続ければ、短いクールダウンで次々とキルできます。賞金首が孤立する瞬間を待ちましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

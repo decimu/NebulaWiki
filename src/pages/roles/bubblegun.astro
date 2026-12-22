@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import bubblegunButton from '@/assets/buttons/bubblegunButton.png';
+import bubblegunKillButton from '@/assets/buttons/bubblegunKillButton.png';
+---
+
+<RoleLayout
+  id="impostors/bubblegun"
+  related={[
+    { title: '離れた相手をキルできる役職', ids: ['impostors/sniper', 'impostors/raider', 'impostors/rokurokubi'] },
+    { title: '死体を消す役職', ids: ['impostors/cleaner', 'impostors/viper'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>巨大なバブルを撃ち出すバブルガンで、プレイヤーを捕まえられるインポスターです。<br />狙って、撃って、閉じ込める。バブルに捕まった死体は誰にも通報できません。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="うちぬけ！バブルガン">
+      <p>バブルでプレイヤーを捕らえてキルできます。バブルに捕まったプレイヤーは死亡し、その死体は<b class="font-black">通報できません</b>。</p>
+      <p>バブルガンのクールダウンは通常のキルクールダウンとは別に設定されています。バブルを撃てる回数にも上限があります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="装備" icon={bubblegunButton}>バブルガンを構えます。構えているバブルガンはほかのプレイヤーからも見えます。</KeyItem>
+      <KeyItem name="バブル" icon={bubblegunKillButton}>バブルを撃ち出します。撃ち出す向きはマウスカーソルで調整できます。バブルを撃ち出すと、バブルガンをしまいます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>バブルに捕らえられて死亡したプレイヤーの死因は「バブル」になります。</p>
+      <p>構えているバブルガンはまわりから見えます。構えるのは撃つ直前にしましょう。</p>
+      <p>「会議時のバブル死体の消去」がオンの部屋では、バブルに捕まった死体は会議のときに消えます。</p>
+      <p>この役職はアルジャンのバブルケーキさんよりご考案いただきました。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

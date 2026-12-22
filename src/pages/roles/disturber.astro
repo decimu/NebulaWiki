@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import elecPolePlaceButton from '@/assets/buttons/elecPolePlaceButton.png';
+import disturbButton from '@/assets/buttons/disturbButton.png';
+---
+
+<RoleLayout
+  id="impostors/disturber"
+  related={[
+    { title: '移動を妨害する役職', ids: ['impostors/cannon', 'impostors/evilTrapper', 'crewmates/navvy'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>電気障壁でプレイヤーの移動を妨害できるインポスターです。<br />通れるはずの道が突然ふさがる。逃げ道を断ち、助けを遠ざけて、キルしやすい状況をつくりましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="電気障壁">
+      <p>専用のミニマップからポールを設置し、ポールのあいだに障壁を発生させます。障壁が張られているあいだ、プレイヤーはそこを通れなくなります。</p>
+      <p>同時に置けるポールの数と、ポールどうしの距離には上限があります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="設置" icon={elecPolePlaceButton}>ミニマップを開いて、ポールを置く場所を決めます。ひと続きのポールの配置が決まったら、右下の設置ボタンを押すとポールが設置されます。</KeyItem>
+      <KeyItem name="妨害" icon={disturbButton}>しばらくのあいだ、ポールのあいだに障壁を発生させます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ポールはミニマップから置くので、その場所まで行かなくても設置できます。</p>
+      <p>通路をふさげば、キルの現場に人が来るのを遅らせたり、逃げるクルーメイトの行く手をさえぎったりできます。</p>
+      <p>サボタージュの修理に向かう道をふさぐのも効果的です。</p>
+      <p>障壁はインポスターも通れません。自分や仲間の逃げ道までふさがないようにしましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

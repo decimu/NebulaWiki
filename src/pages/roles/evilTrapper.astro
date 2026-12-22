@@ -1,0 +1,49 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import accelTrapButton from '@/assets/buttons/accelTrapButton.png';
+import decelTrapButton from '@/assets/buttons/decelTrapButton.png';
+import killTrapButton from '@/assets/buttons/killTrapButton.png';
+---
+
+<RoleLayout
+  id="impostors/evilTrapper"
+  related={[
+    { title: 'トラップを設置する役職', ids: ['crewmates/niceTrapper'] },
+    { title: '離れた相手をキルできる役職', ids: ['impostors/sniper', 'impostors/raider', 'impostors/bubblegun'] },
+    { title: '移動を妨害する役職', ids: ['impostors/disturber', 'impostors/cannon'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>敵の妨害やキルなど、さまざまに活用できるトラップを設置するインポスターです。<br />速くする、遅くする、そして仕留める。その場にいなくても、罠が代わりにキルしてくれます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="トラップ">
+      <p>イビルトラッパーは3種類のトラップを設置できます。</p>
+      <p>トラップは設置したあと、<b class="font-black">会議を挟んでから有効になります</b>。置いてすぐには働きません。</p>
+      <p>設置には数秒かかり、そのあいだはその場から動けません。設置するトラップの種類はキー操作で切り替えられます。</p>
+      <p>トラップの設置にはコストを使います。加速トラップと減速トラップは1、キルトラップは設定された値のコストを使い、コストが足りないトラップは設置できません。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="加速トラップ" icon={accelTrapButton}>踏むと移動速度が上昇するトラップです。</KeyItem>
+      <KeyItem name="減速トラップ" icon={decelTrapButton}>踏むと移動速度が低下するトラップです。</KeyItem>
+      <KeyItem name="キルトラップ" icon={killTrapButton}>ほかのプレイヤーからは見えないトラップです。踏んだプレイヤー（味方を除く）をキルします。イビルトラッパーのキルクールダウンが明けているあいだだけ発動します。設定によっては、仕掛けるときに独特な設置音が鳴ります。</KeyItem>
+      <KeyItem name="壊れたキルトラップ">キルトラップが発動するのは一度きりです。プレイヤーをキルしたトラップは壊れ、すべてのプレイヤーから見えるようになります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>キルトラップにかかって死亡したプレイヤーの死因は「トラップ死」になります。</p>
+      <p>キルトラップが発動すると、キルクールダウンが始まります。逆に、自分でキルした直後はクールダウンが明けるまでトラップが発動しません。</p>
+      <p>キルトラップは、自分がその場にいなくても発動します。離れた場所で誰かと一緒にいれば、アリバイをつくれます。</p>
+      <p>キルトラップの設置音は設定された範囲にいるプレイヤーに聞こえます。人がいないときに仕掛けましょう。</p>
+      <p>有効になるのは次の会議のあとです。人がよく通るタスクの場所や通路に、早めに仕掛けておきましょう。</p>
+      <p>減速トラップは逃げるクルーメイトの足を止めるのに使えます。加速トラップはキルのあとに現場を離れるための通り道に置くと便利です。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

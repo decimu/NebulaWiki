@@ -1,0 +1,32 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="impostors/viper"
+  related={[
+    { title: '死体を消す役職', ids: ['impostors/cleaner', 'impostors/destroyer', 'neutral/vulture'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死体を溶かす毒でキルするインポスターです。<br />キルした死体は時間とともに溶けていく。発見が遅れれば、死体そのものは残りません。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="溶解毒" label="役職の特徴">
+      <p>ヴァイパーは通常のキルの代わりに、毒でプレイヤーをキルします。</p>
+      <p>ヴァイパーがキルしたプレイヤーの死体は、時間をかけて溶けていきます。溶けきるまでの時間は設定で決まります。</p>
+      <p>「痕跡の残存」がオンの部屋では、死体が溶けたあとに痕跡が残ります。「痕跡を通報可能」がオンの部屋では、その痕跡を通報できます。</p>
+    </Ability>
+
+    <Tips>
+      <p>ヴァイパーにキルされたプレイヤーの死因は「溶解」になります。</p>
+      <p>死体が溶けきる前に見つかれば、ふつうの死体と同じように通報されます。人が来ない場所でキルしましょう。</p>
+      <p>痕跡が残らない部屋や、痕跡を通報できない部屋では、溶けきった死体が通報されることはありません。会議が開かれないまま、次のキルを狙えます。</p>
+      <p>ヴァイパーのキルクールダウンは通常のキルクールダウンを基準にして設定で決まります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

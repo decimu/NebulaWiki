@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import markButton from '@/assets/buttons/markButton.png';
+import cannonButton from '@/assets/buttons/cannonButton.png';
+---
+
+<RoleLayout
+  id="impostors/cannon"
+  related={[
+    { title: '移動を妨害する役職', ids: ['impostors/disturber', 'crewmates/navvy', 'ghostRoles/clog'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>周囲のプレイヤーをぶっ飛ばす空気砲をもつインポスターです。<br />邪魔な相手は力ずくでどかせばいい。固まって動く集団も一発でばらばらにできます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="空気砲">
+      <p>着弾点をマークしておき、専用のミニマップから空気砲を撃ちこみます。空気砲は着弾点のまわりにいるプレイヤーを吹き飛ばします。</p>
+      <p>着弾点から離れているプレイヤーほど、吹き飛ばされにくくなります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="マーク" icon={markButton}>その場に、空気砲を撃ちこむ着弾点をマークします。マークはほかのプレイヤーからは見えません。同時に置けるマークの数には上限があります。</KeyItem>
+      <KeyItem name="空気砲" icon={cannonButton}>専用のマップを開き、着弾点を指定して空気砲を撃ちます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>空気砲そのものにキルの力はありません。固まって動くクルーメイトをばらけさせて、キルしやすい状況をつくるために使いましょう。</p>
+      <p>マークはほかのプレイヤーから見えないので、人が集まりやすい場所にあらかじめ置いておけます。</p>
+      <p>空気砲は専用のマップから撃つので、着弾点から離れた場所にいても使えます。</p>
+      <p>「タスク中のプレイヤーを吹っ飛ばし可能」がオンの部屋では、タスクをしているプレイヤーも吹き飛ばせます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

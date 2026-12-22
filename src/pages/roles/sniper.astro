@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import snipeButton from '@/assets/buttons/snipeButton.png';
+---
+
+<RoleLayout
+  id="impostors/sniper"
+  related={[
+    { title: '離れた相手をキルできる役職', ids: ['impostors/raider', 'impostors/rokurokubi', 'impostors/bubblegun'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>通常のキルができない代わりに、スナイパーライフルで遠隔キルができるインポスターです。<br />姿を見せる必要はない。壁の向こうや画面の外にいる相手を一発で仕留めましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="スナイパーライフル">
+      <p>スナイパーライフルで、遠くのプレイヤーを狙撃できます。壁を隔てた先にいるプレイヤーもキルできます。</p>
+      <p>スナイパーは通常のキルができません。キルの手段は狙撃だけです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="装備/格納" icon={snipeButton}>スナイパーライフルを構えます。構えているときに押すと、ライフルをしまいます。構えているスナイパーライフルはほかのプレイヤーからも見えます。</KeyItem>
+      <KeyItem name="狙撃">スナイパーライフルを構えているあいだだけ、狙撃ボタンが光ります。照準はマウスカーソルの方向に合わせます。キルのキーボードショートカットを使うか、画面の中央付近で左クリックして狙撃するのがおすすめです。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>生存者の当たり判定はキャラクターの中心付近にあります。</p>
+      <p>発砲すると、設定された範囲の中にいるプレイヤーは、発砲した位置を示す通知を受け取ります。</p>
+      <p>「エイムアシスト」がオンの部屋では、ライフルを構えてしばらくすると、生存者や死体を指すガイドラインが表示されます。線に沿って発砲すれば、キルが格段に決まりやすくなります。</p>
+      <p>狙撃でキルされたプレイヤーの死因は「狙撃」になります。</p>
+      <p>構えているライフルはまわりから見えます。人のいない場所で構えて、撃ったらすぐにしまいましょう。</p>
+      <p>死体から遠い場所にいても、発砲の通知で位置を知られることがあります。近くに人がいないことを確かめてから撃ちましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

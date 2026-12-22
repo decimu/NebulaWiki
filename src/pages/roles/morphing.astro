@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import sampleButton from '@/assets/buttons/sampleButton.png';
+import morphButton from '@/assets/buttons/morphButton.png';
+---
+
+<RoleLayout
+  id="impostors/morphing"
+  related={[
+    { title: '見た目を変える役職', ids: ['impostors/illusioner', 'impostors/painter', 'impostors/camouflager'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>プレイヤーの見た目を採取して変身できるインポスターです。<br />目撃されてもかまわない。見られるのは採取した別の誰かの姿です。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="モーフィング">
+      <p>プレイヤーの見た目を採取し、その見た目に変身できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="採取" icon={sampleButton}>プレイヤーの現在の見た目を採取します。採取した見た目を会議のあとに持ち越せるかどうかは、設定で変わります。</KeyItem>
+      <KeyItem name="変身" icon={morphButton}>採取した見た目に変身します。効果時間が終わるか、変身中にもう一度能力を使うと、元の見た目に戻ります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>クルーメイトに変身してキルすれば、目撃者はそのクルーメイトがキルしたと証言します。</p>
+      <p>変身した相手本人と鉢合わせすると、同じ見た目が2人いることになり、変身がばれます。相手のいる場所から離れて動きましょう。</p>
+      <p>採取するのは相手の現在の見た目です。見た目を変えられているプレイヤーから採取すると、その変えられた見た目を採取することになります。</p>
+      <p>元の見た目に戻る瞬間を見られないように、効果時間の残りに気を配りましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,0 +1,42 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import graffitiButton from '@/assets/buttons/graffitiButton.png';
+---
+
+<RoleLayout
+  id="impostors/graffiti"
+  related={[
+    { title: '偽の情報をつくる役職', ids: ['impostors/alien', 'impostors/stirrer', 'ghostRoles/noiseghost'] },
+    { title: '本物のメッセージを遺す役職', ids: ['modifiers/dyingMessage'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>血文字のダイイングメッセージのような落書きを残せるインポスターです。<br />死者の言葉は疑われにくい。その信用を借りて、スプレー1本で会議を思いどおりに動かしましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="スプレー1本のゲリラアート">
+      <p>専用のミニマップで好きな場所を選び、そこに手書きの落書きを残します。</p>
+      <p>落書きは、<RoleLink id="modifiers/dyingMessage" />を持つプレイヤーが死亡時に遺すメッセージと同じ見た目をしています。</p>
+      <p>落書きできる回数には上限があります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="落書き" icon={graffitiButton}>ミニマップを開き、指定した場所に落書きします。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>落書きはミニマップで場所を選ぶので、その場所まで行かなくても残せます。会議中にも使えます。</p>
+      <p>落書きを書きこめる時間は限られています。何を書くかを決めてから始めましょう。</p>
+      <p>落書きの近くを通ったプレイヤーは、次の会議でその内容を見返せます。人がよく通る場所に残すと、多くのプレイヤーの目に入ります。</p>
+      <p>死体の近くに、クルーメイトの名前や色を書けば、そのクルーメイトに疑いを向けられます。</p>
+      <p>ダイイングメッセージが出ない設定の部屋では、落書きはインポスターのしわざだとわかってしまいます。部屋の設定を確かめておきましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

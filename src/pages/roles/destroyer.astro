@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="impostors/destroyer"
+  related={[
+    { title: '死体を消す役職', ids: ['impostors/cleaner', 'impostors/viper', 'impostors/bubblegun'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>プレイヤーを押し潰す、パワー系のインポスターです。<br />時間はかかるが、死体は残らない。潰しきってしまえば、通報される心配もありません。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="クラッシュキル">
+      <p>デストロイヤーは通常のキルの代わりに、プレイヤーを押し潰す<b class="font-black">クラッシュキル</b>ができます。</p>
+      <p>クラッシュキルは少し時間がかかりますが、その場に死体を残しません。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="血痕">「血痕の残存」がオンの部屋では、キルの現場に被害者の色の<b class="font-black">血痕</b>が残ります。血痕は通報できませんが、重要な推理材料のひとつになります。会議をまたいでも消えません。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>キルする相手の左右に十分なスペースがないと、キルできません。狭い場所に気をつけましょう。</p>
+      <p>押し潰しているあいだ、その音がまわりにも漏れ聞こえます。音が聞こえる範囲は設定で変わります。</p>
+      <p>「キル現場をレポート可能」がオンの部屋では、押し潰している最中のキル現場を通報できます。潰しきると通報できなくなります。</p>
+      <p>クラッシュキルで死亡したプレイヤーの死因は「圧死」になります。</p>
+      <p>クラッシュキルには時間がかかります。人通りの少ない場所で、まわりに誰もいないことを確かめてから始めましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

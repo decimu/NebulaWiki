@@ -1,0 +1,33 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="impostors/evilGuesser"
+  related={[
+    { title: '役職を推察する役職', ids: ['crewmates/niceGuesser', 'modifiers/guesser', 'neutral/nemesis', 'impostors/snatcher'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>会議中にプレイヤーの能力を推察して、キルできるインポスターです。<br />会議のさなかにもキルができる。正体を見抜いた相手から、ひとりずつ消していきましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="推察" label="役職の特徴">
+      <p>会議中にプレイヤーの役職を<b class="font-black">推察</b>できます。当たれば、推察された相手はキルされます。</p>
+      <p>ただし、推察に失敗すると<b class="font-black">代わりに自分が死んでしまいます</b>。</p>
+      <p>推察できる回数にはゲーム全体と会議ごとのそれぞれに上限があります。</p>
+    </Ability>
+
+    <Tips>
+      <p>会議中のキルにはキルクールダウンも目撃者も関係ありません。役職を名乗り出たクルーメイトは、そのまま推察の的になります。</p>
+      <p>外せばインポスターがひとり減ります。相手が本当のことを言っているかを見極めてから撃ちましょう。</p>
+      <p>シェリフやナイスゲッサーのように、インポスターにとって危険な役職から狙うと効果的です。</p>
+      <p>会議中に使える能力が複数あるときは、能力のアイコンを右クリックすると能力を切り替えられます。</p>
+      <p>推察されたプレイヤーの死因は「推察」、推察に失敗して死亡した場合の死因は「推察失敗」になります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

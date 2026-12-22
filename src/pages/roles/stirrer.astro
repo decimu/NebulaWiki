@@ -1,0 +1,43 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import stirButton from '@/assets/buttons/stirButton.png';
+import fakeSaboButton from '@/assets/buttons/fakeSaboButton.png';
+---
+
+<RoleLayout
+  id="impostors/stirrer"
+  related={[
+    { title: '時間差でキルする役職', ids: ['impostors/creeping', 'impostors/thurifer', 'impostors/whammy'] },
+    { title: '偽の情報をつくる役職', ids: ['impostors/alien', 'impostors/graffiti'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>偽サボタージュでプレイヤーを妨害するインポスターです。<br />その警報はひとりにしか聞こえていない。偽物だと見抜けなければ、そのまま命を落とします。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="偽サボタージュ">
+      <p>プレイヤーにチャージを付与し、付与したチャージを消費して<b class="font-black">偽サボタージュ</b>を引き起こします。</p>
+      <p>偽サボタージュはチャージを持っているプレイヤーにだけ起こります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="幻惑" icon={stirButton}>プレイヤーに、偽サボタージュの発動に必要なチャージを与えます。</KeyItem>
+      <KeyItem name="偽サボタージュ" icon={fakeSaboButton}>プレイヤーの持つチャージをひとつ消費して、偽サボタージュを引き起こします。偽サボタージュの種類はプレイヤーごとにランダムに決まります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>偽サボタージュは、受けたプレイヤーが自分の手でサボタージュを復旧しようとすると、すぐに解除されます。</p>
+      <p>偽の緊急サボタージュを復旧しないまま時間切れまで放置すると、偽サボタージュを受けたプレイヤーは死亡します。</p>
+      <p>偽の緊急サボタージュで死亡したプレイヤーの死因は「幻惑死」になります。</p>
+      <p>多くのプレイヤーにチャージを配っておくほど、一度の偽サボタージュで多くのプレイヤーを動かせます。</p>
+      <p>偽サボタージュを受けたプレイヤーは、復旧のために持ち場を離れます。ひとりで復旧に向かった相手はキルしやすくなります。</p>
+      <p>偽サボタージュを受けていないプレイヤーには、何も起きていないように見えます。「サボタージュが来た」と言うプレイヤーと言わないプレイヤーに分かれるので、会議が混乱します。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

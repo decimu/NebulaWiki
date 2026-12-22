@@ -1,0 +1,42 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import axeButton from '@/assets/buttons/axeButton.png';
+---
+
+<RoleLayout
+  id="impostors/raider"
+  related={[
+    { title: '大量キルが狙える役職', ids: ['impostors/gimlet', 'impostors/berserker', 'impostors/cupid'] },
+    { title: '離れた相手をキルできる役職', ids: ['impostors/sniper', 'impostors/rokurokubi', 'impostors/bubblegun'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>通常のキルができない代わりに、斧を投げて大量キルができるインポスターです。<br />一投で何人でも倒せる。固まって歩けば安全だという常識を、斧一本でひっくり返します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="暴乱の戦斧">
+      <p>斧を構えて、狙った方向へ投げます。投げた斧は壁に刺さるまでに触れたプレイヤー全員をキルします。</p>
+      <p>レイダーは通常のキルができません。キルの手段は斧だけです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="装備/格納" icon={axeButton}>斧を構えます。構えているときに押すと、斧をしまいます。構えている斧はほかのプレイヤーからも見えます。</KeyItem>
+      <KeyItem name="投擲">斧を構えているあいだだけ、投擲ボタンが光ります。斧はマウスカーソルの方向に飛びます。キルのキーボードショートカットを使うか、画面の中央付近で左クリックして投げるのがおすすめです。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>生存者の当たり判定はキャラクターの中心付近にあります。お腹を狙って投げましょう。</p>
+      <p>斧でキルされたプレイヤーの死因は「殴死」になります。</p>
+      <p>投げた斧はマップ上に残り、重要な証拠になります。</p>
+      <p>構えている斧はまわりから見えます。構えるのは投げる直前にしましょう。</p>
+      <p>長い通路の端から投げれば、通路にいるプレイヤーをまとめてキルできます。</p>
+      <p>「フレンドリーファイア」がオンの部屋では、仲間のインポスターも斧に当たります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,0 +1,42 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import balloonButton from '@/assets/buttons/balloonButton.png';
+---
+
+<RoleLayout
+  id="impostors/whammy"
+  related={[
+    { title: '時間差でキルする役職', ids: ['impostors/creeping', 'impostors/thurifer', 'impostors/stirrer'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>タスクや緊急タスクに<b class="font-black">風船</b>を仕掛けて、ゲームの進行を妨害するインポスターです。<br />まじめにタスクをする人ほど引っかかる。風船を手にしたら、その人のタスクは後回しです。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="それを付けられたら、終わり？">
+      <p>タスクや緊急タスクに風船を仕掛けて、そのタスクに触れたプレイヤーに風船を拾わせます。</p>
+      <p>風船を手にしたプレイヤーは、制限時間のうちに風船を割らないと死亡します。</p>
+      <p>風船は持っている数だけ仕掛けられます。ゲーム開始時に設定された数の風船を持っていて、キルするたびに増えます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="設置" icon={balloonButton}>タスクや緊急タスクに風船を仕掛けます。自分を含むプレイヤーがそのタスクに触れると、風船を手にします。設定によっては、仕掛けるときにまわりに聞こえる音が鳴ります。</KeyItem>
+      <KeyItem name="パチンコ">マップ内にいくつかあるパチンコで風船を割れます。設定された数のパチンコを回れば、確実に風船を割れます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>風船は風になびきます。強い風が吹きそうな場所に行ってみると……？</p>
+      <p>風船を割れずに宙吊りにされたプレイヤーの死因は「宙吊り」になります。</p>
+      <p>風船を仕掛けたタスクには、自分が触れても風船を手にしてしまいます。仕掛けた場所を覚えておきましょう。</p>
+      <p>風船を手にしたプレイヤーは、パチンコを探して動き回ることになります。タスクが遅れるうえに、ひとりになりやすいので、キルの機会にもなります。</p>
+      <p>緊急タスクに仕掛ければ、サボタージュを直しに来たプレイヤーに風船を拾わせられます。</p>
+      <p>風船を仕掛けるには数秒かかり、そのあいだは動けません。仕掛けるたびに、キルクールダウンも設定されたぶんだけ延びます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

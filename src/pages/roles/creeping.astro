@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import poisonButton from '@/assets/buttons/poisonButton.png';
+---
+
+<RoleLayout
+  id="impostors/creeping"
+  related={[
+    { title: '時間差でキルする役職', ids: ['impostors/thurifer', 'impostors/whammy', 'impostors/stirrer'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>遅効性の毒を仕掛けて、時間差でキルできるインポスターです。<br />仕掛けてから倒れるまでの時間が、そのままアリバイになる。通常のキルと使い分けて、巧みに立ち回りましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="這い寄る終焉">
+      <p>プレイヤーに毒を仕掛けます。毒を仕掛けられたプレイヤーは、決められた時間のうちに<b class="font-black">解毒</b>しないと死亡します。</p>
+      <p>毒は通常のキルとは別のボタンで仕掛けます。毒のクールダウンはキルクールダウンを基準にして設定で決まります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="毒" icon={poisonButton}>プレイヤーに毒を仕掛けます。このとき、キルと同じように相手の位置へ移動する<b class="font-black">ブリンク</b>が発生します。</KeyItem>
+      <KeyItem name="救急箱">毒を仕掛けられたプレイヤーは、救急箱を使って解毒できます。救急箱はマップ中にひとつだけ出現します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>緊急会議中にも、毒はプレイヤーを蝕みます。毒が回りきれば、会議中でも死亡します。</p>
+      <p>毒を仕掛けた相手の名前の横には、毒が回るまでの残り時間が表示されます。</p>
+      <p>救急箱の出現位置はマップごとに決まっています。Skeld は医務室、MIRA HQ は発射台か保管庫の奥、Polus は研究室の奥か酸素ルーム（ボンベの部屋の奥）、Airship はメインホール（左上のベッド）か電気室の左下、Fungle はスプラッシュゾーンの部屋の中か研究室の左下です。</p>
+      <p>毒で死亡したプレイヤーの死因は「毒死」になります。</p>
+      <p>毒を仕掛けるときはブリンクが発生するので、まわりから見ればキルしに行ったのと同じ動きになります。仕掛ける瞬間を見られないようにしましょう。</p>
+      <p>救急箱から遠い場所で毒を仕掛ければ、相手は解毒に間に合いにくくなります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

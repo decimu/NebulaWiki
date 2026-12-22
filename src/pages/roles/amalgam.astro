@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import amalgamButton from '@/assets/buttons/amalgamButton.png';
+---
+
+<RoleLayout
+  id="impostors/amalgam"
+  related={[
+    { title: '役職を操作する役職', ids: ['impostors/snatcher', 'impostors/cupid', 'neutral/chainShifter'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>融合した役職の能力を同時に使用できるインポスターです。<br />ひとつの役職では足りないなら、まとめて取り込めばいい。組み合わせしだいで、ひとつの役職にはできない動きができます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="とけてつないで、いっぱいつよい">
+      <p>ほかの役職の能力を融合して、自分の能力として同時に使えます。融合できる回数には上限があります。</p>
+      <p>「ランダム融合」がオンの部屋では、いくつかの役職の能力が最初から融合されています。融合されている役職はヘルプ画面の「情報」タブで確認できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="融合" icon={amalgamButton}>能力を融合します。一度融合した能力は取り外せません。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p><b class="font-black">キル、エイム能力</b>と<b class="font-black">ミニマップに関連する能力</b>は、それぞれ同時にひとつまでしか融合できません。</p>
+      <p>キー割り当てが有効なのは、キル、エイム能力だけです。</p>
+      <p>融合できる役職は設定「役職フィルタ」で決まります。いまの設定で融合できる役職はゲーム内のヘルプ画面に一覧で表示されます。</p>
+      <p>一度融合した能力は取り外せません。融合できる回数を早めに使い切らず、試合の流れを見てから選ぶのも手です。</p>
+      <p>「融合した役職で推察可能」がオンの部屋では、融合した役職の名前でも推察されます。ゲッサーがいる試合では、能力を見せる相手を選びましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

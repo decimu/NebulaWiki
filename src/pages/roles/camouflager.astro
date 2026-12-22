@@ -1,0 +1,37 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import camoButton from '@/assets/buttons/camoButton.png';
+---
+
+<RoleLayout
+  id="impostors/camouflager"
+  related={[
+    { title: '見た目を変える役職', ids: ['impostors/morphing', 'impostors/painter', 'impostors/illusioner'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>全プレイヤーの見た目を真っ黒にしてしまうカモフラージュを発生させられるインポスターです。<br />誰が誰だかわからない。その混乱がキルにも言い逃れにも使えます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="カモフラージュ">
+      <p><b class="font-black">カモフラージュ</b>を発動すると、効果時間のあいだ全プレイヤーの見た目が真っ黒になり、互いを識別できなくなります。</p>
+      <p>設定によっては、死亡したあともカモフラージュを発動できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="カモ" icon={camoButton}>全プレイヤーの見た目を真っ黒にします。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>カモフラージュのあいだにキルすれば、目撃されても誰がキルしたのかを見分けられません。人が集まっている場所ほど効果的です。</p>
+      <p>カモフラージュが起きたこと自体は全員にわかります。効果が切れる前に、死体のそばを離れておきましょう。</p>
+      <p>死亡後も発動できる部屋では、追放されたあとも仲間のキルを助けられます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

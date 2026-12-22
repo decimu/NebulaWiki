@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import cleanButton from '@/assets/buttons/cleanButton.png';
+---
+
+<RoleLayout
+  id="impostors/cleaner"
+  related={[
+    { title: '死体を消す役職', ids: ['impostors/viper', 'impostors/destroyer', 'neutral/vulture'] },
+    { title: '死体を運べる役職', ids: ['impostors/reaper'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死体を消し去れるインポスターです。<br />死体がなければ、通報はされない。証拠を消して、次のキルまでの時間を稼ぎましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="死体消去">
+      <p>近くにある死体を消し去れます。</p>
+      <p>「キルと能力クールダウンの同期」がオンの部屋では、キルと死体消去のクールダウンが<b class="font-black">同期</b>しています。キルか死体消去の片方を発動すると、もう片方のクールダウンも同時にリセットされます。</p>
+      <p>オフの部屋ではキルと同時に死体消去のクールダウンが5秒だけ上がります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="消去" icon={cleanButton}>死体を消し去ります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>クールダウンが同期している部屋では、自分でキルした死体をすぐには消せません。仲間がキルした死体を消す役に回ると、能力を活かしやすくなります。</p>
+      <p>死体を消しても、キルされたプレイヤーがいなくなったことは隠せません。バイタルを見られる役職や、次の会議での人数確認には注意しましょう。</p>
+      <p>自分でキルした死体を消したいときは、クールダウンが明けるまで死体のそばで待つことになります。人が来ない場所でキルしましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
