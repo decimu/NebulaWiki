@@ -1,0 +1,31 @@
+---
+// YouTube の埋め込み。投稿者の許可を取った動画だけを載せる
+// id は動画 URL の v= のあとの11文字（https://www.youtube.com/watch?v=XXXXXXXXXXX）
+interface Props {
+  id: string;
+  title: string;
+  // 投稿者の表示。url はチャンネルや動画のページ
+  by?: string;
+  url?: string;
+}
+
+const { id, title, by, url } = Astro.props;
+const link = 'underline underline-offset-3 transition-colors hover:text-hover';
+---
+
+<figure class="m-0">
+  <div class="frame aspect-video overflow-hidden bg-well">
+    <iframe
+      src={`https://www.youtube-nocookie.com/embed/${id}`}
+      title={title}
+      loading="lazy"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+      class="block size-full border-0"></iframe>
+  </div>
+  <figcaption class="mt-2 text-[15px] leading-[1.7]">
+    <span class="font-bold">{title}</span>
+    {by && <span class="ml-2 text-mute">{url ? <a href={url} target="_blank" rel="noopener" class={link}>{by}</a> : by}</span>}
+  </figcaption>
+</figure>
