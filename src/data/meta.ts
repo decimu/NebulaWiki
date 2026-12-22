@@ -156,8 +156,8 @@ export const lighten = (hex: string, t = 0.45) => {
   return `rgb(${m((n >> 16) & 255)} ${m((n >> 8) & 255)} ${m(n & 255)})`;
 };
 
-// 役職ページの URL。同じ名前の役職が2つの陣営にあるもの（ジェイラー）は、モディファイア側の URL を変える
-const slugOverrides: Record<string, string> = { 'modifiers/jailer': 'jailerModifier' };
+// ジェイラーはインポスターとモディファイアの両方にあるため、この2つだけ URL に陣営を挟む
+const slugOverrides: Record<string, string> = { 'impostors/jailer': 'impostor/jailer', 'modifiers/jailer': 'modifier/jailer' };
 export const roleSlug = (role: Role) => slugOverrides[role.id] ?? role.id.split('/')[1];
 export const roleHref = (role: Role) => `${base}roles/${roleSlug(role)}/`;
 export const factionHref = (key: string) => `${base}roles/#f-${key}`;
