@@ -3,10 +3,12 @@ import { Image } from 'astro:assets';
 import Layout from '@/layouts/index.astro';
 import Button from '@/components/button.astro';
 import Media from '@/components/media.astro';
+import Options from '@/components/options.astro';
 import RoleIcon from '@/components/role-icon.astro';
 import RoleTile from '@/components/role-tile.astro';
 import Section from '@/components/section.astro';
 import YouTube from '@/components/youtube.astro';
+import optionData from '@/data/options.json';
 import { factionHref, factionName, factionOf, groupHref, groupsOf, lighten, roleById, tagByKey } from '@/data/meta';
 
 interface Props {
@@ -24,6 +26,7 @@ const role = roleById(id);
 const faction = factionOf(role);
 const roleTags = role.tags.map(tagByKey).filter((t) => t !== undefined);
 const roleGroups = groupsOf(role);
+const options = (optionData as Record<string, { name: string; desc: string }[]>)[id] ?? [];
 const hasShot = Boolean(shot) || (Boolean(shotNote) && import.meta.env.DEV);
 
 const wins =
@@ -107,6 +110,15 @@ const wins =
     </div>
 
     <slot />
+
+    {
+      options.length > 0 && (
+        <Section id="options" title="設定項目">
+          <p class="mt-2 text-sub">ホストがゲームの設定で変えられる項目です。</p>
+          <Options items={options} />
+        </Section>
+      )
+    }
 
     {
       related.length > 0 && (

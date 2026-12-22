@@ -1,0 +1,31 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/doctor"
+  related={[
+    { title: '情報を集める役職', ids: ['crewmates/collator', 'crewmates/investigator', 'crewmates/oracle'] },
+    { title: 'バイタルに関係する役職', ids: ['impostors/alien', 'crewmates/busker'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>持ち歩けるバイタル「ポータブルバイタル」を持つクルーメイトです。<br />誰が生きていて、誰が死んだのか。船内のどこにいても確かめられます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ポータブルバイタル">
+      <p><b class="font-black">ポータブルバイタル</b>を使うと、どこからでもバイタルの情報を確認できます。</p>
+      <p>ポータブルバイタルには使用可能時間があります。使い切ると見られなくなりますが、タスクをこなすたびに使用可能時間がチャージされます。ためておける時間には上限があります。</p>
+    </Ability>
+
+    <Tips>
+      <p>開きっぱなしにせず、短く確認して閉じるのが基本です。残り時間は、ここぞという場面のために取っておきましょう。</p>
+      <p>誰かが死んだ瞬間をバイタルで捉えられれば、その時刻にどこにいたのかを全員に聞けます。確認した時刻を覚えておくと、会議で強い材料になります。</p>
+      <p>タスクがチャージの手段です。情報がほしいときほど、タスクを先に進めましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

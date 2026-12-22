@@ -1,0 +1,37 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import gustHookButton from '@/assets/buttons/gustHookButton.png';
+---
+
+<RoleLayout
+  id="crewmates/climber"
+  related={[
+    { title: '移動が得意な役職', ids: ['crewmates/comet', 'crewmates/niceSlip', 'crewmates/agent'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>フックショットを使って長距離を移動できるクルーメイトです。<br />狙った壁まで、ひとっ飛び。船内を誰よりも自由に駆けまわれます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="フックショット">
+      <p>フックショットを撃つと、長い距離を一気に移動できます。フックショットは<b class="font-black">マウスカーソルの向き</b>に飛びます。</p>
+      <p>フックショットが壁に刺さると、クライマーはその壁のすぐ近くまで引き寄せられます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem action="フックショットを撃つ" icon={gustHookButton}>マウスカーソルの向きにフックショットを発射します。壁に刺さると、そこまで一気に移動します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>エアシップやザ・ファングルの一部では、ふつうは歩いて渡れない場所でもフックショットで移動できます（昇降機など）。</p>
+      <p>向きを決めるのはキャラクターの向きではなく、マウスカーソルです。撃つ前にカーソルの位置を確かめる癖をつけましょう。</p>
+      <p>緊急タスクへの駆けつけや、怪しい相手から距離を取りたいときに頼りになります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

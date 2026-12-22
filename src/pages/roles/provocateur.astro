@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import embroilButton from '@/assets/buttons/embroilButton.png';
+---
+
+<RoleLayout
+  id="crewmates/provocateur"
+  related={[
+    { title: '死亡時に能力が発動する役職', ids: ['crewmates/bait', 'crewmates/noisemaker', 'crewmates/madmate'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>去り際にプレイヤーを巻き添えにする、攻撃的なクルーメイトです。<br />死なばもろとも。手を出した相手には、相応の代償を払ってもらいます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="巻き込み">
+      <p>自分にキルを仕掛けた相手を、巻き添えにできます。</p>
+      <p>タスクフェイズ中の巻き込みは、<b class="font-black">能力を発動しているあいだに起こったキル</b>でだけ発生します。発動していないときにキルされても、巻き添えにはできません。</p>
+      <p>追放されたときにも、生存者を1人巻き添えにできます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="巻き込み" icon={embroilButton}>巻き込みを発動します。効果時間のあいだにキルされると、キラーを巻き添えにします。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>効果時間は限られています。2人きりになったとき、停電のときなど、狙われそうな瞬間に合わせて発動しましょう。</p>
+      <p>「巻き込みの追加クールダウン」がある部屋では、使うたびにクールダウンが長くなります。空振りを重ねると、肝心なときに使えません。</p>
+      <p>追放でも巻き添えが出ます。プロヴォケーターを追放するかどうかは、クルーメイトにとっても慎重に決めるべき問題です。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

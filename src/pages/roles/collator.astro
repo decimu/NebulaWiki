@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import collatorSampleButton from '@/assets/buttons/collatorSampleButton.png';
+---
+
+<RoleLayout
+  id="crewmates/collator"
+  related={[
+    { title: '情報を集める役職', ids: ['crewmates/investigator', 'crewmates/oracle', 'crewmates/doctor'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>プレイヤーから採取したサンプルを照合して、陣営を調べられるクルーメイトです。<br />わかるのは「この2人は同じ陣営か、違う陣営か」だけ。結果をどう読むかが腕の見せどころです。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="サンプルの照合">
+      <p>プレイヤーから採取したサンプルを<b class="font-black">照合</b>して、プレイヤーが属する陣営を探れます。</p>
+      <p>照合には2つのサンプルを使います。採取元の2人が同じ陣営なら結果は<b class="font-black">適合</b>、違う陣営なら<b class="font-black">不適合</b>と出ます。</p>
+      <p>陣営は、サンプルを採取した時点で属していた陣営で判定されます。</p>
+      <p>「選択式の照合」がオンの部屋では、会議のときに、採取したサンプルから好きな2つを選んで照合できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="採取" icon={collatorSampleButton}>プレイヤーからサンプルを採取します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>不適合が出ても、どちらが敵なのかまではわかりません。3人目のサンプルとも照合して、少しずつ絞り込みましょう。</p>
+      <p>適合は「2人ともクルーメイト」とは限りません。インポスター同士でも適合します。</p>
+      <p><RoleLink id="crewmates/madmate" />がどの陣営のサンプルと適合するか、第三陣営を細かく区別するかは設定で変わります。試合の前に確かめておきましょう。</p>
+      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボ役職です。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

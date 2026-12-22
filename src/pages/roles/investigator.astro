@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import investigatorButton from '@/assets/buttons/investigatorButton.png';
+---
+
+<RoleLayout
+  id="crewmates/investigator"
+  related={[
+    { title: '情報を集める役職', ids: ['crewmates/collator', 'crewmates/oracle', 'crewmates/doctor'] },
+    { title: '足跡に関係する役職', ids: ['modifiers/bloody'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>犯行現場に残された足跡を調査して、情報を手に入れるクルーメイトです。<br />犯人は現場に痕跡を残す。それを見つけられるのは、あなただけです。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="足跡の調査">
+      <p>調査を始めると、しばらくのあいだ視界が変化し、<b class="font-black">犯人の足跡が見えるようになります</b>。</p>
+      <p>犯人の足跡のすぐそばにしばらくとどまると、<b class="font-black">犯人の情報</b>が得られます。</p>
+      <p>調査中でなければ、足跡は見えません。犯人が足跡を残すのは、キルの直後から設定された時間のあいだです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem action="調査する" icon={investigatorButton}>調査を始めます。効果時間のあいだだけ、犯人の足跡が見えます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>足跡はキルの現場から始まります。どちらへ伸びているかを見れば、犯人が逃げた方向がわかります。</p>
+      <p>情報を得るには、足跡のそばで立ち止まる必要があります。そのあいだは無防備なので、まわりに人がいないかを先に確かめましょう。</p>
+      <p>調査中の視界の広さは設定で変わります。狭い部屋では、死体を見つけたらすぐに調査を始めるくらいがちょうどいい場合もあります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

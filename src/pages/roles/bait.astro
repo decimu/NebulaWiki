@@ -1,0 +1,31 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/bait"
+  related={[
+    { title: '死亡時に能力が発動する役職', ids: ['crewmates/noisemaker', 'crewmates/provocateur', 'modifiers/bloody'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>キルされると、キルした相手に自分の死体を通報させるクルーメイトです。<br />ただでは死なない。命と引き換えに、犯人を会議の場へ引きずり出します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ベイトレポート">
+      <p>ベイトがキルされると、キラーは自分の意思に関係なくベイトの死体を<b class="font-black">通報</b>させられます。これをベイトレポートと呼びます。</p>
+      <p>キルから通報までには、設定された遅延があります。そのあいだにほかのプレイヤーが通報や招集をすると、ベイトレポートは不発に終わります。</p>
+      <p>設定によっては、ベイトをキルした瞬間、キラーの画面に水色のフラッシュが光ります。また、誰かがベントを使ったときにベイトの画面にフラッシュが光る設定もあります。</p>
+    </Ability>
+
+    <Tips>
+      <p>キルから間もない通報は、ベイトレポートを疑いましょう。会議が始まったら、まず誰が通報したのかを確かめるのが基本です。</p>
+      <p>通報までの遅延が長い部屋では、キラーが現場を離れてから通報が起こります。「通報者は死体のそばにいなかった」という証言が出たら、ベイトレポートの可能性があります。</p>
+      <p>遅延のあいだに別の通報や招集が入ると不発になります。キルの直後に都合よくボタンが押されたときは、その意図も考えてみましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

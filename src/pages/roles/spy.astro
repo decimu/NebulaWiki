@@ -1,0 +1,32 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/spy"
+  related={[
+    { title: '対になる役職', ids: ['crewmates/madmate'] },
+    { title: '陣営をまたぐ役職', ids: ['crewmates/jekyllAndHyde'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>インポスターに、自分を仲間だと誤認させるクルーメイトです。<br />敵の輪の中に、堂々と紛れ込む。正体を知らないのは、インポスターのほうです。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="潜入" label="役職の特徴">
+      <p>インポスターからは、スパイは仲間のインポスターのように見えます。</p>
+      <p>ただし、スパイのほうからは誰がインポスターなのかを把握できません。</p>
+    </Ability>
+
+    <Tips>
+      <p>インポスターは、仲間だと思っている相手の前では油断します。目の前でキルをしたり、ベントを使ったりする相手がいたら、それが答えです。</p>
+      <p>逆に、自分にだけ妙に協力的な相手、キルできる場面で何もしない相手も怪しいと考えられます。</p>
+      <p>スパイがいるかもしれない試合では、インポスター同士も「仲間に見える相手」を信じきれません。いるだけで敵の連携を鈍らせる役職です。</p>
+      <p>設定によっては、ゲーム開始時のタスクが一部免除されます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

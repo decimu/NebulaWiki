@@ -1,0 +1,37 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import searchButton from '@/assets/buttons/searchButton.png';
+---
+
+<RoleLayout
+  id="crewmates/psychic"
+  related={[
+    { title: '死体の位置がわかる役職', ids: ['crewmates/seer', 'crewmates/noisemaker', 'impostors/quack', 'neutral/vulture'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死体を捜索できるクルーメイトです。<br />声ならぬ声を聴き、死者のもとへ。見つけた死体は、ふつうより多くを語ってくれます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="死体の探索">
+      <p>死体を探索できます。効果時間のあいだ、青い矢印が死体を指します。</p>
+      <p>さらに、発見した死体から追加の情報を得られます。得た情報は、会議中に画面の上部に現れるアイコンから確認できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem action="探索する" icon={searchButton}>死体を探索します。効果時間のあいだ、青い矢印が死体を指します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>矢印が出なければ、その時点で死体は無いということです。「いま誰も死んでいない」も立派な情報です。</p>
+      <p>矢印が見えるのは効果時間のあいだだけです。しばらく誰にも会っていないときなど、怪しいと感じたタイミングで使いましょう。</p>
+      <p>会議が始まったら、画面上部のアイコンを忘れずに確認しましょう。追加の情報は、自分が死体を発見したときに得られます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

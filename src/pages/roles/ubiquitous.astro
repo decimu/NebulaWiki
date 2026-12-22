@@ -1,0 +1,44 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import droneButton from '@/assets/buttons/droneButton.png';
+import droneCallBackButton from '@/assets/buttons/droneCallBackButton.png';
+import droneHackButton from '@/assets/buttons/droneHackButton.png';
+---
+
+<RoleLayout
+  id="crewmates/ubiquitous"
+  related={[
+    { title: '離れた場所の状況がわかる役職', ids: ['crewmates/echo', 'crewmates/doppelganger', 'impostors/marionette'] },
+    { title: 'ドアに関係する役職', ids: ['crewmates/niceSlip', 'crewmates/navvy'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>周囲の様子を確認できるドローンを操作するクルーメイトです。<br />自分は動かず、目と耳だけを飛ばす。できることが多いぶん、使いこなすには慣れが必要です。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ドローン">
+      <p>ドローンを使って、さまざまな情報を集められます。ドローンを操縦したり、ドローンの近くの様子をいろいろな方法で把握できます。</p>
+      <p>ドローンを操作できる時間には限りがあります。操作時間が終わると、次に操作できるまでクールダウンが入ります。</p>
+      <p>デタッチされたドローンは、周囲のプレイヤーを検出してマップに映します。ボイスチャットを使う部屋では、マイクとしても働き、まわりの声を拾います。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem action="ドローンを操作する" icon={droneButton}>アタッチされたドローンと視点を切り替えます。マップ上にアタッチされたドローンがいないときは、手元に新しいドローンを呼び出します。</KeyItem>
+      <KeyItem action="ドローンを呼び戻す" icon={droneCallBackButton}>アタッチされたドローンを呼び戻します。呼び戻されたドローンは、マップ上からいなくなります。</KeyItem>
+      <KeyItem action="ドアをこじ開ける" icon={droneHackButton}>アタッチされたドローンの周辺にある扉をこじ開けます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>視点をドローンに移しているあいだ、自分の体はその場に残ります。操縦を始める前に、安全な場所かどうかを確かめましょう。</p>
+      <p>ドアをこじ開ける能力は、ドアサボタージュで閉じ込められた味方を助けるのに使えます。</p>
+      <p>デタッチしたドローンがプレイヤーを検出する範囲は、フリープレイで目で見て確かめられます。慣れるまでは、フリープレイで一通り触っておくのがおすすめです。</p>
+      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボで、SuperNewRoles にも登場しました。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

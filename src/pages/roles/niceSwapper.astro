@@ -1,0 +1,31 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/niceSwapper"
+  related={[
+    { title: '投票を操作する役職', ids: ['impostors/evilSwapper', 'crewmates/mayor', 'crewmates/fixer', 'crewmates/justice'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>緊急会議で、投じられた票を入れ替えられるクルーメイトです。<br />集まった票の行き先を、ひっくり返す。会議の結末を書き換える一手です。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="スワップ">
+      <p>緊急会議中に2人を選ぶと、その2人に投じられた票が入れ替わります。</p>
+      <p>スワップできる回数には上限があります。</p>
+    </Ability>
+
+    <Tips>
+      <p>味方が追放されそうな会議では、その味方と、追放したい相手を入れ替えましょう。集まった票が、そのまま相手に向かいます。</p>
+      <p>入れ替える2人を公開するかどうかも作戦です。先に知られると、投票先を変えられてしまいます。</p>
+      <p>票を入れ替えられる役職には<RoleLink id="impostors/evilSwapper" />もいます。結果がおかしいと感じたら、誰がスワップしたのかを話し合いましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

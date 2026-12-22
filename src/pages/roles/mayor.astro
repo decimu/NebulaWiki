@@ -1,0 +1,33 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/mayor"
+  related={[
+    { title: '投票を操作する役職', ids: ['crewmates/niceSwapper', 'crewmates/fixer', 'crewmates/justice', 'modifiers/tieBreaker'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>会議で複数の票を投じられるクルーメイトです。<br />1票では動かない会議も、まとめて投じれば動かせる。票の重さで船を導きます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="複数票とストック">
+      <p>メイヤーは、複数の票を一気に投じたり、あとの会議のために票をストックしたりできます。</p>
+      <p>会議ごとに票が割り当てられ、1回の投票で投じられる票数には最小と最大があります。使わなかった票は、設定された上限までストックされます。</p>
+      <p>手持ちの票をすべて投じた場合は、票はストックされません。</p>
+      <p>「固定票メイヤー化」がオンの部屋では、毎回決まった数の票を投じる、わかりやすいメイヤーになります。</p>
+    </Ability>
+
+    <Tips>
+      <p>確信のない会議では票を抑え、ここぞという会議でまとめて投じましょう。与えられた票をどこで使うかが、メイヤーの仕事です。</p>
+      <p>票数の多さは、敵にとっても脅威です。メイヤーだと知られれば狙われやすくなるので、名乗るタイミングは慎重に。</p>
+      <p>票の入れ替えができる<RoleLink id="crewmates/niceSwapper" />や<RoleLink id="impostors/evilSwapper" />がいる試合では、まとめた票がそのまま別の人に移ることもあります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

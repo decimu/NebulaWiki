@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import lanternPlaceButton from '@/assets/buttons/lanternPlaceButton.png';
+import lanternButton from '@/assets/buttons/lanternButton.png';
+---
+
+<RoleLayout
+  id="crewmates/phosphorus"
+  related={[
+    { title: '視界を変える役職', ids: ['ghostRoles/lumine', 'impostors/nightmare', 'modifiers/nighty'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>周囲を明るく照らすランタンを設置できるクルーメイトです。<br />暗がりに光を。インポスターがいちばん嫌うのは、見られていることです。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ランタン">
+      <p>周囲を照らすランタンを設置できます。ランタンの光は、壁を隔てた先にも視界をもたらします。</p>
+      <p>ランタンは、すべて設置したあと、会議を挟むと有効になります。有効になったランタンは、好きなときに点灯できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="設置" icon={lanternPlaceButton}>ランタンを設置します。</KeyItem>
+      <KeyItem name="ランプ" icon={lanternButton}>ランタンを点灯させます。点灯している時間と、次に点灯できるまでの時間は設定で変わります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>キルが起こりやすい場所、死体が隠されやすい場所に置きましょう。見られるかもしれないと思わせるだけで、インポスターは動きにくくなります。</p>
+      <p>ランタンは全部置き終えないと有効になりません。置き場所に迷って持ち続けるより、早く置いて会議を迎えるほうが得です。</p>
+      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボで、SuperNewRoles にも登場しました。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

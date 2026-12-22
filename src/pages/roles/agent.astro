@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import agentButton from '@/assets/buttons/agentButton.png';
+---
+
+<RoleLayout
+  id="crewmates/agent"
+  related={[
+    { title: 'タスクが鍵になる役職', ids: ['crewmates/doctor', 'crewmates/jekyllAndHyde', 'crewmates/spy'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>他人のタスクを肩代わりできるクルーメイトです。<br />自分の分を終えたら、次は誰かの分。タスク勝利をいちばん近くまで引き寄せる働き者！<br />ベントで移動できるので、インポスターと間違われないように。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="タスクの代行">
+      <p>持っているタスクをすべて終えると、タスクを<b class="font-black">代行</b>できます。代行するたびに、追加のタスクが手に入ります。</p>
+      <p>追加のタスクは全体のタスクノルマを増やしません。それでいて、クリアすれば達成したノルマとして数えられます。まだタスクを終えていない誰かの分を、代わりに進められるということです。</p>
+      <p>エージェントはベントも使えます。離れた場所のタスクへすばやく移動して、タスクの進みをさらに早められます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="代行" icon={agentButton}>手持ちのタスクをすべて終えると押せます。押すと追加のタスクを受け取ります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ベントに出入りするところを見られると、インポスターと見分けがつきません。疑われたときにどう説明するかを、先に考えておくと安心です。</p>
+      <p>追加のタスクは、終わらせてはじめて進捗になります。代行したら、会議をまたぐ前に片づけるつもりで動きましょう。</p>
+      <p>「先んじてタスクを完遂されると自殺する」がオンの部屋では、ほかの生存者に先に全タスクを終えられるとエージェントは自殺します。のんびりしていると命取りです。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

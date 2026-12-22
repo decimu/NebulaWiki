@@ -1,0 +1,19 @@
+---
+// 設定項目の一覧。ホストがゲームの設定画面で変えられる項目を、名前と説明の組で並べる
+interface Props {
+  items: { name: string; desc: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="card mt-3.5 px-5">
+  {
+    items.map((item) => (
+      <div class="border-t border-line py-3 first:border-t-0">
+        <dt class="font-bold">{item.name}</dt>
+        <dd class="mt-0.5 text-[15px] text-sub [&_strong]:font-bold [&_strong]:text-neutral" set:html={item.desc} />
+      </div>
+    ))
+  }
+</dl>

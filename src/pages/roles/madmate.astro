@@ -1,0 +1,34 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/madmate"
+  related={[
+    { title: '対になる役職', ids: ['crewmates/spy'] },
+    { title: 'インポスターに味方することがある役職', ids: ['crewmates/jekyllAndHyde'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>インポスターに与する狂人です。<br />クルーメイト陣営にいながら、願うのはインポスターの勝利。嘘と混乱で船内をかき乱します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="狂人" label="役職の特徴">
+      <p>マッドメイトはクルーメイト陣営でありながら、インポスターの勝利を手伝います。勝利条件はインポスターのものに準じます。</p>
+      <p>何ができるかは、設定で大きく変わります。インポスターの視界を持つか、ベントを使えるか、停電や通信障害を修理できるかを、部屋ごとに決められます。</p>
+      <p>「狂信者設定」を使う部屋では、タスクをこなすことでインポスターを見つけられるようになります。</p>
+      <p>「追放時のプレイヤーの巻き込み」がオンの部屋では、マッドメイトが追放されたときに、インポスター以外の生存者を巻き込みます。</p>
+    </Ability>
+
+    <Tips>
+      <p>いちばんの武器は嘘です。持っていない役職を名乗ったり、偽の目撃情報を出したりして、クルーメイトの推理を乱しましょう。</p>
+      <p>インポスターに、自分が味方だと気づいてもらうことも大切です。キルを見ても通報しない、疑われたインポスターをかばうなど、行動で伝えましょう。</p>
+      <p><RoleLink id="crewmates/sheriff" />がマッドメイトをキルできるか、<RoleLink id="crewmates/collator" />の照合でどの陣営と適合するかは設定で変わります。試合の前に確かめておくと、名乗り方を決めやすくなります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

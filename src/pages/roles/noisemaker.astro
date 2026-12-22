@@ -1,0 +1,30 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/noisemaker"
+  related={[
+    { title: '死体の位置がわかる役職', ids: ['crewmates/psychic', 'crewmates/seer'] },
+    { title: '死亡時に能力が発動する役職', ids: ['crewmates/bait', 'crewmates/provocateur', 'ghostRoles/noiseghost'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死亡時に、死亡地点を指すアラートを発生させるクルーメイトです。<br />黙っては死なない。最期の知らせが、仲間を現場へ導きます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="アラート" label="死亡時に発動">
+      <p>ノイズメーカーが死亡すると、死亡した地点を指すアラートが発生します。</p>
+    </Ability>
+
+    <Tips>
+      <p>アラートが出たら、できるだけ早く現場へ向かいましょう。死体を早く見つけるほど、近くにいた人を絞り込めます。</p>
+      <p>死体を消したり運んだりする役職がいる試合でも、アラートは死亡した地点を指します。「どこで死んだか」が残るのが、この役職の値打ちです。</p>
+      <p>自分で使う能力はありません。そのぶん、タスクと推理に集中できます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

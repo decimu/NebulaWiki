@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
+---
+
+<RoleLayout
+  id="crewmates/sheriff"
+  related={[
+    { title: 'インポスター以外でキルできる役職', ids: ['neutral/vanity', 'neutral/jackal', 'neutral/tyrant'] },
+    { title: 'キルできるかが設定で変わる相手', ids: ['crewmates/madmate', 'neutral/chainShifter'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>非クルーをキルできるクルーメイトです。<br />正義の一発は、相手を間違えれば自分に返ってきます。撃つ前に、もう一度考えましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="キル">
+      <p>シェリフはキル能力を持つクルーメイトです。</p>
+      <p>ただし、クルーメイト陣営のプレイヤーをキルしようとすると失敗し、<b class="font-black">代わりに自分が死んでしまいます</b>。</p>
+      <p>キルできる回数は設定で決まっています。<RoleLink id="crewmates/madmate" />と<RoleLink id="neutral/chainShifter" />をキルできるかどうかも、設定で変わります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="キル" icon={sheriffKillButton}>プレイヤーをキルします。クルーメイトをキルしないように気をつけましょう。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>誤射をすると、自分という戦力と、キルできたはずの1回を同時に失います。確信が持てるまで待つのも仕事のうちです。</p>
+      <p>キルが成功すれば、相手がクルーメイト陣営でなかったことの証明になります。目撃者がいる場所で撃てると、あとの説明が楽になります。</p>
+      <p>自分をシェリフだと思い込んでいる第三陣営、<RoleLink id="neutral/vanity" />がいます。「シェリフです」という名乗りは、本人が本気でも正しいとは限りません。</p>
+      <p>「隠れているプレイヤーをキル可能」がオンの部屋では、ベントに潜った相手もキルできます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

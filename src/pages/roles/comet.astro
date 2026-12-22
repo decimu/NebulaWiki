@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import boostButton from '@/assets/buttons/boostButton.png';
+---
+
+<RoleLayout
+  id="crewmates/comet"
+  related={[
+    { title: '透明になる役職', ids: ['impostors/effacer', 'neutral/spectre'] },
+    { title: '移動が得意な役職', ids: ['crewmates/climber', 'crewmates/niceSlip'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>透明になりながら高速で移動できるクルーメイトです。<br />姿を消して駆け抜け、気づけばもう別の部屋。その名のとおり、彗星のように現れます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ブースト">
+      <p>ブーストを使うと、<b class="font-black">透明化</b>と<b class="font-black">加速</b>が同時にかかります。</p>
+      <p>能力の始まりと終わりでは、フェードアウト、フェードインするように姿が切り替わります。一瞬で消えるわけではありません。</p>
+      <p>加速の倍率、効果時間、ブースト中の視界や画面の広さは設定で変わります。倍率が1未満の部屋では、逆に減速します。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem action="ブーストする" icon={boostButton}>透明になり、同時に加速します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>姿が消える瞬間、現れる瞬間は、コメットだという決定的な証拠になります。ゲッサー（<RoleLink id="crewmates/niceGuesser" />、<RoleLink id="impostors/evilGuesser" />など）がいる試合では、その瞬間を見られないように気をつけましょう。</p>
+      <p>透明になる役職はほかにもいます。誰かが目の前で消えたからといって、コメットとは限りません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
