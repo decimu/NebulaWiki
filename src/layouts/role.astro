@@ -9,7 +9,7 @@ import RoleTile from '@/components/role-tile.astro';
 import Section from '@/components/section.astro';
 import YouTube from '@/components/youtube.astro';
 import optionData from '@/data/options.json';
-import { factionHref, factionName, factionOf, groupHref, groupsOf, lighten, roleById, tagByKey } from '@/data/meta';
+import { factionHref, factionName, factionOf, groupHref, groupsOf, lighten, markOf, roleById, tagByKey } from '@/data/meta';
 
 interface Props {
   id: string;
@@ -24,7 +24,8 @@ interface Props {
 const { id, shot, shotNote, related = [], videos = [] } = Astro.props;
 const role = roleById(id);
 const faction = factionOf(role);
-const roleTags = role.tags.map(tagByKey).filter((t) => t !== undefined);
+const mark = markOf(role);
+const roleTags = [mark, ...role.tags.map(tagByKey)].filter((t) => t !== undefined);
 const roleGroups = groupsOf(role);
 const options = (optionData as Record<string, { name: string; desc: string }[]>)[id] ?? [];
 const hasShot = Boolean(shot) || (Boolean(shotNote) && import.meta.env.DEV);
@@ -61,7 +62,7 @@ const wins =
     <div class="mx-auto mt-8 flex max-w-170 flex-col gap-4">
       {
         roleTags.length > 0 && (
-          <div class="flex flex-wrap justify-center gap-2.5" aria-label="ゲーム内タグ">
+          <div class="flex flex-wrap justify-center gap-2.5" aria-label="タグ">
             {roleTags.map((t) => (
               <span class="group/tag relative" data-pop>
                 <span tabindex="0" aria-describedby={`tag-${t.key}`} class="inline-flex min-h-10 cursor-help items-center gap-1.5 rounded-lg bg-line py-0.5 pr-3.5 pl-2 text-[15px] font-bold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover">
@@ -70,7 +71,7 @@ const wins =
                 </span>
                 <span id={`tag-${t.key}`} role="tooltip" data-pop-card class="pointer-events-none invisible absolute top-full left-0 z-20 block w-80 translate-x-[var(--pop-shift,0px)] pt-2.5 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover/tag:visible group-hover/tag:opacity-100 group-focus-within/tag:visible group-focus-within/tag:opacity-100">
                   <span class="card block px-3.5 pt-3 pb-3.5 text-sm leading-[1.7] font-medium">
-                    <b class="block font-black">ゲーム内タグ「{t.label}」</b>
+                    <b class="block font-black">{t === mark ? t.label : `ゲーム内タグ「${t.label}」`}</b>
                     {t.desc}
                   </span>
                 </span>

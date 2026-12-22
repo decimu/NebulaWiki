@@ -8,6 +8,8 @@ import tagBeginner from '@/assets/tags/beginner.png';
 import tagFunny from '@/assets/tags/funny.png';
 import tagDifficult from '@/assets/tags/difficult.png';
 import tagChaotic from '@/assets/tags/chaotic.png';
+import markNew from '@/assets/tags/new.svg';
+import markSnapshot from '@/assets/tags/snapshot.svg';
 
 export type Role = (typeof roleData)[number];
 
@@ -42,6 +44,26 @@ export const tags = [
 export type Tag = (typeof tags)[number];
 
 export const tagByKey = (key: string) => tags.find((t) => t.key === key);
+
+// 本家 Wiki の NEW / Snapshot のバッジ。ゲーム内タグとは別の目印
+export const marks = [
+  { key: 'new', label: 'NEW', icon: markNew, desc: '最近追加された役職です。' },
+  { key: 'snapshot', label: 'SNAPSHOT', icon: markSnapshot, desc: 'スナップショット版だけで使える役職です。' },
+] as const;
+
+export type Mark = (typeof marks)[number];
+
+// 役職 ID ごとの目印。本家の allAssignables.dat の <bdg n> / <bdg s> に合わせる
+const markData: Record<string, Mark['key']> = {
+  'crewmates/niceSlip': 'new',
+  'impostors/evilSlip': 'new',
+  'neutral/havoc': 'new',
+  'modifiers/twin': 'new',
+  'neutral/nemesis': 'snapshot',
+  'neutral/superstar': 'snapshot',
+};
+
+export const markOf = (role: { id: string }) => marks.find((m) => m.key === markData[role.id]);
 
 // 能力グループ。役職は ID の後半（小文字）で指定する
 const groupData = [

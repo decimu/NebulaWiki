@@ -1,5 +1,5 @@
 ---
-import { factionName, factionOf, lighten, tagByKey, type Role } from '@/data/meta';
+import { factionName, factionOf, lighten, markOf, tagByKey, type Role } from '@/data/meta';
 import RoleIcon from '@/components/role-icon.astro';
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
 
 const { role, win = '', showTags = false, showIcon = false } = Astro.props;
 const faction = factionOf(role);
-const roleTags = showTags ? role.tags.map(tagByKey).filter((t) => t !== undefined) : [];
+const roleTags = [markOf(role), ...(showTags ? role.tags.map(tagByKey) : [])].filter((t) => t !== undefined);
 ---
 
 <span class="card block px-3.5 pt-3 pb-3.5 text-left text-sm leading-[1.7] font-medium text-text">
