@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import poltergeistButton from '@/assets/buttons/poltergeistButton.png';
+---
+
+<RoleLayout
+  id="ghostRoles/poltergeist"
+  related={[
+    { title: '死体を運べる役職', ids: ['impostors/reaper', 'crewmates/necromancer', 'neutral/jester'] },
+    { title: 'クルーメイトの幽霊役職', ids: ['ghostRoles/lumine', 'ghostRoles/noiseghost'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死体を引き寄せるように動かせる、クルーメイトの幽霊役職です。<br />見つかりにくい場所の死体を、生存者の目に留まる場所まで運びましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="死体の引き寄せ" label="幽霊役職の特徴">
+      <p>ポルターガイストはクルーメイトの役職で死亡したプレイヤーに割り当てられる幽霊役職です。</p>
+      <p>近くにある死体を<b class="font-black">自分のいる場所まで</b>引き寄せます。使える回数に制限はなく、クールダウンが明けるたびに使えます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ポルターガイスト" icon={poltergeistButton}>近くの死体を自分のいる場所へ引き寄せます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>死体は自分のいる場所へ動きます。死体を動かしたい方向へ少し進んでから使いましょう。</p>
+      <p>ほかのプレイヤーが運んでいる最中の死体は引き寄せられません。</p>
+      <p>人通りの少ない場所の死体は、通路や部屋の出入口まで繰り返し引き寄せると発見されやすくなります。</p>
+      <p>ボタンを使えるのは、引き寄せられる死体が近くにあるときだけです。離れた死体には、まず自分が近づきましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

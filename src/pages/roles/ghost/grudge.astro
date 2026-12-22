@@ -1,0 +1,36 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="ghostRoles/grudge"
+  related={[
+    { title: '追加勝利を目指す役職', ids: ['neutral/opportunist', 'neutral/vanity', 'modifiers/lover'] },
+    { title: '生存者に姿を見せる幽霊役職', ids: ['ghostRoles/hallucination'] },
+    { title: '第三陣営に割り当てられる幽霊役職', ids: ['ghostRoles/noiseghost'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>生存者のそばに佇み続けると追加勝利する、第三陣営の幽霊役職です。<br />佇んでいるあいだは生存者にも姿が見えます。逃げられる前に時間を稼ぎましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="佇みによる追加勝利" label="幽霊役職の特徴">
+      <p>グラッジは第三陣営の役職で死亡したプレイヤーに割り当てられる幽霊役職です。</p>
+      <p>生存者のそばで動かずにいると、佇んだ時間が数えられます。合計が「勝利に必要な佇みの合計時間」を超えると<b class="font-black">追加勝利</b>が決まり、どの陣営が勝ってもグラッジは一緒に勝利します。</p>
+      <p>動かずにいるあいだは、グラッジの姿が生存者にも見えるようになります。動くと姿は消えます。</p>
+    </Ability>
+
+    <Tips>
+      <p>佇んだ時間は合計で数えます。生存者が離れても、それまでに数えた時間は減りません。</p>
+      <p>佇みの進み具合はタスクの欄の「生存者のそばで佇み続ける」に表示されます。</p>
+      <p>グラッジの姿は生存者にだけ見えます。死亡したプレイヤーには見えません。</p>
+      <p>会議と追放のあいだは佇んだ時間が増えません。グラッジになった直後と会議が始まったあとは、しばらくのあいだ佇みを始められません。</p>
+      <p>タスクや修理で手が離せない生存者のそばに立つと、時間を稼ぎやすくなります。</p>
+      <p>生存者の側は、死亡したはずのプレイヤーの姿を見かけたらすぐに離れましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

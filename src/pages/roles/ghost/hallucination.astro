@@ -1,0 +1,42 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import hallucinationButton from '@/assets/buttons/hallucinationButton.png';
+---
+
+<RoleLayout
+  id="ghostRoles/hallucination"
+  related={[
+    { title: '偽のプレイヤーをつくる役職', ids: ['impostors/sculptor', 'impostors/marionette', 'crewmates/doppelganger'] },
+    { title: '生存者に姿を見せる幽霊役職', ids: ['ghostRoles/grudge'] },
+    { title: 'インポスターの幽霊役職', ids: ['ghostRoles/clog', 'ghostRoles/noiseghost'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>生存者の幻像を作り出して操作できる、インポスターの幽霊役職です。<br />いるはずのない場所に生存者の姿を見せて、目撃情報を混乱させましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="幻像召喚" label="幽霊役職の特徴">
+      <p>ハルシネーションはインポスターの役職で死亡したプレイヤーに割り当てられる幽霊役職です。</p>
+      <p>自分以外の生存者から<b class="font-black">ランダムに選ばれた1人</b>の幻像を、自分のいる場所に作り出します。幻像は選ばれたプレイヤーと同じ見た目で、名前も同じものが表示されます。</p>
+      <p>幻像はハルシネーションのいる場所へ歩いて向かいます。自分が動くと、幻像も後を追って移動します。</p>
+      <p>幻像は「幻像の操作可能時間」が過ぎるか、会議が始まると消えます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="幻像" icon={hallucinationButton}>生存者1人の幻像をその場に作り出します。効果時間のあいだは自分の移動で幻像を操作できます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>誰の幻像になるかは選べません。仲間のインポスターの幻像になることもあります。</p>
+      <p>幻像はハルシネーションの位置へまっすぐ向かいます。壁をすり抜けて移動すると幻像も壁を通り抜けてしまうので、通路に沿って歩きましょう。</p>
+      <p>もとのプレイヤーの見た目が変わると、幻像の見た目も同じように変わります。</p>
+      <p>本物のそばに幻像を出すと、同じ見た目のプレイヤーが2人いることになり、幻像だと気づかれます。本物から離れた場所で使いましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

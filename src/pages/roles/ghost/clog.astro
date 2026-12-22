@@ -1,0 +1,43 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import ghostButton from '@/assets/buttons/ghostButton.png';
+---
+
+<RoleLayout
+  id="ghostRoles/clog"
+  related={[
+    { title: '移動を妨害する役職', ids: ['impostors/cannon', 'impostors/disturber', 'crewmates/navvy'] },
+    { title: '幽霊に関わる役職', ids: ['crewmates/seer'] },
+    { title: 'インポスターの幽霊役職', ids: ['ghostRoles/hallucination', 'ghostRoles/noiseghost'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>生存者の移動を妨害する幽霊を召喚できる、インポスターの幽霊役職です。<br />死んだあとも通り道をふさいで、仲間のインポスターを助けましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="幽霊召喚" label="幽霊役職の特徴">
+      <p>クロッグはインポスターの役職で死亡したプレイヤーに割り当てられる幽霊役職です。</p>
+      <p>自分のいる場所に<b class="font-black">当たり判定のある幽霊</b>を出現させます。生存しているプレイヤーは幽霊をすり抜けられないので、幽霊のいる場所を通れなくなります。</p>
+      <p>幽霊は「幽霊の出現時間」が過ぎると消えます。会議のあいだは、消えるまでの残り時間は進みません。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ゴースト" icon={ghostButton}>その場に幽霊を出現させます。ゲーム中に使える回数は「出現可能な幽霊の数」で決まります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>幽霊の当たり判定は陣営を区別しません。仲間のインポスターの通り道もふさいでしまうので、置く場所に気をつけましょう。</p>
+      <p>当たり判定の大きさは「幽霊の当たり判定」で決まります。フリープレイではこの大きさを目で見て確かめられます。</p>
+      <p>幽霊が視界の外（影の部分）でも見えるかどうかは、<RoleLink id="crewmates/seer" />の設定「視界外の幽霊を視認可能」に従います。</p>
+      <p>狭い通路や部屋の出入口に置くと、通り道をふさぎやすくなります。</p>
+      <p>サボタージュの最中に修理場所へ向かう道をふさぐと、修理を遅らせられます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
