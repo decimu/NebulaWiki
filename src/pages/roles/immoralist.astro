@@ -1,0 +1,43 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import immoralistAliveButton from '@/assets/buttons/immoralistAliveButton.png';
+import immoralistDeadButton from '@/assets/buttons/immoralistDeadButton.png';
+import immoralistSuicideButton from '@/assets/buttons/immoralistSuicideButton.png';
+---
+
+<RoleLayout
+  id="neutral/immoralist"
+  related={[
+    { title: '妖狐の陣営', ids: ['neutral/spectre', 'neutral/spectreFollower'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>妖狐の仲間です。お揚げを奉納して、妖狐を手助けできます。<br />親の妖狐が勝利すると、背徳者も一緒に勝利します。妖狐が死亡すると、背徳者も後を追って死亡します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="妖の信徒">
+      <p>生きているあいだと死亡したあとで、使える能力が変わります。<RoleLink id="neutral/spectre" />の勝利のために能力を使いましょう。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="奉納" icon={immoralistAliveButton}>生きているあいだは、空の皿にお揚げを奉納できます。空の皿のそばでボタンを押し、その場で少し待つとお揚げが現れます。</KeyItem>
+      <KeyItem name="消去" icon={immoralistDeadButton}>死亡したあとは、皿に載ったお揚げを消し去れます。お揚げを消しすぎると、妖狐が飢えやすくなります。</KeyItem>
+      <KeyItem name="自決" icon={immoralistSuicideButton}>「自決可能」がオンの部屋では、好きなときに自決できます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>背徳者はインポスターと同じ視界を持ちます。</p>
+      <p>「キルフラッシュの表示」がオンの部屋では、誰かがキルされたときに画面が光ります。</p>
+      <p>「マップ上でのお揚げの表示」がオンの部屋では、マップを開くとお揚げの皿の場所を確かめられます。</p>
+      <p>妖狐がこれから通る場所の皿に奉納しておくと、妖狐はお揚げを探しまわらずに済みます。</p>
+      <p>死亡したあとにお揚げを消すと、お揚げの減り方から妖狐を探すプレイヤーを混乱させられます。お揚げを消せるのは妖狐が生きているあいだだけです。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,0 +1,44 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import madmateSuicideButton from '@/assets/buttons/madmateSuicideButton.png';
+---
+
+<RoleLayout
+  id="neutral/sidekick"
+  related={[
+    { title: 'ジャッカル陣営', ids: ['neutral/jackal'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>ジャッカルの仲間です。<br />ジャッカルが勝利すると、サイドキックも一緒に勝利します。ジャッカルが死亡したあとにどうなるかは設定で決まります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ジャッカルの仲間" label="役職の特徴">
+      <p>サイドキックは<RoleLink id="neutral/jackal" />にサイドキックにされたプレイヤーです。「ゲーム開始時に割り当て」がオンの部屋では、ゲーム開始時から割り当てられます。</p>
+      <p>ジャッカルが死亡したときの扱いは「継承ルール」で決まります。「昇格」ではサイドキックがジャッカルになり、「自殺」では後を追って死亡します。「なし」では何も起こりません。</p>
+    </Ability>
+
+    <Ability name="キルと自決" label="設定で使える能力">
+      <p>設定によっては、サイドキックもキルや自決ができます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="キル">「キル可能」がオンの部屋では、サイドキックもプレイヤーをキルできます。</KeyItem>
+      <KeyItem name="自決" icon={madmateSuicideButton}>「自決可能」がオンの部屋では、ボタンを押して自ら死亡できます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>サイドキックにはジャッカルが誰なのかがわかります。ジャッカルの名前はジャッカルの色で表示されます。</p>
+      <p>「元役職との共存」がオンの部屋では、サイドキックにされても元の役職を失いません。このとき「元役職で勝利可能」がオフだと、ジャッカル陣営の勝利でしか勝てなくなります。</p>
+      <p>ベントを使えるか、インポスターと同じ視界を持つか、停電と通信障害を修理できるかは、それぞれ設定で決まります。</p>
+      <p>「サイドキックによるサイドキックの生成」がオンの部屋では、ジャッカルに昇格したあと、自分もサイドキックをつくれます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

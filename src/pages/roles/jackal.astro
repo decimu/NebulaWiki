@@ -1,0 +1,46 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import sidekickButton from '@/assets/buttons/sidekickButton.png';
+---
+
+<RoleLayout
+  id="neutral/jackal"
+  related={[
+    { title: 'ジャッカルの仲間', ids: ['neutral/sidekick'] },
+    { title: 'キルで勝利を目指す第三陣営', ids: ['neutral/tyrant', 'neutral/havoc'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>敵を殲滅すると勝利する第三陣営です。<br />インポスターを全滅させ、生存者の半数以上をジャッカル陣営が占めれば勝利です。クルーメイトにとってもインポスターにとっても、ジャッカルは追放したい相手になります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="キル" label="役職の特徴">
+      <p>ジャッカルはインポスターと同じようにプレイヤーをキルできます。ベントを使え、インポスターと同じ視界を持ちます。</p>
+      <p>仲間のサイドキックはキルできません。</p>
+    </Ability>
+
+    <Ability name="サイドキックの生成" label="設定で使える能力">
+      <p>「サイドキック生成」がオンの部屋では、プレイヤーを<RoleLink id="neutral/sidekick" />にして仲間に引き入れられます。1人のジャッカルがサイドキックにできるのは1人だけです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="サイドキック" icon={sidekickButton}>プレイヤーをサイドキックにします。「サイドキック生成に必要なキル数」が1以上の部屋では、その回数だけキルするまでボタンに鍵がかかります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ジャッカルが勝利するには、ほかのキル陣営が全滅している必要があります。</p>
+      <p>ジャッカル陣営の<RoleLink id="modifiers/lover" />は、相方が生存しているあいだジャッカル陣営の人数に数えられません。</p>
+      <p>ジャッカルとサイドキックには、互いの名前がジャッカルの色で表示されます。</p>
+      <p>ジャッカルが死亡したあとのサイドキックの扱いは、サイドキックの設定「継承ルール」で決まります。「昇格」の部屋では、サイドキックが新しいジャッカルになります。</p>
+      <p>「インポスター能力のジャッカル化」がオンの部屋では、ジャッカルがインポスター役職の能力を持つことがあります。</p>
+      <p>ジャッカルはクルーメイトとインポスターの両方から狙われます。キルを見られないことに加えて、会議で疑いを集めないことも必要です。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

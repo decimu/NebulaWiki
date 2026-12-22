@@ -1,0 +1,32 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="neutral/nemesis"
+  related={[
+    { title: '役職を推察する役職', ids: ['crewmates/niceGuesser', 'impostors/evilGuesser', 'modifiers/guesser'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>会議中に他プレイヤーの役職を推察できる第三陣営です。<br />推察を決められた回数だけ成功させれば勝利です。ミス許容回数を超えて推察に失敗すると死亡します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="推察" label="役職の特徴">
+      <p>会議中にプレイヤーの役職を<b class="font-black">推察</b>できます。当たれば、推察された相手はキルされます。</p>
+      <p>推察を外しても、<b class="font-black">ミス許容回数</b>までなら死亡しません。ミス許容回数を超えて外すと死亡します。</p>
+      <p>推察に成功した回数が設定された数に届くと、その場でネメシスの勝利になります。</p>
+    </Ability>
+
+    <Tips>
+      <p>1回の会議で推察できる回数は設定で決まります。</p>
+      <p>「ミス後の連続した推察」がオフの部屋では、推察を外すとその会議ではもう推察できません。</p>
+      <p>役職を名乗り出たプレイヤーは推察の的になります。ミス許容回数が残っているうちは、確証のない推察を試す余裕もあります。</p>
+      <p>推察されたプレイヤーの死因は「推察」、推察に失敗して死亡した場合の死因は「推察失敗」になります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

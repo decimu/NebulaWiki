@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="neutral/spectreFollower"
+  related={[
+    { title: '妖狐の陣営', ids: ['neutral/spectre', 'neutral/immoralist'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>妖狐の仲間です。お揚げを食べて、妖狐の満腹度を満たす手伝いができます。<br />親の妖狐が勝利すると、子狐も一緒に勝利します。妖狐が死亡すると、子狐も後を追って死亡します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="食べ盛りの子狐">
+      <p>子狐は<RoleLink id="neutral/spectre" />と満腹度ゲージを共有しています。お揚げを食べると、妖狐の満腹度を保つ手助けになります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="お揚げ">マップに皿が現れます。お揚げが載っている皿にインタラクトすると、お揚げを食べるミニゲームが始まります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>子狐がお揚げを1個食べたときに増える満腹度は設定で決まります。</p>
+      <p>子狐はインポスターと同じ視界を持ちます。</p>
+      <p>「マップ上でのお揚げの表示」がオンの部屋では、マップを開くとお揚げの皿の場所を確かめられます。</p>
+      <p>妖狐が透明化を使うと満腹度が減ります。子狐がお揚げを食べておくと、妖狐は透明化を使いやすくなります。</p>
+      <p>お揚げを食べているところを見られると、妖狐の陣営だと知られてしまいます。まわりにプレイヤーがいないときを選びましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

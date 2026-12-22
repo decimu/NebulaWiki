@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import superstarButton from '@/assets/buttons/superstarButton.png';
+---
+
+<RoleLayout
+  id="neutral/superstar"
+  related={[
+    { title: 'ダンスを踊る役職', ids: ['neutral/dancer'] },
+    { title: '見た目を変える役職', ids: ['impostors/camouflager', 'impostors/morphing', 'modifiers/confused'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>ダンスを踊ってプレイヤーにランダムな効果を与える第三陣営です。<br />ダンスを決められた回数だけ成功させれば勝利です。踊るたびに、全員の画面や動きに思いがけない変化が起こります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="スーパースターの忘れえぬステージ">
+      <p>その場で体を小刻みに動かすと<b class="font-black">ダンス</b>を踊れます。決められた時間だけダンスを続けるたびに、全プレイヤーに同じ<b class="font-black">ランダムな効果</b>が起こります。</p>
+      <p>起こる効果は、移動速度の上昇、移動速度の低下、視界の縮小、左右の反転、変身、表示範囲の拡大、モザイクの7種類です。同じ効果が2回続けて起こることはありません。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ダンス" icon={superstarButton}>その場で小刻みに動き続けるとダンスを踊れます。ボタンのクリックやキー入力では<b class="font-black">発動できません</b>。ボタンのタイマーが上がりきるまで踊り続けると、全プレイヤーにランダムな効果が起こります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>切り替えアクションキーを押しているあいだは、小刻みに動いてもダンスが進みません。ダンスを始めたくないときに使えます。</p>
+      <p>変身の効果では、生存しているプレイヤー全員の見た目が、ほかの生存者の見た目に変わります。</p>
+      <p>効果ごとの効果時間や強さは設定で決まります。</p>
+      <p>ダンスには決められた時間がかかります。踊っているあいだに近づかれると、スーパースターだと知られてしまいます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

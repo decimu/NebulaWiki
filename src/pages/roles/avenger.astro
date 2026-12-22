@@ -1,0 +1,34 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="neutral/avenger"
+  related={[
+    { title: '恋人に関わる役職', ids: ['modifiers/lover', 'impostors/cupid', 'neutral/scarlet'] },
+    { title: '位置を追跡する役職', ids: ['crewmates/niceTracker', 'impostors/evilTracker', 'impostors/bountyHunter'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>恋人の命を奪われ、復讐に燃える第三陣営です。<br />恋人をキルした相手が復讐対象になります。自分の手で復讐対象をキルし、最後まで生き残れば勝利です。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="復讐" label="役職の特徴">
+      <p>ラバーの設定「アヴェンジャーモード」がオンの部屋では、<RoleLink id="modifiers/lover" />の相方がキルされると、残されたもう一方がアヴェンジャーに変わります。相方をキルしたプレイヤーが<b class="font-black">復讐対象</b>になります。</p>
+      <p>アヴェンジャーはプレイヤーをキルできます。復讐対象のいる方向は矢印で示されます。矢印の位置は設定された間隔で更新されます。</p>
+    </Ability>
+
+    <Tips>
+      <p>復讐対象が投票で追放されたり、ほかのプレイヤーにキルされたりすると、アヴェンジャーは死亡します。復讐は自分の手で果たす必要があります。</p>
+      <p>「復讐対象へのアヴェンジャーの位置の通知」がオンの部屋では、復讐対象にもアヴェンジャーのいる方向が矢印で示されます。</p>
+      <p>「アヴェンジャー発生通知フラッシュの表示」がオンの部屋では、アヴェンジャーが生まれたときに復讐対象の画面が光ります。</p>
+      <p>アヴェンジャーが生まれたことをほかのプレイヤーが知れるかどうかは、「アヴェンジャーの存在を認識可能」で決まります。</p>
+      <p>復讐対象は恋人をキルしたプレイヤーです。返り討ちにあわないように、相手のキルクールダウンも考えて近づきましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
