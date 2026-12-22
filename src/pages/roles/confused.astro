@@ -1,0 +1,32 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/confused"
+  related={[
+    { title: '見た目を変える役職', ids: ['impostors/camouflager', 'impostors/morphing', 'neutral/superstar'] },
+    { title: '自覚できないモディファイア', ids: ['modifiers/damned', 'modifiers/dyingMessage'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>会議のたびに、他のプレイヤーの見た目がシャッフルされるモディファイアです。<br />自覚できないので、見たままを話すと事実と違う証言になってしまいます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="見た目のシャッフル" label="モディファイアの特徴">
+      <p>コンフューズドは<b class="font-black">自覚できない</b>モディファイアです。自分がコンフューズドだとは本人に知らされません。</p>
+      <p>会議が終わるたびに、自分以外の生存しているプレイヤーの中から2人1組が選ばれ、その2人の見た目が入れ替わって見えるようになります。入れ替わって見えるのはコンフューズド本人の画面だけです。</p>
+      <p>1組が入れ替わる確率は「見た目のシャッフル確率」で決まります。1回の会議で入れ替わる組の数は「会議ごとの最大シャッフル回数」までです。</p>
+    </Ability>
+
+    <Tips>
+      <p>自分の目撃証言がほかのプレイヤーの証言と何度も食い違うときは、自分がコンフューズドかもしれないと考えましょう。</p>
+      <p>コンフューズドが入っている部屋では、1人ぶんの目撃証言だけで追放先を決めないほうが安全です。</p>
+      <p>コンフューズドが死亡したあとは、新しく入れ替わることはありません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

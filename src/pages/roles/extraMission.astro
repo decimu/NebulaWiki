@@ -1,0 +1,31 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/extraMission"
+  related={[
+    { title: '勝利条件が変わるモディファイア', ids: ['modifiers/obsessional', 'modifiers/trilemma', 'modifiers/lover'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>指定されたプレイヤーが死亡していないと勝利できなくなるモディファイアです。<br />自分の勝利を目指しながら、追加ミッションも完遂しましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="追加ミッション" label="モディファイアの特徴">
+      <p>ゲームが始まると、プレイヤーの中から1人が<b class="font-black">追加ミッションの対象</b>としてランダムに選ばれます。対象の名前は色つきで表示され、タスク一覧にも「[追加ミッション] （対象の名前）の死亡」と表示されます。</p>
+      <p>ゲームが終わったときに対象が生存していると、自分の陣営が勝利していても自分は勝利できません。</p>
+      <p>対象は自分がキルできる相手の中から選ばれます。インポスターの場合、仲間のインポスターは対象になりません。</p>
+    </Ability>
+
+    <Tips>
+      <p>対象を自分の手でキルする必要はありません。追放でも、ほかのプレイヤーによるキルでも条件を満たせます。</p>
+      <p>対象が同じ陣営のプレイヤーになることもあります。その場合も、対象が生存しているあいだは勝利できません。</p>
+      <p>根拠のないまま対象の追放を主張すると、自分が疑われます。対象の怪しい動きを見つけてから票を集めましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

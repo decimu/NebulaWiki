@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/lover"
+  related={[
+    { title: '恋人に関わる役職', ids: ['neutral/avenger', 'impostors/cupid', 'neutral/scarlet'] },
+    { title: '2人1組のモディファイア', ids: ['modifiers/twin'] },
+    { title: '勝利条件が変わるモディファイア', ids: ['modifiers/obsessional', 'modifiers/trilemma', 'modifiers/extraMission'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>2人1組のモディファイアです。相方が死亡すると、後を追って死亡します。<br />陣営が違っていても、生存者が3人以下になるまで相方と2人で生き残れば勝利です。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ラバーズ" label="モディファイアの特徴">
+      <p>ラバーは2人1組で割り当てられます。相方の名前はゲーム開始時に知らされ、互いの名前の横にハートが表示されます。</p>
+      <p>相方が死亡すると、残されたラバーも後を追って自殺します。相方が追放されたときも同じです。</p>
+      <p>「アヴェンジャーモード」がオンの部屋では、相方がほかのプレイヤーにキルされると、残されたラバーは後を追わずに<RoleLink id="neutral/avenger" />になり、相方をキルしたプレイヤーへの復讐を始めます。追放のように復讐する相手がいない場合は、そのまま後を追います。</p>
+      <p>「ラバーズの追加勝利」がオンの部屋では、相方が生存したまま勝利すると自分も追加勝利します。</p>
+    </Ability>
+
+    <Tips>
+      <p>相方が<RoleLink id="neutral/jester" />の場合は、相方が死亡していても追加勝利します。</p>
+      <p>「クルーメイト勝利による追加勝利」がオフの部屋では、クルーメイト勝利のときは追加勝利しません。</p>
+      <p>「役職による勝利をブロック」がオンの部屋では、ラバーズの勝利条件以外で勝利できなくなります。</p>
+      <p>ペアの片方は必ずクルーメイトか第三陣営から選ばれます。もう片方がインポスターになる確率は「インポスターの割り当て確率」で決まります。インポスター同士がペアになることはありません。</p>
+      <p>ラバーのタスクはクルーメイトのタスク勝利に数えられません。</p>
+      <p>相方が追放されると自分も死亡します。会議で相方が疑われたときに備えて、相方の動きを説明できるようにしておきましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

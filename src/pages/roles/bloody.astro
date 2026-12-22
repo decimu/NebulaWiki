@@ -1,0 +1,30 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/bloody"
+  related={[
+    { title: '死亡時に能力が発動する役職', ids: ['crewmates/bait', 'crewmates/noisemaker', 'modifiers/dyingMessage'] },
+    { title: '足跡に関係する役職', ids: ['crewmates/investigator'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>自分をキルした相手がしばらくのあいだ血の足跡を残すようになるモディファイアです。<br />キルされたあとも、足跡をたどればキラーの逃げた方向がわかります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="血の足跡" label="死亡時に発動">
+      <p>ブラッディをキルしたプレイヤーは、<b class="font-black">血の足跡</b>を残しながら歩くようになります。足跡が付くのは「血の足跡の効果時間」のあいだです。</p>
+      <p>足跡は赤い色で表示され、付いてからしばらくすると消えます。</p>
+    </Ability>
+
+    <Tips>
+      <p>死体のそばから赤い足跡が続いていたら、その先にキラーがいます。足跡が消える前にたどりましょう。</p>
+      <p>ブラッディをキルしてしまったキラーは、効果時間が切れるまで足跡を見られない道を選んで動きましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

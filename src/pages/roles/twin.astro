@@ -1,0 +1,35 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/twin"
+  related={[
+    { title: '2人1組のモディファイア', ids: ['modifiers/lover'] },
+    { title: '投票に関わる役職', ids: ['modifiers/tieBreaker', 'crewmates/mayor', 'neutral/gambler'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>2人1組のモディファイアです。双子はクルーメイトにのみ割り当てられます。<br />片方がキルされそうになるともう片方が身代わりになり、投票も2人で1票になります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="自己犠牲" label="モディファイアの特徴">
+      <p>双子は2人1組で割り当てられます。相方の名前はゲーム開始時に知らされます。</p>
+      <p>双子のどちらかがキルされそうになると、そのキルは防がれ、代わりにもう一方が<b class="font-black">自己犠牲</b>によって死亡します。身代わりの死亡は、キルが防がれてから「自己犠牲までの遅延」が過ぎたあとに起こります。</p>
+      <p>互いに生存しているあいだ、双子は<b class="font-black">2人で1票</b>しか投じられません。2人とも投票すると、どちらか一方の票がランダムに無効になります。</p>
+      <p>一方が追放されると、もう一方も後を追って自殺します。</p>
+    </Ability>
+
+    <Tips>
+      <p>片割れがキルされそうになると、もう一方が身代わりとなって死亡します。このときの死因は「自己犠牲」になります。</p>
+      <p>身代わりが起こるのは、相方が生存しているあいだの一度だけです。相方が死亡したあとのキルは防げません。</p>
+      <p>「自己犠牲までの遅延のばらつき」を設定している部屋では、身代わりで死亡するまでの時間がその範囲でランダムに延びます。</p>
+      <p>双子の片方だけが投票した場合は、その1票がそのまま数えられます。</p>
+      <p>身代わりで死亡した双子の死体は、キルを仕掛けられた場所とは別の場所に残ります。死体のそばにいたプレイヤーがキラーとは限りません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
