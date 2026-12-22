@@ -156,7 +156,9 @@ export const lighten = (hex: string, t = 0.45) => {
   return `rgb(${m((n >> 16) & 255)} ${m((n >> 8) & 255)} ${m(n & 255)})`;
 };
 
-// TODO: 役職ページを作ったら URL を合わせる
-export const roleHref = (role: Role) => `${base}roles/${role.id.split('/')[1]}/`;
+// 役職ページの URL。同じ名前の役職が2つの陣営にあるもの（ジェイラー）は、モディファイア側の URL を変える
+const slugOverrides: Record<string, string> = { 'modifiers/jailer': 'jailerModifier' };
+export const roleSlug = (role: Role) => slugOverrides[role.id] ?? role.id.split('/')[1];
+export const roleHref = (role: Role) => `${base}roles/${roleSlug(role)}/`;
 export const factionHref = (key: string) => `${base}roles/#f-${key}`;
 export const groupHref = (key: string) => `${base}roles/groups/${key}/`;

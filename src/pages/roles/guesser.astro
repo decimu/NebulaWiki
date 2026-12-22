@@ -1,0 +1,34 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/guesser"
+  related={[
+    { title: '役職を推察する役職', ids: ['crewmates/niceGuesser', 'impostors/evilGuesser', 'neutral/nemesis'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>他プレイヤーの能力を推察してキルできるモディファイアです。推察に失敗すると代わりに自分が死亡します。<br />クルーメイトにもインポスターにも第三陣営にも付けられるので、誰が推察してくるかわかりません。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="推察" label="モディファイアの特徴">
+      <p>会議中にプレイヤーの役職を<b class="font-black">推察</b>できます。当たれば、推察された相手はキルされます。</p>
+      <p>ただし、推察に失敗すると<b class="font-black">代わりに自分が死んでしまいます</b>。</p>
+      <p>推察できる回数にはゲーム全体と会議ごとのそれぞれに上限があります。設定は<RoleLink id="crewmates/niceGuesser" />、<RoleLink id="impostors/evilGuesser" />と共通です。</p>
+    </Ability>
+
+    <Tips>
+      <p>推察には相手の役職まで当てる必要があります。怪しいとわかっているだけでは足りません。</p>
+      <p>「緊急会議ボタンの使用」がオフの部屋では、ゲッサーを持つプレイヤーは緊急会議ボタンを使えません。</p>
+      <p>役職がゲッサーのプレイヤーにこのモディファイアが付いても、モディファイアの効果はありません。</p>
+      <p><RoleLink id="modifiers/secret" />で役職が隠されているあいだは、ゲッサーのモディファイアも隠されます。覚醒すると推察できるようになります。</p>
+      <p>推察されたプレイヤーの死因は「推察」、推察に失敗して死亡した場合の死因は「推察失敗」になります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

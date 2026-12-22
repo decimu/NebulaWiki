@@ -1,0 +1,35 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/dyingMessage"
+  related={[
+    { title: '死亡時に能力が発動する役職', ids: ['modifiers/bloody', 'crewmates/bait', 'crewmates/noisemaker'] },
+    { title: '偽のメッセージを書く役職', ids: ['impostors/graffiti'] },
+    { title: '自覚できないモディファイア', ids: ['modifiers/confused', 'modifiers/damned'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>自覚できないモディファイアです。死亡時、その場に手書きのメッセージを遺せます。<br />書ける時間はわずかです。キラーの手がかりを短く書き残しましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="手書きのメッセージ" label="死亡時に発動">
+      <p>ダイイングメッセージは<b class="font-black">自覚できない</b>モディファイアです。</p>
+      <p>キルされると、死体のある場所に手書きのメッセージを書けます。書けるのは「メッセージの書き込み時間」のあいだだけです。</p>
+      <p>書いたメッセージはその場に残り、ほかのプレイヤーも読めます。</p>
+    </Ability>
+
+    <Tips>
+      <p>自殺したときと、通報できる死体が残らないキルを受けたときは、ダイイングメッセージは遺せません。</p>
+      <p>書き込み時間は短いので、キラーの色や名前の頭文字のように短く書けるものを選びましょう。</p>
+      <p>死体を見つけたら、そばにメッセージが書かれていないか確かめましょう。</p>
+      <p><RoleLink id="impostors/graffiti" />の落書きはダイイングメッセージと同じ見た目をしています。メッセージの内容だけで追放先を決めないようにしましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

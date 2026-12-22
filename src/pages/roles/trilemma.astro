@@ -1,0 +1,33 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/trilemma"
+  related={[
+    { title: '勝利条件が変わるモディファイア', ids: ['modifiers/lover', 'modifiers/obsessional', 'modifiers/extraMission'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>三すくみの関係になる、3人1組のモディファイアです。他の2人が死亡しないと勝利できません。<br />自分の勝利条件を満たすだけでなく、残りの2人より長く生き残る必要があります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="三すくみ" label="モディファイアの特徴">
+      <p>トリレンマは3人1組で割り当てられます。残りの2人の名前はタスク一覧に表示され、互いの名前の横にはトリレンマの目印が付きます。</p>
+      <p>ゲームが終わったときに自分が死亡しているか、残りの2人のどちらかが生存していると、自分の陣営が勝利していても自分は勝利できません。</p>
+      <p>「トリレンマの勝利条件」が「追加勝利」の部屋では、自分が生存していて残りの2人がどちらも死亡していれば、どの勝利でゲームが終わっても追加勝利します。</p>
+      <p>「乗っ取り勝利」の部屋では、自分が生存していて残りの2人がどちらも死亡している状態で勝利すると、その勝利を乗っ取ります。</p>
+    </Ability>
+
+    <Tips>
+      <p>残りの2人を自分の手でキルする必要はありません。追放でも、ほかのプレイヤーによるキルでも条件を満たせます。</p>
+      <p>残りの2人が同じ陣営のプレイヤーでも、2人とも死亡しないかぎり勝利できません。</p>
+      <p>インポスターと第三陣営のプレイヤーを組に何人入れるかは、「インポスターへの割り当て」と「第三陣営への割り当て」で決まります。</p>
+      <p>残りの2人にも同じ条件が課されています。自分も2人から狙われていると考えて動きましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

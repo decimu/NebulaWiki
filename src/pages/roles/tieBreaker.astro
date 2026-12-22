@@ -1,0 +1,32 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/tieBreaker"
+  related={[
+    { title: '投票を操作する役職', ids: ['crewmates/mayor', 'crewmates/niceSwapper', 'impostors/evilSwapper', 'crewmates/justice'] },
+    { title: '投票に関わる役職', ids: ['modifiers/twin', 'modifiers/disclosure', 'neutral/gambler'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>タイ投票が発生すると追加の票を投じるモディファイアです。<br />同数で流れるはずだった投票を、自分の投票先への1票で動かせます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="追加の票" label="モディファイアの特徴">
+      <p>投票の結果、最多票が同数になると、タイブレイカーの投票先に<b class="font-black">追加で1票</b>が入ります。追加の票で最多票が1人に決まれば、そのプレイヤーが追放されます。</p>
+      <p>スキップに投票していた場合は、スキップに1票が追加されます。</p>
+      <p>追加の票が入っても最多票が同数のままなら、同数投票として扱われます。</p>
+    </Ability>
+
+    <Tips>
+      <p>追加の票が入るのは、最多票が同数になったときだけです。同数にならなかった投票では、タイブレイカーの票もほかのプレイヤーと同じ1票です。</p>
+      <p>追加の票は自分の投票先に入ります。同数になっているプレイヤー以外に投票していた場合は、追加の票が入っても結果は変わりません。</p>
+      <p>票が割れそうな会議では、追放したい相手に投票しておきましょう。同数になったときに、自分の追加の票で追放が決まります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

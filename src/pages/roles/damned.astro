@@ -1,0 +1,37 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/damned"
+  related={[
+    { title: '役職を操作する役職', ids: ['neutral/chainShifter', 'impostors/snatcher', 'impostors/amalgam'] },
+    { title: '自覚できないモディファイア', ids: ['modifiers/confused', 'modifiers/dyingMessage'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>自覚できないモディファイアです。一度だけキルを防ぎ、呪いを発動させます。<br />呪いが起こすことは設定で変わり、キルを仕掛けた相手をキルしたり、ダムドの役職を変えたりします。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="呪い" label="モディファイアの特徴">
+      <p>ダムドは<b class="font-black">自覚できない</b>モディファイアです。ダムドがキルされそうになると、そのキルは一度だけ防がれ、<b class="font-black">呪い</b>が発動します。</p>
+      <p>「呪いがキラーをキルする」がオンの部屋では、キルを仕掛けたプレイヤーが呪いで死亡し、同時にダムドの役職が変わります。「呪いによるキルの遅延」を設定している部屋では、その時間が過ぎてから呪いが働きます。</p>
+      <p>オフの部屋ではキルを仕掛けたプレイヤーは死亡しません。ダムドが生存していれば、次の会議が始まるときにダムドの役職が変わります。</p>
+      <p>ダムドの役職が何に変わるかは「呪いアクション」で決まります。「インポスター昇格」ではインポスターに、「キラー役職乗っ取り」ではキルを仕掛けたプレイヤーと同じ役職に、「マッドメイト昇格」では<RoleLink id="crewmates/madmate" />に変わります。</p>
+      <p>呪いが発動するのは一度だけです。2度目からのキルは防げません。</p>
+    </Ability>
+
+    <Tips>
+      <p>ダムドをキルしようとして呪いで死亡したプレイヤーの死因は「呪殺」になります。</p>
+      <p>キルが防がれると、ダムド本人の画面が一瞬赤く光ります。</p>
+      <p>会議中の推察によるキルは防げません。<RoleLink id="neutral/avenger" />が復讐対象のダムドをキルするときも、キルは防がれません。</p>
+      <p>「ダムドを自覚可能」がオンの部屋では、タスクの進み具合が「自覚に必要なタスク数」で決めた割合に届くと、自分がダムドだとわかります。</p>
+      <p>呪いが発動すると、キルを仕掛けた側が死体になって見つかります。ダムドが入っている部屋では、死体のそばにいるプレイヤーがキラーとは限りません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,0 +1,31 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/disclosure"
+  related={[
+    { title: '投票に関わる役職', ids: ['modifiers/tieBreaker', 'crewmates/mayor', 'neutral/gambler'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>緊急会議中に自分のカーソルが全員に公開されるモディファイアです。<br />カーソルを誰の上に置いているかが全員に見えるので、投票先を迷っている様子まで伝わります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="カーソルの公開" label="モディファイアの特徴">
+      <p>会議のあいだ、ディスクロージャのカーソルの位置が全プレイヤーの画面に表示され続けます。</p>
+      <p>「匿名カーソル」がオンの部屋では、ほかのプレイヤーの画面にはカーソルが誰のものかわからない色で表示されます。オフの部屋ではそのプレイヤーの色で表示されます。</p>
+      <p>「投票終盤のカーソル表示」がオフの部屋では、投票の残り時間が15秒以下になるとカーソルが表示されなくなります。</p>
+    </Ability>
+
+    <Tips>
+      <p>ディスクロージャが死亡したあとは、カーソルは公開されません。</p>
+      <p>カーソルを投票先の候補の上で行き来させると、迷っていることが全員に伝わります。投票先を決めるまでカーソルを画面の端に置いておくと、考えを読まれにくくなります。</p>
+      <p>カーソルは指さしにも使えます。話題にしているプレイヤーの上にカーソルを置けば、誰の話をしているかが全員に伝わります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
