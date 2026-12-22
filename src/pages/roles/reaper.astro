@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import dragAndDropButton from '@/assets/buttons/dragAndDropButton.png';
+---
+
+<RoleLayout
+  id="impostors/reaper"
+  related={[
+    { title: '死体を運べる役職', ids: ['crewmates/necromancer', 'neutral/jester', 'ghostRoles/poltergeist'] },
+    { title: '死体を消す役職', ids: ['impostors/cleaner', 'impostors/viper'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死体を運べるインポスターです。<br />死体が見つかる場所は、あなたが決める。ベントからベントへ、誰にも気づかれずに運び去りましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="死神がやってくる">
+      <p>死体を掴んで運べます。</p>
+      <p>「全ベントを接続」がオンの部屋では、すべてのベントが繋がっていて、どのベントからどのベントへも移動できます。</p>
+      <p>「死体を抱えながらのベント使用」がオンの部屋では、死体を掴んだままベントに入れます。オフの部屋では死体を掴んでいるあいだはベントを使えません。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="掴む/離す" icon={dragAndDropButton}>死体を掴んで運びます。もう一度押すと、死体を離します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>人が来ない場所に死体を運べば、発見を遅らせられます。</p>
+      <p>キルした場所から離れた場所に死体を置けば、発見されたときにキルの場所を誤解させられます。</p>
+      <p>ベントがすべて繋がっている部屋では、キルのあとにどのベントからでも出てこられます。現場から遠いベントを選べば、アリバイをつくれます。</p>
+      <p>死体を運んでいるところを見られると、言い逃れができません。運ぶ前に、まわりに人がいないことを確かめましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

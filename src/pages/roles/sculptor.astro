@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import sampleButton from '@/assets/buttons/sampleButton.png';
+import decoyMapImpostorButton from '@/assets/buttons/decoyMapImpostorButton.png';
+---
+
+<RoleLayout
+  id="impostors/sculptor"
+  related={[
+    { title: '偽のプレイヤーをつくる役職', ids: ['impostors/marionette', 'crewmates/doppelganger', 'ghostRoles/hallucination'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>歩く偶像を召喚できるインポスターです。<br />すれ違ったあの人は本物だったのか。いないはずの誰かを歩かせて、目撃証言を狂わせましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ケイオスクリーチャー">
+      <p>プレイヤーの見た目を採取して、その見た目をした<b class="font-black">偶像</b>を召喚できます。</p>
+      <p>偶像は召喚された場所から目的地まで歩き、しばらくその場にとどまってから消えます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="採取" icon={sampleButton}>偶像に適用できる見た目を採取します。持っておける見た目の数には上限があります。</KeyItem>
+      <KeyItem name="ミニマップ" icon={decoyMapImpostorButton}>偶像を召喚するためのマップを開きます。マップ上で偶像の目的地と見た目を選ぶと、その場に偶像が出現し、歩き出します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>偶像がキルされると、その場で消えます。実際には誰も死亡しません。</p>
+      <p>偶像は緊急会議が始まると消えます。</p>
+      <p>マップには偶像の近くにいるプレイヤーの位置が表示されます。偶像のそばに人がいるかどうかを確かめられます。</p>
+      <p>クルーメイトの偶像を歩かせれば、「あの人をあの場所で見た」という誤った証言が生まれます。本人の言い分と食い違うので、そのクルーメイトが疑われます。</p>
+      <p>自分の見た目の偶像は自分の偽のアリバイになります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

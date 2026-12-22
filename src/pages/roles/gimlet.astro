@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import drillButton from '@/assets/buttons/drillButton.png';
+---
+
+<RoleLayout
+  id="impostors/gimlet"
+  related={[
+    { title: '大量キルが狙える役職', ids: ['impostors/raider', 'impostors/berserker', 'impostors/cupid'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>ドリルに変身して突進するインポスターです。ドリルに触れたプレイヤーは死亡します。<br />狙いを定めたら、あとはまっすぐ突き進む。進む先にいる全員をまとめて貫きます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ドリル猛突進">
+      <p>ドリルに変身して突進できます。突進しているあいだにドリルに触れたプレイヤーは死亡します。</p>
+      <p>ドリルのクールダウンはキルクールダウンを基準にして設定で決まります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ドリル" icon={drillButton}>ドリルに変身して、マウスカーソルの向きに突進します。壁に激突すると突進が終わり、元の姿に戻ります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>浅い角度で壁に触れると、壁にこすりながら突進し続けます。</p>
+      <p>ドリルに当たって死亡したプレイヤーの死因は「掘削」になります。</p>
+      <p>長い通路や、人が一列に並びやすい場所で使うと、一度の突進で何人も巻き込めます。</p>
+      <p>突進しているあいだは、まわりのプレイヤーにドリルの音が聞こえます。音が聞こえる範囲は設定で変わります。</p>
+      <p>「ドリルのフレンドリーファイア」がオンの部屋では、仲間のインポスターもドリルに巻き込まれます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

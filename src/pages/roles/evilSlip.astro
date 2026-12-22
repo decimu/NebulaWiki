@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import evilSlipButton from '@/assets/buttons/evilSlipButton.png';
+---
+
+<RoleLayout
+  id="impostors/evilSlip"
+  related={[
+    { title: 'ドアに関係する役職', ids: ['crewmates/niceSlip', 'crewmates/navvy', 'crewmates/ubiquitous'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>閉じているドアをすり抜けて移動できるインポスターです。<br />閉ざされた部屋に、いるはずのない誰かがいる。ドアを閉めて、自分だけが出入りできる密室をつくりましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="すり抜け">
+      <p>閉じているドアをすり抜けられます。能力を使えるのは、閉じているドアのそばにいるときだけです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="すり抜け" icon={evilSlipButton}>閉じているドアをすり抜けて、ドアを挟んだ反対側へ移動します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ドアサボタージュと組み合わせましょう。ドアを閉めて部屋の中のクルーメイトをキルし、自分だけすり抜けて外へ出られます。</p>
+      <p>ドアが閉まった部屋にはほかのプレイヤーが入ってこられません。キルの瞬間を見られにくく、死体が見つかるのも遅れます。</p>
+      <p>すり抜けにはクールダウンがあります。部屋に入るときに使うと、出るときに間に合わないことがあります。</p>
+      <p>ドアをすり抜けられる役職には<RoleLink id="crewmates/niceSlip" />もいます。すり抜けるところを見られても、ナイススリップを名乗る余地があります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

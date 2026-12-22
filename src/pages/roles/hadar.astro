@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import hadarHideButton from '@/assets/buttons/hadarHideButton.png';
+import hadarAppearButton from '@/assets/buttons/hadarAppearButton.png';
+---
+
+<RoleLayout
+  id="impostors/hadar"
+  related={[
+    { title: '透明になる役職', ids: ['impostors/effacer', 'crewmates/comet', 'neutral/spectre'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>地底に潜って移動できるインポスターです。<br />壁も通路も関係ない。誰にも見られずに近づいて、誰にも見られずに去りましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="地底の変光星">
+      <p>地底に潜って、自在に移動できます。地底にいるハダルはほかのプレイヤーから見えません。</p>
+      <p>地底にいるあいだ、視界はごく狭く、薄くなります。その代わりに、まわりにいるプレイヤーの場所が定期的に通知されます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="潜入" icon={hadarHideButton}>地底に潜ります。</KeyItem>
+      <KeyItem name="顕現" icon={hadarAppearButton}>地上に脱出します。「ベントからの顕現」がオンの部屋では、近くのベントからしか脱出できません。</KeyItem>
+      <KeyItem name="潜入の痕跡">「潜入時の痕跡」がオンの部屋では、地底に潜ったときにその場に穴を残します。穴は会議をまたぐたびに小さくなり、やがて消えます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>地底に潜っているあいだ、キルクールダウンは進みません。潜ったまま過ごす時間が長いほど、次のキルは遅くなります。</p>
+      <p>緊急会議が始まると、地上に戻ります。</p>
+      <p>キルのあとすぐに潜れば、現場から離れるところを見られません。</p>
+      <p>地底では視界が狭いので、通知されるプレイヤーの場所を頼りにしましょう。まわりに誰もいない場所を選んで顕現すれば、現れる瞬間を見られずに済みます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

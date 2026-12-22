@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import thuriferButton from '@/assets/buttons/thuriferButton.png';
+---
+
+<RoleLayout
+  id="impostors/thurifer"
+  related={[
+    { title: '時間差でキルする役職', ids: ['impostors/creeping', 'impostors/whammy', 'impostors/stirrer'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>プレイヤーに香炉の煙を吸わせて、遅延キルを仕掛けるインポスターです。<br />キルしたはずの相手が、しばらく歩いてから倒れる。その時間差がそのままアリバイになります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="禍の薫陶">
+      <p>マップ上の香炉で香を焚き、煙を吸ったプレイヤーを「禍の薫陶」で侵します。</p>
+      <p>プレイヤーの「禍の薫陶」が進行しているほど、サリファーがそのプレイヤーをキルしたときの遅延が長くなります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="活性化" icon={thuriferButton}>香炉を活性化させ、煙を発生させます。活性化した香炉はサリファーを突き止めるための推理材料になります。しばらく時間が経つと、香炉は再び活性を失います。</KeyItem>
+      <KeyItem name="転移">プレイヤーは、自分の「禍の薫陶」が50%以上進行すると、一度だけ、活性化していない香炉に転移させて進行度をリセットできます。クルーメイトによる転移は香炉を永続的に活性化させます。サリファーは自分の進行度を転移できません。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>香炉の煙による遅延キルで死亡したプレイヤーの死因は「中毒」になります。</p>
+      <p>キルを仕掛けてから相手が死亡するまでのあいだに、現場から離れられます。遅延が長いほど、死体から遠い場所でアリバイをつくれます。</p>
+      <p>香炉を活性化させてから実際に煙が出るまでには、設定された遅延があります。そのあいだに香炉のそばを離れれば、誰が活性化させたのかを知られにくくなります。</p>
+      <p>「遅延キルのブリンク」がオフの部屋では、3秒以上の遅延がある遅延キルでブリンクが発生しません。まわりから見れば、キルの動きをしていないことになります。</p>
+      <p>煙をまったく吸っていないプレイヤーへのキルは遅延しません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

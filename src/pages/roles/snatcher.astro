@@ -1,0 +1,44 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import snatchButton from '@/assets/buttons/snatchButton.png';
+import snatcherClockButton from '@/assets/buttons/snatcherClockButton.png';
+---
+
+<RoleLayout
+  id="impostors/snatcher"
+  related={[
+    { title: '役職を操作する役職', ids: ['impostors/amalgam', 'impostors/cupid', 'neutral/chainShifter'] },
+    { title: '役職を推察する役職', ids: ['impostors/evilGuesser', 'crewmates/niceGuesser', 'neutral/nemesis'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>プレイヤーから能力を奪って、自分のものにできるインポスターです。<br />厄介な能力ほど、奪う価値がある。相手の能力をそのまま自分のものにしましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="力の簒奪者">
+      <p>プレイヤーから能力を奪います。能力を奪われたプレイヤーは、奪われたことにすぐには気づけません。</p>
+      <p>奪われた能力は実際に使おうとしたときに壊れます。そのときはじめて、能力を奪われたことがプレイヤーに知らされます。</p>
+      <p>能力の奪い方は設定「スナッチ方法」で変わります。能力を奪おうとできるのはゲーム中に一度だけです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="推察">スナッチ方法が「会議時推察」の部屋では、会議中にプレイヤーの能力を推察します。推察に成功すると、その能力を奪えます。推察に失敗すると、壊れた能力を手に入れます。</KeyItem>
+      <KeyItem name="スナッチ" icon={snatchButton}>スナッチ方法が「インタラクション」の部屋では、近くのプレイヤーにボタンを使って能力を奪います。</KeyItem>
+      <KeyItem name="クールダウン変速" icon={snatcherClockButton}>奪える能力がない役職から奪おうとした場合は、代わりにこの能力を獲得します。効果時間のあいだ、クールダウンの進みが速くなります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>シェリフのキルやゲッサーの推察のように、インポスターにとって危険な能力を奪えば、その能力を封じたうえで自分が使えます。</p>
+      <p>「会議時推察」の部屋では相手の役職を当てる必要があります。役職を名乗り出たプレイヤーや、能力を使うところを見た相手を狙いましょう。</p>
+      <p>「推察時の成否確認」がオンの部屋では、推察に失敗したときに何も手に入らず、失敗したことがわかります。</p>
+      <p>スナイパーなどの特殊なキル能力が奪われると、奪われたプレイヤーは代わりに通常のキルができるようになります。</p>
+      <p>この役職はアルジャンのみなさまからアイデアをいただきました。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

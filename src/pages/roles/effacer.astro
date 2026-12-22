@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import effaceButton from '@/assets/buttons/effaceButton.png';
+---
+
+<RoleLayout
+  id="impostors/effacer"
+  related={[
+    { title: '透明になる役職', ids: ['impostors/hadar', 'crewmates/comet', 'neutral/spectre'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>仲間やほかのプレイヤーを透明にできるインポスターです。<br />見えなければ、目撃もされない。仲間を消してキルを助けることも、クルーメイトを消して証言を狂わせることもできます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="記憶改変ジャミング">
+      <p>対象のプレイヤーをしばらくのあいだ透明にできます。</p>
+      <p>透明になったプレイヤーは、自分が透明になっていることに気づけません。</p>
+      <p>インポスターは透明になったプレイヤーを見ることができます。また、インポスターは自分が透明にされたときも、そのことがわかります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="透明化" icon={effaceButton}>対象のプレイヤーを透明にします。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>仲間のインポスターを透明にすれば、仲間は姿を見られずにキルできます。</p>
+      <p>クルーメイトを透明にすると、そのクルーメイトはまわりから見えなくなります。本人は気づかないので、「一緒にいた」という証言が食い違います。</p>
+      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボ役職です（元の役職は「ジャマー」）。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

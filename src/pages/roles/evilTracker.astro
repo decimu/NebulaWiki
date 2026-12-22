@@ -1,0 +1,48 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import trackButton from '@/assets/buttons/trackButton.png';
+import taskTrackButton from '@/assets/buttons/taskTrackButton.png';
+---
+
+<RoleLayout
+  id="impostors/evilTracker"
+  related={[
+    { title: '位置を追跡する役職', ids: ['crewmates/niceTracker', 'impostors/bountyHunter'] },
+    { title: '情報を集める役職', ids: ['crewmates/investigator', 'crewmates/doctor'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>プレイヤーの位置やタスクを追跡できるインポスターです。<br />狙った相手がいまどこにいるのか、いつでもわかる。ひとりになる瞬間をじっくり待ちましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="邪悪な追跡者">
+      <p>プレイヤーを1人選んで、その位置を追跡します。追跡している相手のいる方向は、白い矢印で示されます。</p>
+      <p>設定によっては、仲間のインポスターの位置や、プレイヤーのタスクの進み具合も確認できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="選択" icon={trackButton}>位置を追跡するプレイヤーを選びます。「タスクフェイズ中の追跡対象の変更」がオンの部屋では、選びなおすと追跡する相手を変えられます。</KeyItem>
+      <KeyItem name="矢印">追跡している相手を指す白い矢印が見えます。「インポスターの追跡」がオンの部屋では、インポスターを指す赤い矢印も見えます。矢印が指す位置は設定された秒数ごとに更新されます。</KeyItem>
+      <KeyItem name="ミニマップ">「マップ上での追跡対象の表示」がオンの部屋では、追跡しているプレイヤーの位置がミニマップに表示されます。</KeyItem>
+      <KeyItem name="タスク追跡" icon={taskTrackButton}>「タスクフェイズ中のタスク追跡」がオンの部屋では、会議中に追跡したタスクの進み具合を、会議のあとにも確認できます。</KeyItem>
+    </KeyList>
+
+    <Ability name="会議中の能力" label="設定で使える能力">
+      <p>「会議中の追跡対象の変更」がオンの部屋では、会議中に追跡するプレイヤーを変えられます。</p>
+      <p>「タスク追跡」が「追跡対象のみ」の部屋では、会議中に、追跡しているプレイヤーのタスクの進み具合を確認できます。「オン」の部屋では会議中にプレイヤーを1人選んで、タスクの進み具合を確認できます。</p>
+    </Ability>
+
+    <Tips>
+      <p>矢印が指す位置は一定の間隔でしか更新されません。矢印の先に着いたときには、相手はもう動いているかもしれません。</p>
+      <p>危険な役職を名乗ったクルーメイトを追跡すれば、ひとりになったところを狙えます。</p>
+      <p>タスクの進み具合がわかる部屋では、タスクが進んでいないプレイヤーを見つけられます。マッドメイトや第三陣営を探す手がかりになります。</p>
+      <p>「キルフラッシュの表示」がオンの部屋では、自分以外の誰かがキルをしたときに画面が光ります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

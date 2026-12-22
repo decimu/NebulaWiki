@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import nightmarePlaceButton from '@/assets/buttons/nightmarePlaceButton.png';
+import nightmareButton from '@/assets/buttons/nightmareButton.png';
+---
+
+<RoleLayout
+  id="impostors/nightmare"
+  related={[
+    { title: '視界を変える役職', ids: ['crewmates/phosphorus', 'ghostRoles/lumine', 'modifiers/nighty'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>視界を極端に制限する<b class="font-black">夜の領域</b>を作り出せるインポスターです。<br />明かりがついているのに、何も見えない。闇の中で何が起きたのかを知るのは、あなたと仲間だけです。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="夜闇の解放">
+      <p>夜の領域を作り出す<b class="font-black">夜のランタン</b>を使って、プレイヤーの視界を妨害できます。</p>
+      <p>ランタンをあらかじめ設置しておき、<b class="font-black">闇夜</b>を発動すると、ランタンのまわりに夜の領域が広がります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="設置" icon={nightmarePlaceButton}>その場に夜のランタンを設置します。設置されたランタンは闇夜を発動するまでほかのプレイヤーからは見えません。使い切り式でない部屋では、設置できる数に上限があります。</KeyItem>
+      <KeyItem name="闇夜" icon={nightmareButton}>夜のランタンが夜の領域を展開します。夜の領域の中では、視界が極端に制限されます。「使い切り式の夜のランタン」がオンの部屋では、夜の領域を展開したランタンは消滅します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ナイトメア自身と味方のプレイヤーは、夜の領域の中の様子を見ることができます。</p>
+      <p>人が集まるタスクの場所や通路にランタンを置いておき、クルーメイトが通りかかったところで闇夜を発動しましょう。闇の中なら、近くに人がいてもキルを見られにくくなります。</p>
+      <p>一度闇夜を発動すると、ランタンはほかのプレイヤーからも見えるようになります。使い切り式でない部屋では、同じ場所の闇は警戒されます。</p>
+      <p>夜の領域の中での視界の広さは設定で変わります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

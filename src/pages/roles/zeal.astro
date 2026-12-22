@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import zealButton from '@/assets/buttons/zealButton.png';
+---
+
+<RoleLayout
+  id="impostors/zeal"
+  related={[
+    { title: '大量キルが狙える役職', ids: ['impostors/bountyHunter', 'impostors/berserker', 'impostors/raider'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>プレイヤーから熱狂を吸収し、キルボタンをストックするインポスターです。<br />ためて、ためて、一気に使う。集めたキルボタンの数だけ、続けてキルできます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="赤熱する殺意">
+      <p>ゲーム開始時、ジールはキルボタンを持っていません。</p>
+      <p>プレイヤーから<b class="font-black">熱狂</b>を吸収してキルボタンを獲得し、ストックしたキルボタンで大量キルを決めます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="吸収" icon={zealButton}>プレイヤーから熱狂を吸収し、キルボタンを獲得します。吸収には時間がかかり、すでに持っているキルボタンが多いほど長くなります。</KeyItem>
+      <KeyItem name="キル">キルボタンは使い切り式で、同時に複数のキルボタンをストックできます。キルボタンが残っているあいだ、明けたキルクールダウンはリセットされません。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>キルボタンを複数ストックしておけば、キルクールダウンを待たずに続けてキルできます。2人でいるクルーメイトをまとめて倒すこともできます。</p>
+      <p>同じプレイヤーからもう一度熱狂を吸収するには、設定されたクールダウンを待つ必要があります。いろいろなプレイヤーから集めましょう。</p>
+      <p>熱狂は仲間のインポスターからも吸収できます。序盤は仲間から吸収すると安全です。</p>
+      <p>キルボタンを持っていないあいだは、誰もキルできません。目撃者が出たときのために、ひとつは残しておくと安心です。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

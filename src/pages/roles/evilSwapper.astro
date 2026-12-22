@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="impostors/evilSwapper"
+  related={[
+    { title: '投票を操作する役職', ids: ['crewmates/niceSwapper', 'crewmates/mayor', 'crewmates/fixer', 'crewmates/justice'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>緊急会議で、投じられた票を入れ替えられるインポスターです。<br />追い詰められたその瞬間に、票の行き先が変わる。集まった票をそのまま相手に向けましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="投票スワップ">
+      <p>緊急会議中に2人を選ぶと、その2人の得票を入れ替えられます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="スワップ">投じられた票を入れ替えます。ゲーム中に使える回数には上限があります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>自分や仲間に票が集まりそうな会議では、追放したいクルーメイトと入れ替えましょう。集まった票がそのまま相手に向かいます。</p>
+      <p>投票の結果が不自然だと、スワップを疑われます。使ったあとの言い分も考えておきましょう。</p>
+      <p>票を入れ替えられる役職には<RoleLink id="crewmates/niceSwapper" />もいます。ナイススワッパーを名乗る手もあります。</p>
+      <p>複数のスワッパーが同時に票を入れ替えたときは、どちらの入れ替えも受け付けられます。たとえば2人のスワッパーが同じスワップをすると、結果として打ち消し合います。</p>
+      <p>自分自身の票をスワップの対象にできるかどうかは、設定で変わります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

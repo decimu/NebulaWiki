@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="impostors/jailer"
+  related={[
+    { title: '離れた場所の状況がわかる役職', ids: ['impostors/marionette', 'impostors/quack', 'crewmates/doctor'] },
+    { title: '死体の位置がわかる役職', ids: ['neutral/vulture', 'crewmates/psychic'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>いつでもアドミン情報を確認できるインポスターです。<br />誰がどこにいて、どこが手薄なのかがいつでもわかる。その情報をもとに、次に狙う相手を選びましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="獄卒の逃れられぬ目">
+      <p>ジェイラーはアドミン端末のある場所まで行かなくても、いつでもアドミン情報を確認できます。</p>
+      <p>「アドミンマップを開きながらの移動」がオンの部屋では、歩きながら確認できます。オフの部屋ではアドミンを見ているあいだは移動できません。</p>
+      <p>「継承ジェイラー」がオンの部屋では、ジェイラーが死亡したとき、この能力が生存している仲間のインポスターに継承されます。能力を継承しても、仲間の役職はそのまま残ります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ミニマップ">「アドミン上での死体の識別」がオンの部屋では死体が灰色で、「アドミン上でのインポスターの識別」がオンの部屋ではインポスターが赤色で表示されます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ゲームの設定にかかわらず、ジェイラーのアドミンでは死体も人数に数えられます。</p>
+      <p>アドミンで、ひとりでいるクルーメイトを探しましょう。まわりに誰もいない部屋を狙えば、目撃されずにキルできます。</p>
+      <p>キルしたあとは現場に近づいてくるプレイヤーがいないかを確かめられます。</p>
+      <p>「会議中のアドミンの使用」がオンの部屋では、会議中にもアドミンを確認できます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

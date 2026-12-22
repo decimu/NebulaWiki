@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import rokurokubiButton from '@/assets/buttons/rokurokubiButton.png';
+import rokurokubiResetButton from '@/assets/buttons/rokurokubiResetButton.png';
+---
+
+<RoleLayout
+  id="impostors/rokurokubi"
+  related={[
+    { title: '離れた相手をキルできる役職', ids: ['impostors/sniper', 'impostors/raider', 'impostors/bubblegun'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>首を伸ばして、遠くのプレイヤーをキルできるインポスターです。<br />体はここに残したまま、頭だけが壁の向こうへ伸びていく。離れた部屋の相手にも、その首は届きます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="妖怪ろくろ首">
+      <p>首を長く伸ばして、伸ばした首の先にいるプレイヤーをキルできます。首は壁をまたいで伸ばせます。</p>
+      <p>首が伸びる速さと、伸ばせる長さの上限は設定で決まります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ろくろ首" icon={rokurokubiButton}>首を伸ばします。切り替えアクションキーを押しているあいだ、首が伸びるのを一時停止できます。</KeyItem>
+      <KeyItem name="収縮" icon={rokurokubiResetButton}>収縮ボタンを押すか、キルすると、首の長さが元に戻ります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>緊急会議が始まると、首は元に戻ります。</p>
+      <p>「首伸長中の自動キル」がオンの部屋では、首を伸ばしているあいだにキルできる相手が頭の近くに来ると、自動でキルします。</p>
+      <p>首を伸ばしているあいだも、体は元の場所に残っています。体のそばに人が来ない場所で伸ばしましょう。</p>
+      <p>壁の向こうの部屋にいる相手をキルすれば、死体のそばに自分の体はありません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
