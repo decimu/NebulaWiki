@@ -1,7 +1,7 @@
 ---
 import RoleCard from '@/components/role-card.astro';
 import RoleIcon from '@/components/role-icon.astro';
-import { roleHref, tagByKey, type Role } from '@/data/meta';
+import { markOf, roleHref, tagByKey, type Role } from '@/data/meta';
 
 interface Props {
   role: Role;
@@ -12,6 +12,7 @@ interface Props {
 const { role, detail = false, win = '' } = Astro.props;
 
 const roleTags = detail ? role.tags.map(tagByKey).filter((t) => t !== undefined) : [];
+const mark = markOf(role);
 const cardId = `card-${role.id.replace('/', '-')}`;
 ---
 
@@ -23,6 +24,8 @@ const cardId = `card-${role.id.replace('/', '-')}`;
 >
   <RoleIcon role={role} size={64} />
   <span class:list={['text-balance', role.jp.length >= 7 ? 'text-[12.5px]' : 'text-sm']}>{role.jp}</span>
+
+  {mark && <img src={mark.icon.src} alt={mark.label} width="22" height="22" class="absolute top-1 left-1 block" />}
 
   {
     roleTags.length > 0 && (
