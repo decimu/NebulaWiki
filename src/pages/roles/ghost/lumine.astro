@@ -1,0 +1,42 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import lumineButton from '@/assets/buttons/lumineButton.png';
+---
+
+<RoleLayout
+  id="ghostRoles/lumine"
+  related={[
+    { title: '視界を変える役職', ids: ['crewmates/phosphorus', 'crewmates/comet', 'impostors/nightmare', 'modifiers/nighty'] },
+    { title: 'クルーメイトの幽霊役職', ids: ['ghostRoles/poltergeist', 'ghostRoles/noiseghost'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>ゲーム中に一度だけ、その場に明かりを灯せるクルーメイトの幽霊役職です。<br />暗がりを照らして、生存者に見える範囲を広げましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ルーミンの光" label="幽霊役職の特徴">
+      <p>ルーミンはクルーメイトの役職で死亡したプレイヤーに割り当てられる幽霊役職です。</p>
+      <p>自分のいる場所に<b class="font-black">明かり</b>を灯し、周囲を明るく照らします。明かりは「光の有効時間」が過ぎると消えます。</p>
+      <p>明かりを灯せるのはゲーム中に1回だけです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="点灯" icon={lumineButton}>その場に明かりを灯します。ゲーム中に1回だけ使えます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>明かりは陣営に関係なく全員に見えます。</p>
+      <p>明かりは<RoleLink id="crewmates/phosphorus" />のランタンと同じ種類の光で、壁を跨いで周囲を照らします。</p>
+      <p>照らす範囲の広さは「光の大きさ」で決まります。</p>
+      <p>人目につかない場所にある死体のそばで灯すと、生存者が死体に気づきやすくなります。</p>
+      <p>使えるのは1回だけなので、停電中のように生存者の視界が狭くなっている場面まで残しておくのも手です。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

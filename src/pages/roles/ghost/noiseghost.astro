@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import ghostNoiseButton from '@/assets/buttons/ghostNoiseButton.png';
+---
+
+<RoleLayout
+  id="ghostRoles/noiseghost"
+  related={[
+    { title: 'アラートを鳴らせる役職', ids: ['crewmates/noisemaker'] },
+    { title: '偽の情報をつくる役職', ids: ['impostors/alien', 'impostors/graffiti', 'impostors/stirrer'] },
+    { title: 'ほかの幽霊役職', ids: ['ghostRoles/lumine', 'ghostRoles/poltergeist', 'ghostRoles/clog', 'ghostRoles/hallucination', 'ghostRoles/grudge'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>その場でアラートを鳴らせる幽霊役職です。<br />味方に異変を知らせるのにも、敵を別の場所へ引きつけるのにも使えます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="アラート" label="幽霊役職の特徴">
+      <p>ノイズゴーストはクルーメイト、インポスター、第三陣営のどの役職で死亡したプレイヤーにも割り当てられる幽霊役職です。</p>
+      <p>自分のいる場所を指す<b class="font-black">アラート</b>を発生させます。アラートは<RoleLink id="crewmates/noisemaker" />が死亡したときに出るものと同じで、ほかのプレイヤーに通知されます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ノイズ" icon={ghostNoiseButton}>その場でアラートを鳴らします。ゲーム中に使える回数は「アラートの使用可能回数」で決まります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>アラートが続く時間は、ノイズメーカーの設定「アラートの効果時間」と共通です。</p>
+      <p>「死体発生の通知」がオンの部屋の<RoleLink id="neutral/dancer" />には、ノイズゴーストのアラートが届きません。</p>
+      <p>クルーメイトのノイズゴーストは死体のある場所で鳴らすと発見を早められます。</p>
+      <p>インポスターのノイズゴーストは仲間のキルから離れた場所で鳴らすと、生存者を別の場所へ引きつけられます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
