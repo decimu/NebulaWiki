@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import investigatorButton from '@/assets/buttons/investigatorButton.png';
+---
+
+<RoleLayout
+  id="crewmates/investigator"
+  related={[
+    { title: '情報を集める役職', ids: ['crewmates/collator', 'crewmates/oracle', 'crewmates/doctor'] },
+    { title: '足跡に関係する役職', ids: ['modifiers/bloody'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>犯行現場に残された足跡を調査して、情報を手に入れるクルーメイトです。<br />犯人は現場に痕跡を残す。それを見つけられるのは、あなただけです。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="真実の追究者">
+      <p>調査を始めると、しばらくのあいだ視界が変わり、<b class="font-black">犯人の足跡が見えるようになります</b>。調査中でなければ、足跡は見えません。</p>
+      <p>足跡に近づくと、その足跡の調査が始まります。調べ終えると、緊急会議が犯行からおよそ何秒後に始まったのか、どの陣営による犯行なのかといった情報が得られます。</p>
+      <p>キラーが足跡を残すのは、キルから設定された秒数が経つまでのあいだです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="調査" icon={investigatorButton}>その場で調査を始めます。調査中は視界が変わり、足跡が見えるようになります。足跡に近づくと、足跡の調査を開始します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>犯行直後の足跡ほど、調査は早く進みます。死体を見つけたら、通報の前にまず調査を考えましょう。</p>
+      <p>足跡はキルの現場から始まります。どちらへ伸びているかを見れば、犯人が逃げた方向がわかります。</p>
+      <p>調査のあいだは足跡のそばを離れられません。まわりに人がいないかを先に確かめましょう。</p>
+      <p>「どの陣営の犯行か」がわかるので、インポスター以外にキルできる役職がいる試合で特に力を発揮します。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

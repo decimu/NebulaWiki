@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import trackNiceButton from '@/assets/buttons/trackNiceButton.png';
+---
+
+<RoleLayout
+  id="crewmates/niceTracker"
+  related={[
+    { title: '位置を追跡する役職', ids: ['impostors/evilTracker', 'impostors/bountyHunter'] },
+    { title: '離れた場所の状況がわかる役職', ids: ['crewmates/echo', 'crewmates/ubiquitous'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>選んだプレイヤーの移動を追跡するクルーメイトです。<br />怪しい相手から目を離さない。離れていても、行き先は筒抜けです。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="トラッキング">
+      <p>追跡機を取り付けたプレイヤーの移動を追跡します。</p>
+      <p>追跡機を取り付けるには、少しのあいだ相手のそばに居続ける必要があります。すでに追跡している人数が多いほど、この時間は長くなります。</p>
+      <p>「追跡対象の位置を部屋名で表示」がオンの部屋では、追跡している相手がいる部屋の名前が表示されます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="追跡" icon={trackNiceButton}>追跡を開始します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>死体が見つかったとき、追跡していた相手がその近くにいたかどうかは強い情報になります。逆に、遠くにいたことがわかれば疑いを晴らせます。</p>
+      <p>追跡を始めるまでの時間は、相手のそばを離れられません。相手がインポスターだった場合に備えて、ほかの人がいる場所で始めると安全です。</p>
+      <p>「緊急会議で追跡対象をリセット」がオンの部屋では、会議のたびに選び直しになります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

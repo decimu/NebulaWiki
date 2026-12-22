@@ -1,0 +1,42 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import oracleButton from '@/assets/buttons/oracleButton.png';
+---
+
+<RoleLayout
+  id="crewmates/oracle"
+  related={[
+    { title: '情報を集める役職', ids: ['crewmates/collator', 'crewmates/investigator', 'crewmates/doctor'] },
+    { title: '占うと危ないことがある役職', ids: ['neutral/opportunist'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>占いで他人の役職を調べられるクルーメイトです。<br />答えはひとつに絞れなくても、候補は嘘をつきません。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="神託を告げる宝玉">
+      <p>プレイヤーの役職を占い、そのプレイヤーの役職の候補をいくつかに絞れます。</p>
+      <p>候補の数は設定で変わります。1に設定された部屋では、正しい役職がそのままわかります。</p>
+      <p>占いを終えるには、設定された時間だけ相手のそばにとどまる必要があります。占える回数にも上限があります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="占う" icon={oracleButton}>プレイヤーの現在の役職を占います。設定によっては、<RoleLink id="neutral/opportunist" />やオラクルを占うと死亡してしまいます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>候補が複数ある部屋では、結果だけで決めつけないこと。本人の名乗りや行動と合わせて、候補をひとつずつ消していきましょう。</p>
+      <p>候補がすべてクルーメイト陣営の役職なら、その人は信用しやすくなります。逆に、本人の名乗った役職が候補に無ければ、嘘をついています。</p>
+      <p>占うのは「現在の」役職です。役職が入れ替わる役職がいる試合では、占ったあとで変わっている場合があります。</p>
+      <p>「占いの追加クールダウン」がある部屋では、占うたびにクールダウンが長くなります。誰を占うかは、よく選びましょう。</p>
+      <p>占ってはいけない役職のプレイヤーを占って死亡したときの死因は「天誅」になります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

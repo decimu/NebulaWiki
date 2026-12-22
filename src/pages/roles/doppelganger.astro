@@ -1,0 +1,42 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import decoyMapCrewmateButton from '@/assets/buttons/decoyMapCrewmateButton.png';
+import doppelgangerSwapButton from '@/assets/buttons/doppelgangerSwapButton.png';
+import doppelgangerDespawnButton from '@/assets/buttons/doppelgangerDespawnButton.png';
+---
+
+<RoleLayout
+  id="crewmates/doppelganger"
+  related={[
+    { title: '偽のプレイヤーをつくる役職', ids: ['impostors/sculptor', 'impostors/marionette', 'ghostRoles/hallucination'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>自在に操れる幻影を持つクルーメイトです。<br />もうひとりの自分を歩かせて、離れた場所の様子を探ります。<br />ただし、幻影がキルされると自分も死んでしまいます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="遊離する自意識">
+      <p>自分と同じ姿をした<b class="font-black">幻影</b>を召喚できます。幻影には、ミニマップから移動先を指示します。</p>
+      <p>ミニマップでは、幻影のまわりにいるプレイヤーの位置と、色の明暗を確認できます。</p>
+      <p>幻影がキルされると、ドッペルゲンガー自身も<b class="font-black">死亡します</b>。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="配置" icon={decoyMapCrewmateButton}>幻影に移動先を指示できるミニマップを開きます。マップ上に幻影がいないときに移動先を指示すると、その場に幻影を召喚します。通常のマップからも召喚できます。</KeyItem>
+      <KeyItem name="スワップ" icon={doppelgangerSwapButton}>幻影と自分の位置を入れ替えます。スワップには少し時間がかかります。</KeyItem>
+      <KeyItem name="デスポーン" icon={doppelgangerDespawnButton}>幻影を消滅させます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>幻影は偵察役であると同時に、もうひとつの急所です。危ない場所に置きっぱなしにせず、役目を終えたら消しましょう。</p>
+      <p>スワップは大移動にも使えます。ただし待ち時間があるので、追われてから使っても間に合いません。逃げ道として使うなら早めに。</p>
+      <p>幻影のまわりの相手は、位置と色の明暗しかわかりません。誰なのかを決めつけず、ほかの情報と合わせて考えましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

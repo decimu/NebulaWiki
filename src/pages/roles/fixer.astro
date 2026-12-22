@@ -1,0 +1,35 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/fixer"
+  related={[
+    { title: '投票を操作する役職', ids: ['crewmates/mayor', 'crewmates/justice', 'crewmates/niceSwapper'] },
+    { title: '会議中に能力を使う役職', ids: ['crewmates/niceGuesser', 'impostors/evilGuesser', 'impostors/evilSwapper'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>会議中の能力発動や投票を制限し、力関係を調停するクルーメイトです。<br />妨害工作されたプレイヤーは投票も能力発動もできなくなり、さらに他人からも投票されなくなります！</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="緊急会議の調停者">
+      <p>会議中、選択したプレイヤーのタブレット通信を遮断する<b class="font-black">妨害工作</b>ができます。通信を遮断されたプレイヤーにはマークが付きます。</p>
+      <p>通信を遮断されたプレイヤーは<b class="font-black">投票権を失い、その会議で能力を使えなくなります</b>。</p>
+      <p>同時に、遮断されたプレイヤーは<b class="font-black">他人から投票されず、会議中に能力も行使されません</b>。相手を封じる力であり、味方を守る力でもあります。</p>
+      <p>妨害工作の回数には制限があります。また、会議の残り時間が設定された秒数より少なくなると使えません。</p>
+    </Ability>
+
+    <Tips>
+      <p>守りに使うなら、ゲッサー（<RoleLink id="crewmates/niceGuesser" />、<RoleLink id="impostors/evilGuesser" />など）に狙われそうな味方へ。遮断されたプレイヤーには、会議中の能力が行使されません。</p>
+      <p>攻めに使うなら、会議中に能力を使う役職へ。怪しい相手の一手を、その会議のあいだだけ止められます。</p>
+      <p>遮断した相手には誰も投票できなくなります。追放したい相手に使うと、かえって逃がしてしまうので注意しましょう。</p>
+      <p>会議の終わり際には使えません。使うと決めたら早めに。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

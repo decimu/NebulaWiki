@@ -1,0 +1,37 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import echoButton from '@/assets/buttons/echoButton.png';
+---
+
+<RoleLayout
+  id="crewmates/echo"
+  related={[
+    { title: '離れた場所の状況がわかる役職', ids: ['crewmates/ubiquitous', 'crewmates/doppelganger', 'crewmates/niceTracker'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>周囲のプレイヤーを探知したり、船内のアクションを感知できるクルーメイトです。<br />見えなくても、聞こえている。視界の外の気配を拾う、船内の耳です。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ヤッホー・イン・ザ・ホロウ">
+      <p>エコーを飛ばして、周囲のプレイヤーを探知できます。</p>
+      <p>さらに、船内で発生したアクションを感知できます。アクションが起こると画面にアイコンが現れ、どこで起こったのかを知らせます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="エコー" icon={echoButton}>周囲のプレイヤーを探知します。近くで探知されたプレイヤーの方向がわかります。遠くのプレイヤーほど、探知されるまでのタイムラグが長くなります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>探知には、距離に応じたタイムラグがあります。反応が遅れて返ってきたら、相手は遠くにいるということです。</p>
+      <p>ひとりでタスクをする前にエコーを飛ばしておくと、近くに誰かが潜んでいないかを確かめられます。</p>
+      <p>アイコンが出た場所と、そのあとで見つかった出来事を結びつけて覚えておきましょう。会議で「あのとき、あそこで何かがあった」と言えるのはエコーだけです。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,10 +1,22 @@
 ---
+import { Image } from 'astro:assets';
+
+// ゲーム内ボタンひとつ分の説明。
+// name はゲーム内のボタン名（枠つきで表示）。ボタン名を確認できていないときは action に「何をするボタンか」を書く
 interface Props {
-  name: string;
+  name?: string;
+  action?: string;
+  icon?: ImageMetadata;
 }
+
+const { name, action, icon } = Astro.props;
 ---
 
 <div>
-  <dt><span class="key">{Astro.props.name}</span></dt>
+  <dt class="flex items-center gap-3">
+    {icon && <Image src={icon} alt="" width={48} height={48} class="block shrink-0" />}
+    {name && <span class="key">{name}</span>}
+    {action && <span class="font-black">{action}</span>}
+  </dt>
   <dd class="mt-2"><slot /></dd>
 </div>

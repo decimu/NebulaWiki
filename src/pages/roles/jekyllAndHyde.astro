@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import jekyllDrugButton from '@/assets/buttons/jekyllDrugButton.png';
+---
+
+<RoleLayout
+  id="crewmates/jekyllAndHyde"
+  related={[
+    { title: 'インポスターに味方するクルーメイト陣営の役職', ids: ['crewmates/madmate'] },
+    { title: 'キル能力を持つクルーメイト', ids: ['crewmates/sheriff'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>緊急会議を終えるたびに人格が入れ替わります。<br />ジキルはクルーメイトの味方で、ハイドはインポスターの味方です。<br />いまの自分はどちらなのか。それを見失わないことが、勝利への第一歩です。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="多重人格">
+      <p>ジキルとハイド、2つの人格が互いに入れ替わります。ゲーム開始時の人格はランダムに決まります。</p>
+      <p>ジキルは変身薬を手に入れられます。ハイドは、回数制限のあるキルボタンを持ちます。</p>
+      <p>ハイドがインポスターをキルすると、ハイドは<b class="font-black">インポスターの一員になり</b>、回数制限のないキル能力を手に入れます。以後、人格はハイドで固定されます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="変身" icon={jekyllDrugButton}>ジキルはタスクをこなすと<b class="font-black">変身薬</b>を手に入れます。変身薬を飲むと、即座にハイドに変身します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>人格は追放と同時に入れ替わります。追放によってゲームが終わる場合、勝敗は入れ替わったあとの人格で判定されます。会議の前に「次の自分はどちらか」を数えておきましょう。</p>
+      <p>死亡したあとは、人格は入れ替わりません。</p>
+      <p>ジキルとして勝つには、タスクを終えていることが条件です。どちらで終わるかわからないからこそ、タスクは早めに片づけておきましょう。</p>
+      <p>変身薬を持っていれば、形勢を見て自分からハイドになれます。勝ちそうな側に乗れるのが、この役職のしたたかなところです。</p>
+      <p>ハイドのあいだにインポスターの視界を持つか、ベントを使えるかは設定で変わります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

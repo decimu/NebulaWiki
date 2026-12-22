@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import embroilButton from '@/assets/buttons/embroilButton.png';
+---
+
+<RoleLayout
+  id="crewmates/provocateur"
+  related={[
+    { title: '死亡時に能力が発動する役職', ids: ['crewmates/bait', 'crewmates/noisemaker', 'crewmates/madmate'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>去り際にプレイヤーを巻き添えにする、攻撃的なクルーメイトです。<br />死なばもろとも。手を出した相手には、相応の代償を払ってもらいます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="死なばもろとも">
+      <p>死に際に、ほかのプレイヤーを巻き添えにします。</p>
+      <p>キラーを巻き添えにできるのは、<b class="font-black">能力を発動しているあいだにキルされたとき</b>だけです。発動していないときにキルされても、巻き添えにはできません。</p>
+      <p>会議で追放されたときは、自分に投票したプレイヤーの中から<b class="font-black">ランダムに1人</b>を巻き添えにします。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="巻き込み" icon={embroilButton}>能力の発動中にキルされて死亡すると、キラーを巻き添えにします。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>効果時間は限られています。2人きりになったとき、停電のときなど、狙われそうな瞬間に合わせて発動しましょう。</p>
+      <p>「巻き込みの追加クールダウン」がある部屋では、巻き込みが不発に終わるたびにクールダウンが延びます。空振りを重ねると、肝心なときに使えません。</p>
+      <p>追放でも巻き添えが出ます。巻き込まれるのは投票した人の中の1人なので、プロヴォケーターに票を入れるかどうかは、全員にとって慎重に決めるべき問題です。</p>
+      <p>巻き込みや、追放時の道連れで死亡したプレイヤーの死因は「巻き込み」になります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

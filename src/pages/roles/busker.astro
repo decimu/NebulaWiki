@@ -1,0 +1,43 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import buskerPseudocideButton from '@/assets/buttons/buskerPseudocideButton.png';
+import buskerReviveButton from '@/assets/buttons/buskerReviveButton.png';
+---
+
+<RoleLayout
+  id="crewmates/busker"
+  related={[
+    { title: '復活に関係する役職', ids: ['crewmates/necromancer'] },
+    { title: 'バイタルに関係する役職', ids: ['crewmates/doctor', 'impostors/alien'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>偽装死で幽霊になって移動できるクルーメイトです。<br />死んだふりも芸のうち。幽霊の目で船内を見てまわる、命がけの大道芸人！<br />ただし、時間内に戻れなければ本当に死んでしまいます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="大道芸人の矜持">
+      <p><b class="font-black">偽装死</b>をすると、幽霊の状態でマップ上を移動できます。その場には死体が残り、まわりのプレイヤーは偽装死とほかの死亡を見分けられません。</p>
+      <p>ただし、しばらくのあいだ復活しなかったり、会議が始まってしまったりすると、本当に死亡します。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="偽装死" icon={buskerPseudocideButton}>幽霊になって移動できます。その場には死体が残ります。</KeyItem>
+      <KeyItem name="復活" icon={buskerReviveButton}>その場で復活します。偽装死で残した死体は無くなります。復活できるのはマップの中だけです。偽装死の効果時間のうちに復活しないと、以後は復活できなくなります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>残した死体を誰かに通報されると、会議が始まってそのまま本当の死になります。偽装死は人目につかない場所で始めましょう。</p>
+      <p>「バイタル上での偽装死の隠蔽」がオンの部屋では、偽装死のあいだもバイタルでは生存しているように見えます。オフの部屋では、<RoleLink id="crewmates/doctor" />やバイタルを見ている人を驚かせてしまうかもしれません。</p>
+      <p>幽霊のあいだに見たものは、復活してから会議で伝えられます。それがバスカーのいちばんの強みです。</p>
+      <p>偽装死しているあいだや、復活できずに死亡した場合の死因は「偽装死」になります。</p>
+      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボで、SuperNewRoles にも登場しました。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

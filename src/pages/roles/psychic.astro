@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import searchButton from '@/assets/buttons/searchButton.png';
+---
+
+<RoleLayout
+  id="crewmates/psychic"
+  related={[
+    { title: '死体の位置がわかる役職', ids: ['crewmates/seer', 'crewmates/noisemaker', 'impostors/quack', 'neutral/vulture'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死体を捜索できるクルーメイトです。<br />声ならぬ声を聴き、死者のもとへ。見つけた死体は、ふつうより多くを語ってくれます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="死霊の囁き">
+      <p>死体を通報すると、その死体について追加の情報を得られます。情報は「霊界通信」として届き、会議中に画面の上部に現れるアイコンから確認できます。</p>
+      <p>霊界通信には、死んでからのおよその経過時間、キラーの色の明暗、キラーの役職、キラーがもう死んでいるかどうか、死者の役職、死因といった種類があります。</p>
+      <p>また、死体を探索することもできます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="死体探索" icon={searchButton}>しばらくのあいだ、死体の位置を指す矢印が現れます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>追加の情報が得られるのは、自分で通報した死体だけです。死体を見つけたら、ほかの人に任せず自分で通報しましょう。</p>
+      <p>探索して矢印が出なければ、その時点で死体は無いということです。「いま誰も死んでいない」も立派な情報です。</p>
+      <p>矢印が見えるのは効果時間のあいだだけです。しばらく誰にも会っていないときなど、怪しいと感じたタイミングで使いましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,0 +1,40 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import boostButton from '@/assets/buttons/boostButton.png';
+---
+
+<RoleLayout
+  id="crewmates/comet"
+  related={[
+    { title: '透明になる役職', ids: ['impostors/effacer', 'neutral/spectre'] },
+    { title: '移動が得意な役職', ids: ['crewmates/climber', 'crewmates/niceSlip'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>透明化しながら高速で移動できるクルーメイトです。<br />姿を消して駆け抜け、気づけばもう別の部屋。その名のとおり、彗星のように現れます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="船上の彗星">
+      <p><b class="font-black">透明化</b>すると、姿が見えなくなり、同時に移動速度が上がります。透明化しているあいだは、ほかのプレイヤーからのインタラクトを受けません。</p>
+      <p>能力の始まりと終わりでは、フェードアウト、フェードインするように姿が切り替わります。</p>
+      <p>移動速度、効果時間、透明化中の視界や画面の広さは設定で変わります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="透明化" icon={boostButton}>透明化し、移動速度が上昇します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>コメットは停電の影響を受けません。停電中に動ける数少ないクルーメイトです。ただし「停電による視野縮小」という設定があるので、部屋の設定は確かめておきましょう。</p>
+      <p>姿が消える瞬間、現れる瞬間は、コメットだという決定的な証拠になります。ゲッサー（<RoleLink id="crewmates/niceGuesser" />、<RoleLink id="impostors/evilGuesser" />など）がいる試合では、その瞬間を見られないように気をつけましょう。</p>
+      <p>透明になる役職はほかにもいます。誰かが目の前で消えたからといって、コメットとは限りません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

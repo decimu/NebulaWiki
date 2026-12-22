@@ -1,0 +1,44 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import accelTrapButton from '@/assets/buttons/accelTrapButton.png';
+import decelTrapButton from '@/assets/buttons/decelTrapButton.png';
+import commTrapButton from '@/assets/buttons/commTrapButton.png';
+---
+
+<RoleLayout
+  id="crewmates/niceTrapper"
+  related={[
+    { title: 'トラップを設置する役職', ids: ['impostors/evilTrapper'] },
+    { title: '移動を妨害する役職', ids: ['crewmates/navvy', 'impostors/disturber'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>味方の支援や敵の妨害、情報収集など、さまざまに活用できるトラップを設置するクルーメイトです。<br />速くする、遅くする、こっそり知る。3種類の罠で、船内を自分の庭に変えましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="トラップ">
+      <p>ナイストラッパーは3種類のトラップを設置できます。</p>
+      <p>トラップは設置したあと、<b class="font-black">会議を挟んでから有効になります</b>。置いてすぐには働きません。</p>
+      <p>設置には数秒かかり、そのあいだはその場から動けません。設置するトラップの種類は、キー操作で切り替えられます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="加速トラップ" icon={accelTrapButton}>踏むと移動速度が上昇するトラップです。</KeyItem>
+      <KeyItem name="減速トラップ" icon={decelTrapButton}>踏むと移動速度が低下するトラップです。</KeyItem>
+      <KeyItem name="探知トラップ" icon={commTrapButton}>ほかのプレイヤーからは見えないトラップです。プレイヤーが踏むと、ナイストラッパーは矢印で通知を受け取ります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>有効になるのは次の会議のあとです。最初のターンのうちに置いておくと、早くから働いてくれます。</p>
+      <p>設置中は動けません。まわりに人がいないこと、キルされにくい場所であることを確かめてから置きましょう。</p>
+      <p>加速トラップは、タスクでよく通る長い通路に。減速トラップは、インポスターが逃げ道にしそうな場所に置くと効果的です。</p>
+      <p>探知トラップは、人があまり通らない場所でこそ意味があります。そこで通知が出て、あとから死体が見つかれば、通った人が有力な容疑者です。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

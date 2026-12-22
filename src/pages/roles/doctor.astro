@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/doctor"
+  related={[
+    { title: '情報を集める役職', ids: ['crewmates/collator', 'crewmates/investigator', 'crewmates/oracle'] },
+    { title: 'バイタルに関係する役職', ids: ['impostors/alien', 'crewmates/busker'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>持ち歩けるバイタル「ポータブルバイタル」を持つクルーメイトです。<br />誰が生きていて、誰が、なぜ死んだのか。船内のどこにいても確かめられます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="ポータブルバイタル">
+      <p>充電式のバイタル端末を持ち歩いていて、どこからでもバイタルを確認できます。</p>
+      <p>端末のバッテリーには限りがあります。バッテリーは、タスクをこなすと充電できます。ためておける時間には上限があります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="バイタル">ポータブルバイタルを開きます。死体が残っていない（グレーアウトした）死亡者の死因も確認できます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ポータブルバイタルでは死因も確認できます。死体が消されたあとでも「どう死んだのか」がわかるのは、ドクターならではの情報です。</p>
+      <p>開きっぱなしにせず、短く確認して閉じるのが基本です。バッテリーは、ここぞという場面のために取っておきましょう。</p>
+      <p>誰かが死んだ瞬間をバイタルで捉えられれば、その時刻にどこにいたのかを全員に聞けます。</p>
+      <p>タスクが充電の手段です。情報がほしいときほど、タスクを先に進めましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

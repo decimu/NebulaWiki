@@ -1,0 +1,38 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import niceSlipButton from '@/assets/buttons/niceSlipButton.png';
+---
+
+<RoleLayout
+  id="crewmates/niceSlip"
+  related={[
+    { title: 'ドアに関係する役職', ids: ['impostors/evilSlip', 'crewmates/navvy', 'crewmates/ubiquitous'] },
+    { title: '移動が得意な役職', ids: ['crewmates/climber', 'crewmates/comet'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>閉じているドアをすり抜けて移動できるクルーメイトです。<br />閉じ込めたつもりのインポスターを横目に、するりと向こう側へ。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="すり抜け">
+      <p>閉じているドアをすり抜けられます。能力を使えるのは、閉じているドアのそばにいるときだけです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="すり抜け" icon={niceSlipButton}>閉じているドアをすり抜けて、ドアを挟んだ反対側へ移動します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ドアサボタージュで閉じ込められても、自分だけは抜け出せます。閉じた部屋の中で起こるキルから逃げたり、逆に駆けつけたりできます。</p>
+      <p>すり抜けにはクールダウンがあります。抜けた先が安全かどうかを考えてから使いましょう。</p>
+      <p>ドアをすり抜けられる役職には<RoleLink id="impostors/evilSlip" />もいます。閉じたドアを抜ける姿を見ても、味方とは限りません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

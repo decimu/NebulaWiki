@@ -1,0 +1,45 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import droneButton from '@/assets/buttons/droneButton.png';
+import droneCallBackButton from '@/assets/buttons/droneCallBackButton.png';
+import droneHackButton from '@/assets/buttons/droneHackButton.png';
+---
+
+<RoleLayout
+  id="crewmates/ubiquitous"
+  related={[
+    { title: '離れた場所の状況がわかる役職', ids: ['crewmates/echo', 'crewmates/doppelganger', 'impostors/marionette'] },
+    { title: 'ドアに関係する役職', ids: ['crewmates/niceSlip', 'crewmates/navvy'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>周囲の様子を確認できるドローンを操作するクルーメイトです。<br />自分は動かず、目と耳だけを飛ばす。できることが多いぶん、使いこなすには慣れが必要です。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="遍在する監視網">
+      <p>タスクフェイズごとに、<b class="font-black">アタッチ</b>されたドローンを最大1つ使えます。アタッチ中のドローンは、視点を切り替えて操作できます。</p>
+      <p>会議を挟むと、アタッチ中のドローンは<b class="font-black">デタッチ</b>され、ほかのプレイヤーからも見えるようになります。</p>
+      <p>デタッチされたドローンは操作できなくなります。その代わり、周囲のプレイヤーの情報をミニマップに映し出します。ボイスチャットを使う部屋では、マイクとしても働きます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ドローン" icon={droneButton}>アタッチされたドローンに視点を切り替えて操作します。アタッチ中のドローンがいなければ、手元に新しいドローンを召喚します。操作中に押すと、元の視点に戻ります。</KeyItem>
+      <KeyItem name="呼び戻し" icon={droneCallBackButton}>アタッチ中のドローンを呼び戻します。</KeyItem>
+      <KeyItem name="ドアハック" icon={droneHackButton}>アタッチ中のドローンの周辺にあるドアをハッキングして、こじ開けます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ドローンを操作していないあいだも、画面左下の小窓からドローンのまわりの様子を確認できます。置いておくだけでも監視カメラになります。</p>
+      <p>会議を挟むとドローンはデタッチされ、マップに情報を映す装置として残ります。会議の前にどこへ置いておくかが、次のターンの情報網を決めます。</p>
+      <p>ドアハックは、ドアサボタージュで閉じ込められた味方を助けるのに使えます。</p>
+      <p>デタッチしたドローンがプレイヤーを検出する範囲は、フリープレイで目で見て確かめられます。</p>
+      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボで、SuperNewRoles にも登場しました。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

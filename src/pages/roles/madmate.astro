@@ -1,0 +1,45 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/madmate"
+  related={[
+    { title: '対になる役職', ids: ['crewmates/spy'] },
+    { title: 'インポスターに味方することがある役職', ids: ['crewmates/jekyllAndHyde'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>インポスターに与する狂人です。<br />クルーメイト陣営にいながら、願うのはインポスターの勝利。嘘と混乱で船内をかき乱します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="狂死">
+      <p>マッドメイトは、インポスターの勝利のために場を乱す狂人です。インポスターが勝利すると勝利します。</p>
+      <p>「自決可能」がオンの部屋では、好きなタイミングで自殺できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="自決">任意のタイミングで自殺できます。</KeyItem>
+    </KeyList>
+
+    <Ability name="設定で変わること" label="役職の特徴">
+      <p>何ができるかは、設定で大きく変わります。インポスターの視界を持つか、ベントを使えるか、停電や通信障害を修理できるかを、部屋ごとに決められます。</p>
+      <p><b class="font-black">狂信者設定</b>を使う部屋では、決められた数のタスクをこなすと、インポスターを発見できます。発見できる人数にも上限があります。</p>
+      <p><b class="font-black">黒猫設定</b>を使う部屋では、マッドメイトが追放されたときに、インポスター以外の生存者を1人巻き込めます。巻き込む相手を、自分に票を投じたプレイヤーに限る設定もあります。</p>
+    </Ability>
+
+    <Tips>
+      <p>いちばんの武器は嘘です。持っていない役職を名乗ったり、偽の目撃情報を出したりして、クルーメイトの推理を乱しましょう。</p>
+      <p>インポスターに、自分が味方だと気づいてもらうことも大切です。キルを見ても通報しない、疑われたインポスターをかばうなど、行動で伝えましょう。</p>
+      <p><RoleLink id="crewmates/sheriff" />がマッドメイトをキルできるか、<RoleLink id="crewmates/collator" />の照合でどの陣営と適合するかは設定で変わります。試合の前に確かめておくと、名乗り方を決めやすくなります。</p>
+      <p>追放時の巻き込みで死亡したプレイヤーの死因は「巻き込み」になります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
