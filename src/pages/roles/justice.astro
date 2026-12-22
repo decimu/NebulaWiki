@@ -17,17 +17,17 @@ import Tips from '@/components/tips.astro';
 
   <Section id="ability" title="能力の解説">
     <Ability name="審判の会議">
-      <p>選んだ2人に投票先を絞る<b class="font-black">審判の会議</b>を起こせます。</p>
-      <p>審判の会議ではスキップができません。同数投票になると、選ばれた2人がどちらも追放されます。</p>
+      <p>会議中にプレイヤーを選択して、<b class="font-black">審判の会議</b>を始められます。</p>
+      <p>審判の会議では、ジャスティスに選ばれた2人のどちらかにしか投票できません。スキップもできません。同数投票になった場合は、<b class="font-black">2人とも追放</b>されます。</p>
       <p>つまり、選んだ2人のうち少なくとも1人は必ず追放されます。それだけ強力で、それだけ責任の重い能力です。</p>
-      <p>「ジャスティス自身を審判に掛ける」がオンの部屋では、2人のうち1人が自分自身になります。</p>
+      <p>「ジャスティス自身を審判に掛ける」がオンの部屋では、選ぶのは1人で、自分自身とその相手が審判の会議にかけられます。</p>
     </Ability>
 
     <Tips>
       <p>必ず1人は追放されるので、クルーメイト2人を選ぶと確実に味方を失います。少なくとも片方は、根拠を持って疑える相手にしましょう。</p>
       <p>互いに相手を告発している2人を選ぶと、どちらかが嘘をついている場面に決着をつけられます。</p>
-      <p>自分自身がかけられる設定では、同数投票になると自分も追放されます。会議でほかのプレイヤーを説得できる材料を持ってから使いましょう。</p>
-      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボ役職です。</p>
+      <p>自分自身がかけられる設定では、同数投票になると自分も追放されます。ほかのプレイヤーを説得できる材料を持ってから使いましょう。</p>
+      <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボ役職です（元の役職は「天秤」）。</p>
     </Tips>
   </Section>
 </RoleLayout>

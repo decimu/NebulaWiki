@@ -20,14 +20,14 @@ import trackNiceButton from '@/assets/buttons/trackNiceButton.png';
   </Fragment>
 
   <Section id="ability" title="能力の解説">
-    <Ability name="追跡">
-      <p>選んだプレイヤーの移動を追跡できます。</p>
-      <p>追跡を始めるには、少しのあいだ相手のそばに居続ける必要があります。同時に追跡している人数が多いほど、この時間は長くなります。</p>
+    <Ability name="トラッキング">
+      <p>追跡機を取り付けたプレイヤーの移動を追跡します。</p>
+      <p>追跡機を取り付けるには、少しのあいだ相手のそばに居続ける必要があります。すでに追跡している人数が多いほど、この時間は長くなります。</p>
       <p>「追跡対象の位置を部屋名で表示」がオンの部屋では、追跡している相手がいる部屋の名前が表示されます。</p>
     </Ability>
 
     <KeyList>
-      <KeyItem action="追跡する" icon={trackNiceButton}>プレイヤーを追跡します。</KeyItem>
+      <KeyItem name="追跡" icon={trackNiceButton}>追跡を開始します。</KeyItem>
     </KeyList>
 
     <Tips>

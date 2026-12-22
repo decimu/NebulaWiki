@@ -1,6 +1,8 @@
 ---
 import RoleLayout from '@/layouts/role.astro';
 import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
 import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
@@ -18,11 +20,19 @@ import Tips from '@/components/tips.astro';
   </Fragment>
 
   <Section id="ability" title="能力の解説">
-    <Ability name="狂人" label="役職の特徴">
-      <p>マッドメイトはクルーメイト陣営でありながら、インポスターの勝利を手伝います。勝利条件はインポスターのものに準じます。</p>
+    <Ability name="狂死">
+      <p>マッドメイトは、インポスターの勝利のために場を乱す狂人です。インポスターが勝利すると勝利します。</p>
+      <p>「自決可能」がオンの部屋では、好きなタイミングで自殺できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="自決">任意のタイミングで自殺できます。</KeyItem>
+    </KeyList>
+
+    <Ability name="設定で変わること" label="役職の特徴">
       <p>何ができるかは、設定で大きく変わります。インポスターの視界を持つか、ベントを使えるか、停電や通信障害を修理できるかを、部屋ごとに決められます。</p>
-      <p>「狂信者設定」を使う部屋では、タスクをこなすことでインポスターを見つけられるようになります。</p>
-      <p>「追放時のプレイヤーの巻き込み」がオンの部屋では、マッドメイトが追放されたときに、インポスター以外の生存者を巻き込みます。</p>
+      <p><b class="font-black">狂信者設定</b>を使う部屋では、決められた数のタスクをこなすと、インポスターを発見できます。発見できる人数にも上限があります。</p>
+      <p><b class="font-black">黒猫設定</b>を使う部屋では、マッドメイトが追放されたときに、インポスター以外の生存者を1人巻き込めます。巻き込む相手を、自分に票を投じたプレイヤーに限る設定もあります。</p>
     </Ability>
 
     <Tips>

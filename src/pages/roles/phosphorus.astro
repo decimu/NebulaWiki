@@ -21,18 +21,18 @@ import lanternButton from '@/assets/buttons/lanternButton.png';
 
   <Section id="ability" title="能力の解説">
     <Ability name="ランタン">
-      <p>周囲を照らすランタンを設置できます。ランタンの光は、壁を隔てた先にも視界をもたらします。</p>
-      <p>ランタンは、すべて設置したあと、会議を挟むと有効になります。有効になったランタンは、好きなときに点灯できます。</p>
+      <p>周囲を照らすランタンを設置できます。ランタンの光は、壁を跨いで周囲を照らします。</p>
     </Ability>
 
     <KeyList>
-      <KeyItem name="設置" icon={lanternPlaceButton}>ランタンを設置します。</KeyItem>
-      <KeyItem name="ランプ" icon={lanternButton}>ランタンを点灯させます。点灯している時間と、次に点灯できるまでの時間は設定で変わります。</KeyItem>
+      <KeyItem name="設置" icon={lanternPlaceButton}>ランタンを設置します。すべてのランタンを設置するとこのボタンは消え、会議を挟んだあとに、下のランタンボタンを使えるようになります。</KeyItem>
+      <KeyItem name="ランタン" icon={lanternButton}>ランタンを点灯させます。効果時間が終わると、ランタンは消灯します。</KeyItem>
     </KeyList>
 
     <Tips>
-      <p>キルが起こりやすい場所、死体が隠されやすい場所に置きましょう。見られるかもしれないと思わせるだけで、インポスターは動きにくくなります。</p>
-      <p>ランタンは全部置き終えないと有効になりません。置き場所に迷って持ち続けるより、早く置いて会議を迎えるほうが得です。</p>
+      <p>キルが起こりやすい場所、死体が隠されやすい場所に置きましょう。インポスターは、ランタンのまわりでのキルをためらいます。</p>
+      <p>ランタンは全部置き終えないと使えるようになりません。置き場所に迷って持ち続けるより、早く置いて会議を迎えるほうが得です。</p>
+      <p>設定画面では、ランタンは「ランプ」と書かれています。</p>
       <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボで、SuperNewRoles にも登場しました。</p>
     </Tips>
   </Section>

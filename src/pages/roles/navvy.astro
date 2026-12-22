@@ -3,6 +3,7 @@ import RoleLayout from '@/layouts/role.astro';
 import Ability from '@/components/ability.astro';
 import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import closeVentButton from '@/assets/buttons/closeVentButton.png';
@@ -17,25 +18,26 @@ import ventSealImpostorButton from '@/assets/buttons/ventSealImpostorButton.png'
   ]}
 >
   <Fragment slot="intro">
-    <p>ベントやドアを封鎖できるクルーメイトです。<br />逃げ道も、閉じ込めも、テープ1枚で封じます。地味に見えて、インポスターがいちばん嫌がる仕事人です。</p>
+    <p>ベントやドアを封鎖できるクルーメイトです。<br />逃げ道も、閉じ込めも、テープで封じます。地味に見えて、インポスターがいちばん嫌がる仕事人です。</p>
   </Fragment>
 
   <Section id="ability" title="能力の解説">
-    <Ability name="封鎖">
-      <p>ベントやドアにテープを貼って、インポスターを妨害できます。</p>
+    <Ability name="宇宙船の配管工">
+      <p>ベントやドアをテープで塞げます。</p>
       <p>テープが貼られたベントは使えなくなります。テープが貼られたドアは、ドアサボタージュで閉められなくなります。</p>
-      <p>クルーメイト以外のプレイヤーは、貼られたテープを剥がせます。テープは1枚ずつ剥がす必要があり、枚数が多いほど時間がかかります。</p>
+      <p>ベントを使えるプレイヤーは、ベントやドアに貼られたテープを剥がせます。テープの枚数が多いほど、剥がすのに時間がかかります。</p>
     </Ability>
 
     <KeyList>
-      <KeyItem action="封鎖する" icon={closeVentButton}>ベントやドアを封鎖します。封鎖にはコストを使います。</KeyItem>
-      <KeyItem action="テープを剥がす" icon={ventSealImpostorButton}>クルーメイト以外のプレイヤーが使えるボタンです。ベントやドアに貼られたテープを撤去します。</KeyItem>
+      <KeyItem name="封鎖" icon={closeVentButton}>ベントやドアをテープで封鎖します。封鎖にはコストを使います。</KeyItem>
+      <KeyItem name="テープ撤去" icon={ventSealImpostorButton}>ベントを使えるプレイヤーに出るボタンです。ベントやドアに貼られたテープを撤去します。</KeyItem>
     </KeyList>
 
     <Tips>
-      <p>テープを剥がせるのはクルーメイト以外だけです。剥がしている現場を見たら、それは強い証拠になります。</p>
+      <p>テープを剥がせるのは、ベントを使えるプレイヤーだけです。剥がしている現場を見たら、それは大きな手がかりになります。</p>
       <p>だからこそ、人通りの多い場所のベントを塞ぐのが効果的です。剥がすにも人目を気にしなければならなくなります。</p>
       <p>ドアを閉められて困る部屋があるマップでは、ドアへのテープも有効です。ドアサボタージュからのキルを防げます。</p>
+      <p>ベントを使えるのはインポスターだけとは限りません。<RoleLink id="crewmates/agent" />のように、ベントを使えるクルーメイトもいます。</p>
     </Tips>
   </Section>
 </RoleLayout>

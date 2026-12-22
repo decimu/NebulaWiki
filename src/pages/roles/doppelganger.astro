@@ -21,22 +21,22 @@ import doppelgangerDespawnButton from '@/assets/buttons/doppelgangerDespawnButto
   </Fragment>
 
   <Section id="ability" title="能力の解説">
-    <Ability name="幻影">
-      <p>自在に操れる<b class="font-black">幻影</b>を召喚できます。幻影には、ミニマップから移動先を指示します。</p>
-      <p>幻影は周囲のプレイヤーを検知します。検知したプレイヤーはミニマップに映りますが、わかるのは色の明暗と位置だけです。</p>
+    <Ability name="遊離する自意識">
+      <p>自分と同じ姿をした<b class="font-black">幻影</b>を召喚できます。幻影には、ミニマップから移動先を指示します。</p>
+      <p>ミニマップでは、幻影のまわりにいるプレイヤーの位置と、色の明暗を確認できます。</p>
       <p>幻影がキルされると、ドッペルゲンガー自身も<b class="font-black">死亡します</b>。</p>
     </Ability>
 
     <KeyList>
-      <KeyItem action="幻影のマップを開く" icon={decoyMapCrewmateButton}>幻影の移動先を指示できるミニマップを開きます。マップ上に幻影がいないときに移動先を指示すると、その場に幻影を召喚します。通常のマップからも召喚できます。</KeyItem>
-      <KeyItem action="幻影と入れ替わる" icon={doppelgangerSwapButton}>幻影と自分の位置を入れ替えます。入れ替わるまでに少し時間がかかります。</KeyItem>
-      <KeyItem action="幻影を消す" icon={doppelgangerDespawnButton}>幻影を消滅させます。</KeyItem>
+      <KeyItem name="配置" icon={decoyMapCrewmateButton}>幻影に移動先を指示できるミニマップを開きます。マップ上に幻影がいないときに移動先を指示すると、その場に幻影を召喚します。通常のマップからも召喚できます。</KeyItem>
+      <KeyItem name="スワップ" icon={doppelgangerSwapButton}>幻影と自分の位置を入れ替えます。スワップには少し時間がかかります。</KeyItem>
+      <KeyItem name="デスポーン" icon={doppelgangerDespawnButton}>幻影を消滅させます。</KeyItem>
     </KeyList>
 
     <Tips>
       <p>幻影は偵察役であると同時に、もうひとつの急所です。危ない場所に置きっぱなしにせず、役目を終えたら消しましょう。</p>
-      <p>入れ替わりには待ち時間があります。追われてから使っても間に合わないので、逃げ道として使うなら早めに。</p>
-      <p>幻影が検知した相手は、色の明暗と位置しかわかりません。誰なのかを決めつけず、ほかの情報と合わせて考えましょう。</p>
+      <p>スワップは大移動にも使えます。ただし待ち時間があるので、追われてから使っても間に合いません。逃げ道として使うなら早めに。</p>
+      <p>幻影のまわりの相手は、位置と色の明暗しかわかりません。誰なのかを決めつけず、ほかの情報と合わせて考えましょう。</p>
     </Tips>
   </Section>
 </RoleLayout>

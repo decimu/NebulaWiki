@@ -12,7 +12,7 @@ const { items } = Astro.props;
     items.map((item) => (
       <div class="border-t border-line py-3 first:border-t-0">
         <dt class="font-bold">{item.name}</dt>
-        <dd class="mt-0.5 text-[15px] text-sub [&_strong]:font-bold [&_strong]:text-neutral" set:html={item.desc} />
+        {item.desc && <dd class="mt-0.5 text-[15px] text-sub [&_strong]:font-bold [&_strong]:text-neutral" set:html={item.desc} />}
       </div>
     ))
   }
