@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import douseButton from '@/assets/buttons/douseButton.png';
+import igniteButton from '@/assets/buttons/igniteButton.png';
+---
+
+<RoleLayout
+  id="neutral/arsonist"
+  related={[
+    { title: 'プレイヤーに近づいて勝利を目指す第三陣営', ids: ['neutral/plague', 'neutral/dancer', 'neutral/paparazzo'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>生存者全員に油を塗ってまわる第三陣営です。<br />全員に塗り終えて火をつければ、その場でアーソニストの勝利です。油を塗るには少しのあいだ相手のそばにいる必要があります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="あぶない放火魔">
+      <p>プレイヤーに1人ずつ<b class="font-black">油を塗り</b>、生存者全員に塗り終えたら<b class="font-black">点火</b>して勝利します。</p>
+      <p>まだ油を塗っていないプレイヤーは、画面の「残りプレイヤー」に表示されます。死亡したプレイヤーは塗り終えたものとして扱われます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="塗る" icon={douseButton}>プレイヤーに油を塗ります。塗り終えるまでには少し時間がかかり、途中で相手から離れると中断されます。生存者全員に塗り終えると、このボタンは点火ボタンに変わります。</KeyItem>
+      <KeyItem name="点火" icon={igniteButton}>生存者全員に油を塗り終えると使えます。生存者に火をつけて勝利します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>勝利したとき、火をつけられた生存者は死亡しません。生存したままゲームが終わったものとして扱われます。</p>
+      <p>油を塗っているあいだは相手のそばを離れられません。タスクをしていて動かない相手や、ほかのプレイヤーと一緒にいても不自然に見えない場面を選びましょう。</p>
+      <p>生存者が減れば油を塗る相手も減ります。追放されずに終盤まで生き残ることが、そのまま勝利に近づきます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

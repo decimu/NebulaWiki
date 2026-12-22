@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import deceiveButton from '@/assets/buttons/deceiveButton.png';
+---
+
+<RoleLayout
+  id="neutral/gambler"
+  related={[
+    { title: '投票に関わる役職', ids: ['neutral/scarlet', 'crewmates/mayor', 'modifiers/tieBreaker'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>チップを賭けてギャンブルに興じる第三陣営です。<br />会議の投票結果を予想してチップを賭けます。当たれば賭けたチップの2倍が手に入り、すべて失うと死亡します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="打算的な勝負師">
+      <p>ギャンブラーは会議で投票する代わりに<b class="font-black">投票結果を予想</b>して<b class="font-black">チップ</b>を賭けます。予想が当たると、賭けたチップの2倍を手に入れます。持っているチップがすべて無くなると死亡します。</p>
+      <p>賭け方は2種類あります。<b class="font-black">ゼロ票賭け</b>では票をまったく集めない3人を選んで賭けます。3人とも票を集めなければ的中です。<b class="font-black">最多票賭け</b>ではいちばん多くの票を集める1人を選んで賭けます。選んだプレイヤーが最多票を集めれば的中です。</p>
+      <p>タスクフェイズ中は賭けを有利にするための<b class="font-black">イカサマ</b>を仕掛けられます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="イカサマ" icon={deceiveButton}>プレイヤーにイカサマを仕掛けます。直後の会議で、そのプレイヤーの投票先をすぐに把握できます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>賭けに負けてチップをすべて失うと、ギャンブラーは死亡します。このときの死因は「惨敗」になります。</p>
+      <p>「スキップか最多票賭け先に投票」がオンの部屋では、ギャンブラーも票を投じます。最多票賭けをしていれば賭けた相手に、していなければスキップに投票します。</p>
+      <p>イカサマを仕掛けた相手が多いほど、投票結果を予想しやすくなります。会議の前にできるだけ多くのプレイヤーに仕掛けておきましょう。</p>
+      <p>ゼロ票賭けは選んだ3人のうち1人でも票を集めると外れます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

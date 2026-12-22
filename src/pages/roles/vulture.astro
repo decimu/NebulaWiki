@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import eatButton from '@/assets/buttons/eatButton.png';
+---
+
+<RoleLayout
+  id="neutral/vulture"
+  related={[
+    { title: '死体を消す役職', ids: ['impostors/cleaner', 'impostors/viper'] },
+    { title: '死体の位置がわかる役職', ids: ['neutral/dancer', 'neutral/havoc', 'crewmates/psychic'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死体を捕食する第三陣営です。<br />決められた数の死体を食べれば、その場でヴァルチャーの勝利です。死体が通報されるより先にたどり着く必要があります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="屍の捕食者">
+      <p>ヴァルチャーは死体を<b class="font-black">捕食</b>できます。捕食された死体はその場から消えます。</p>
+      <p>生きているあいだは、死体のある方向が矢印で示されます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="捕食" icon={eatButton}>死体を食べます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>ヴァルチャーはインポスターと同じ視界を持ちます。</p>
+      <p>自分ではキルができません。キルが起きるのを待って、矢印を頼りに死体へ向かいましょう。</p>
+      <p>捕食した死体は通報されなくなります。クルーメイトは死体をすばやく見つけないと、ヴァルチャーの勝利を止められません。</p>
+      <p>死体のそばにいるところを見られると、キルを疑われます。捕食したらすぐにその場を離れましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

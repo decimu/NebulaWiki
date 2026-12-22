@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import cameraButton from '@/assets/buttons/cameraButton.png';
+---
+
+<RoleLayout
+  id="neutral/paparazzo"
+  related={[
+    { title: 'プレイヤーに近づいて勝利を目指す第三陣営', ids: ['neutral/arsonist', 'neutral/plague', 'neutral/dancer'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>写真を撮影し、緊急会議で写真を開示する第三陣営です。<br />生存したまま、決められた人数を撮影し、決められた人数を会議で開示すれば勝利です。全員を1枚の写真に収める必要はありません。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="激震を呼ぶスクープ">
+      <p>タスクフェイズ中は画面にファインダーが現れ、写真を撮影できます。撮影した写真は画面の左下にストックされます。誰も写っていない写真は破棄されます。</p>
+      <p>会議中に写真をクリックすると、その写真を全員に開示できます。砂時計のタイマーが時間切れになると、その会議では写真を開示できなくなります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="撮影" icon={cameraButton}>写真を撮影します。画面の中央付近ではクリックでも撮影できます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>サブアクションからファインダーの向きを変えられます。</p>
+      <p>マウスの右ボタンを押しているあいだは、ファインダーの向きが固定されます。</p>
+      <p>同じプレイヤーを何度撮影しても1人分として数えられます。開示も同じで、同じプレイヤーが写った写真を何度開示しても1人分です。</p>
+      <p>透明になっているプレイヤーと死亡したプレイヤーは、写真に写っても人数に数えられません。</p>
+      <p>写真を開示できる時間は会議ごとに限られています。開示する写真は会議が始まる前に決めておきましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

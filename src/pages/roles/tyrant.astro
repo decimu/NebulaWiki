@@ -1,0 +1,31 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="neutral/tyrant"
+  related={[
+    { title: 'キルで勝利を目指す第三陣営', ids: ['neutral/jackal', 'neutral/havoc', 'neutral/vanity'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>指定数キルすると勝利する第三陣営です。<br />決められた人数をキルした瞬間に、タイラントの勝利でゲームが終わります。ただし、タイラントにキルされたプレイヤーは会議で見分けがつきます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="キル" label="役職の特徴">
+      <p>タイラントはインポスターと同じようにプレイヤーをキルできます。ベントを使え、インポスターと同じ視界を持ちます。</p>
+      <p>緊急会議中、タイラントにキルされたプレイヤーは黒く塗りつぶされて表示されます。ほかのキルとはっきり区別できます。</p>
+    </Ability>
+
+    <Tips>
+      <p>役職を推察してキルした分は、勝利に必要なキル数に数えられません。</p>
+      <p>「インポスター能力の使用」がオンの部屋では、タイラントがインポスター役職の能力を持つことがあります。</p>
+      <p>黒く塗りつぶされたプレイヤーが出ると、タイラントがいることと、何人キルしたかが全員に伝わります。残りのキル数が少なくなるほど警戒されます。</p>
+      <p>キルの現場を見られないように、まわりに誰もいない相手を選びましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

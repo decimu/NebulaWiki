@@ -1,0 +1,32 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="neutral/opportunist"
+  related={[
+    { title: '追加勝利を目指す役職', ids: ['neutral/vanity', 'modifiers/lover', 'modifiers/obsessional'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>最後まで生存していると勝利する第三陣営です。<br />決められた場所にとどまるタスクをすべて終えて、ゲーム終了まで生き残りましょう。どの陣営が勝っても、条件を満たしていれば追加勝利します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="滞在タスク" label="役職の特徴">
+      <p>オポチュニストには<b class="font-black">指定された場所にしばらくとどまる</b>タスクが割り当てられます。タスクの数と、タスクごとにとどまる時間は設定で決まります。</p>
+      <p>タスクは1つずつ順番に解放されます。前のタスクを終えると、次のタスクの場所がわかります。</p>
+    </Ability>
+
+    <Tips>
+      <p>追加勝利の条件は、ゲーム終了時に生存していて、自分のタスクをすべて終えていることです。</p>
+      <p>会議中は、とどまった時間が進みません。</p>
+      <p>停電と通信障害を修理できるかどうかは設定で決まります。</p>
+      <p>オポチュニストはキルも妨害もできません。生き残ることが勝利の条件なので、ひとりになる場面を減らしましょう。</p>
+      <p>とどまる場所は部屋の一角や設備のそばです。同じ場所に長くとどまると不審に見えることがあるので、まわりのプレイヤーが少ないときに済ませましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

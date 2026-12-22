@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import chainShiftButton from '@/assets/buttons/chainShiftButton.png';
+---
+
+<RoleLayout
+  id="neutral/chainShifter"
+  related={[
+    { title: '役職を操作する役職', ids: ['impostors/snatcher', 'impostors/amalgam', 'modifiers/damned'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>勝利条件を持たない第三陣営です。<br />このままでは勝てません。ほかのプレイヤーと役職を交換して、交換した役職で勝利を目指しましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="シフト" label="役職の特徴">
+      <p>プレイヤーに<b class="font-black">シフト</b>を仕掛けると、次の会議が終わるときにその相手と役職が入れ替わります。自分は相手の役職になり、相手はチェインシフターになります。</p>
+      <p>役職が入れ替わるのは次の2つがどちらも満たされたときです。会議が始まった時点でチェインシフターが生存していることと、会議と追放が終わった時点で相手が生存していることです。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="シフト" icon={chainShiftButton}>プレイヤーにシフトを仕掛けます。仕掛けられる相手は次の会議までに1人だけです。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>会議が始まった時点でチェインシフターが生存していれば、そのあとに死亡しても役職は入れ替わります。ただし、推察に失敗して死亡したときは入れ替わりません。</p>
+      <p>会議と追放が終わった時点で相手が死亡していると、役職は入れ替わりません。その会議で追放されそうな相手は避けましょう。</p>
+      <p>クルーメイトのタスクが残っている相手と入れ替わると、残っているタスクも引き継ぎます。</p>
+      <p>シフトされた相手はチェインシフターになります。その相手も別の誰かにシフトを仕掛けられます。</p>
+      <p>相手の役職を引き継いだあとは、その役職の勝利条件で戦うことになります。引き継いでから勝てそうな役職かどうかを考えて、相手を選びましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

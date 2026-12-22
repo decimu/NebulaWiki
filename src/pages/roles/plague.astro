@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import plagueSampleButton from '@/assets/buttons/plagueSampleButton.png';
+import infectButton from '@/assets/buttons/infectButton.png';
+---
+
+<RoleLayout
+  id="neutral/plague"
+  related={[
+    { title: 'プレイヤーに近づいて勝利を目指す第三陣営', ids: ['neutral/arsonist', 'neutral/paparazzo', 'neutral/dancer'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>疾病の感染を広げる第三陣営です。<br />全生存者を疾病に感染させれば勝利です。プレイグが直接感染させたプレイヤーも一緒に勝利します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="精神を喰らう疾病">
+      <p>毒素を集めて生存者に打ち込み、感染を広げます。感染には<b class="font-black">直接感染</b>と<b class="font-black">間接感染</b>の2種類があります。</p>
+      <p><b class="font-black">直接感染</b>はプレイグに毒素の瓶を打ち込まれると起こります。<b class="font-black">間接感染</b>は感染者のそばにいると進みます。進行度が100%になると感染します。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="毒のウツボカズラ">マップに、毒素を採取できるウツボカズラが現れます。現れる数の上限は設定で決まります。一度採取したウツボカズラは緊急会議を挟むとまた採取できるようになることがあります。</KeyItem>
+      <KeyItem name="採取" icon={plagueSampleButton}>毒のウツボカズラから毒素を採取します。決められた回数だけ採取すると、瓶が毒素でいっぱいになります。</KeyItem>
+      <KeyItem name="感染" icon={infectButton}>毒素でいっぱいになった瓶をプレイヤーに使うと、そのプレイヤーを疾病に直接感染させます。直接感染させられる人数の上限は設定で決まります。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>緊急会議が終わってから10秒間は、感染の進行が止まります。</p>
+      <p>「毒のウツボカズラの状態視認」がオンの部屋では、ウツボカズラの状態が全プレイヤーに見えます。採取するところを見られると、プレイグだと知られてしまいます。</p>
+      <p>直接感染させられる人数には限りがあります。残りのプレイヤーには間接感染で広げることになります。</p>
+      <p>ほかのプレイヤーとよく一緒に行動する相手を直接感染させると、間接感染が広がりやすくなります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

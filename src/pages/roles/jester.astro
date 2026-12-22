@@ -1,0 +1,39 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import dragAndDropButton from '@/assets/buttons/dragAndDropButton.png';
+---
+
+<RoleLayout
+  id="neutral/jester"
+  related={[
+    { title: '死体を運ぶ役職', ids: ['impostors/reaper', 'crewmates/necromancer'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>吊られると勝利する第三陣営です。<br />会議の投票で追放されれば、その場でジェスターの勝利です。疑われるようにふるまって、自分に票を集めましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="道化のいたずら">
+      <p>ジェスターは死体を掴んで運べます。設定によってはパークも獲得できます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="掴む/離す" icon={dragAndDropButton}>死体を掴んで運びます。もう一度押すと死体を離します。「死体掴みと移動」がオフの部屋では使えません。</KeyItem>
+      <KeyItem name="パーク">「ジェスターパーク」がオンの部屋で使えます。パークを獲得します。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>勝利になるのは投票で追放されたときだけです。キルされたり、役職を推察されて死亡したりしても勝利にはなりません。</p>
+      <p>「勝利に必要なタスク数」が設定されている部屋では、タスクを終えてから追放されないと勝利になりません。</p>
+      <p>停電と通信障害を修理できるかどうかは設定で決まります。</p>
+      <p>あからさまに怪しい動きをすると、ジェスターだと見抜かれて票が集まらなくなります。インポスターに見える程度の怪しさにとどめましょう。</p>
+      <p>死体を運べることを使って、死体のそばにいるところや死体を動かすところをわざと見せる手もあります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

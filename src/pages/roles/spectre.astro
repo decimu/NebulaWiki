@@ -1,0 +1,44 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import spectreButton from '@/assets/buttons/spectreButton.png';
+---
+
+<RoleLayout
+  id="neutral/spectre"
+  related={[
+    { title: '妖狐の仲間', ids: ['neutral/spectreFollower', 'neutral/immoralist'] },
+    { title: '透明になる役職', ids: ['impostors/effacer', 'impostors/hadar', 'crewmates/comet'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>お揚げを食べながら最後まで生存すると勝利する第三陣営です。<br />満腹度を保ったまま生き残ると、ゲームが終わるときにほかの陣営の勝利を乗っ取ります。満腹度が尽きると餓死してしまいます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="妖の生きる道">
+      <p>ほかのプレイヤーに気づかれないように潜伏しながら、マップに現れる<b class="font-black">お揚げ</b>を食べてまわります。<b class="font-black">透明化</b>の能力も使えます。</p>
+      <p>満腹度は時間とともに減り、尽きると餓死します。勝利するには、ゲームが終わるときに決められた量以上の満腹度を保っている必要があります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="お揚げ">マップに皿が現れます。お揚げが載っている皿にインタラクトすると、お揚げを食べるミニゲームが始まります。</KeyItem>
+      <KeyItem name="透明化" icon={spectreButton}>しばらくのあいだ透明になります。使うと満腹度を消費します。消費したあとにお揚げ1つ分の満腹度が残るときだけ使えます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>お揚げを食べられないまま時間切れになると、妖狐は死亡します。このときの死因は「餓死」になります。</p>
+      <p>サボタージュによってゲームが終わったときは、妖狐は勝利できません。</p>
+      <p>妖狐はインポスターと同じ視界を持ちます。「透視能力」がオンの部屋では、視界が壁にさえぎられません。</p>
+      <p>「キラーの位置を認識可能」がオンの部屋では、キラーのいる方向が矢印で示されます。</p>
+      <p>「アドレナリンモード」がオンの部屋では、キラーのそばにいるあいだ満腹度が減りにくくなります。</p>
+      <p>「マップ上でのお揚げの表示」がオンの部屋では、マップを開くとお揚げの皿の場所を確かめられます。</p>
+      <p>妖狐が死亡すると、仲間の子狐と背徳者も後を追って死亡します。</p>
+      <p>お揚げを食べているところを見られると、妖狐だと知られてしまいます。まわりにプレイヤーがいないときを選び、透明化も使いましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,0 +1,42 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import havocDevourButton from '@/assets/buttons/havocDevourButton.png';
+import havocButton from '@/assets/buttons/havocButton.png';
+---
+
+<RoleLayout
+  id="neutral/havoc"
+  related={[
+    { title: '死体に関わる第三陣営', ids: ['neutral/vulture', 'neutral/dancer'] },
+    { title: 'キルで勝利を目指す第三陣営', ids: ['neutral/jackal', 'neutral/tyrant'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>死体を食い荒らし、自身の能力を強化する第三陣営です。<br />食い荒らすほどキルクールダウンが短くなり、使える能力が増えます。ほかのキラーを全滅させて、最後の2人まで生き残りましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="破滅の呼び声">
+      <p>死体を<b class="font-black">食い荒らして</b>自身の能力を強化します。<b class="font-black">遠吠え</b>を使うと、食い荒らしやキルのための時間を稼げます。</p>
+      <p>ハボックは最初からプレイヤーをキルでき、インポスターと同じ視界を持ちます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="食い荒らし" icon={havocDevourButton}>死体を食い荒らします。1回食い荒らすごとに、キルクールダウンが設定された秒数だけ短くなります。食い荒らした回数が設定された数に届くと、ベントを使えるようになります。さらに回数を重ねると、遠吠え中にまわりのプレイヤーの位置がわかるようになります。</KeyItem>
+      <KeyItem name="食い荒らされた死体">食い荒らされた死体は見た目が変わります。この死体は通報できますが、掴んで運ぶことはできません。</KeyItem>
+      <KeyItem name="遠吠え" icon={havocButton}>設定された秒数のあいだ、死体通報と緊急ボタンをブロックします。遠吠えはマップ全体に響きますが、どの方向から聞こえたかはわかりません。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>遠吠えの効果中は、誰も死体を通報できず、緊急ボタンも押せません。キルの直後に遠吠えを使うと、死体を食い荒らしてその場を離れるまでの時間を稼げます。</p>
+      <p>遠吠えは全員に聞こえます。ハボックが生きていることは、遠吠えのたびにまわりに伝わります。</p>
+      <p>死体を食い荒らせる回数には上限があります。上限まで食い荒らすと、能力は最大まで強化されます。</p>
+      <p>遠吠えの音は、ハボックの近くでははっきりと、遠くではぼやけて聞こえます。はっきり聞こえる範囲は設定で決まります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

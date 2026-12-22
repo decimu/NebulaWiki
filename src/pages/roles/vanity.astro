@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
+---
+
+<RoleLayout
+  id="neutral/vanity"
+  related={[
+    { title: 'インポスター以外でキルができる役職', ids: ['crewmates/sheriff', 'neutral/tyrant', 'neutral/jackal'] },
+    { title: '追加勝利を目指す役職', ids: ['neutral/opportunist', 'modifiers/obsessional'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>自身をシェリフだと思い込んでいる第三陣営です。<br />本人の画面にはシェリフと表示されます。キルは必ず成功し、クルーメイトをキルしたかどうかで勝利条件が変わります。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="正義の執行？">
+      <p>ヴァニティは<RoleLink id="crewmates/sheriff" />と同じキルボタンを持ちます。シェリフとは違い、キルに失敗しません。相手の陣営を問わずキルできます。</p>
+      <p>クルーメイトをキルしていなければ、クルーメイトが勝利したときに追加勝利します。クルーメイトをキルすると、クルーメイトが敗北したときに追加勝利するようになります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="キル" icon={sheriffKillButton}>相手の陣営を問わずキルできます。キルクールダウンとキルできる回数は、シェリフの設定に従います。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>「自身の生死に依らず追加勝利可能」がオフの部屋では、追加勝利するには生存している必要があります。</p>
+      <p>「単独キラー陣営」がオンの部屋では、クルーメイトをキルしたあとの勝利条件が変わります。ほかのキル陣営を全滅させたうえで、全生存者が2人以下になると勝利します。</p>
+      <p>「クルーをキルするとヴァニティを自覚可能」や「タスクでヴァニティを自覚可能」がオンの部屋では、条件を満たすと自分がヴァニティだとわかります。</p>
+      <p>シェリフなら、クルーメイトをキルしようとすると自分が死亡します。キルした相手がクルーメイトだったのに自分が生きていたら、自分はヴァニティです。</p>
+      <p>シェリフを名乗ったプレイヤーがクルーメイトをキルしても生きていたら、そのプレイヤーはヴァニティかもしれません。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -1,0 +1,44 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import flirtatiousMainButton from '@/assets/buttons/flirtatiousMainButton.png';
+import flirtatiousSubButton from '@/assets/buttons/flirtatiousSubButton.png';
+import flirtatiousMeetingButton from '@/assets/buttons/flirtatiousMeetingButton.png';
+---
+
+<RoleLayout
+  id="neutral/scarlet"
+  related={[
+    { title: '恋人に関わる役職', ids: ['modifiers/lover', 'impostors/cupid', 'neutral/avenger'] },
+    { title: '投票に関わる役職', ids: ['neutral/gambler', 'crewmates/mayor', 'modifiers/tieBreaker'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>本命とともに勝利を目指す第三陣営です。<br />本命が生存したまま勝利すると、その勝利をスカーレットの勝利に上書きして一緒に勝ちます。誑かしたキープもうまく使いましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="魔性">
+      <p>プレイヤーを1人<b class="font-black">本命</b>に選び、本命の勝利を助けます。ほかのプレイヤーを誑かして<b class="font-black">キープ</b>にすることもできます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="本命" icon={flirtatiousMainButton}>プレイヤーを本命にします。スカーレットと本命は、どちらかが死亡するともう一方も後を追って自殺します。</KeyItem>
+      <KeyItem name="キープ" icon={flirtatiousSubButton}>プレイヤーを誑かしてキープにします。スカーレットはキープの役職を知ることができます。スカーレットとキープは、一方が死亡してももう一方が後を追うことはありません。</KeyItem>
+      <KeyItem name="時間制限">制限時間のうちに本命を決められないと、スカーレットは死亡します。このタイマーは会議中と会議が終わった直後には進みません。</KeyItem>
+      <KeyItem name="深紅の号令" icon={flirtatiousMeetingButton}>緊急会議中に使えます。本命とキープの投票先を、自分の投票先に合わせさせます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>「本命ゲージ」がオンの部屋では、勝利のために本命ゲージを溜める必要があります。本命ゲージは本命のそばにいると溜まり、離れると減ります。</p>
+      <p>「タスク勝利の乗っ取り」がオフの部屋では、タスクの完了による勝利をスカーレットの勝利に上書きできません。</p>
+      <p>「恋人の位置を表示」がオンの部屋では、本命とキープのいる方向が矢印で示されます。</p>
+      <p>本命が死亡するとスカーレットも死亡します。本命には最後まで生き残って勝てそうなプレイヤーを選びましょう。</p>
+      <p>深紅の号令を使うと、本命とキープの票をまとめて自分と同じ相手に入れられます。キープが多いほど、号令で動かせる票が増えます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

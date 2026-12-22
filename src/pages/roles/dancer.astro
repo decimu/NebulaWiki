@@ -1,0 +1,48 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import danceButton from '@/assets/buttons/danceButton.png';
+import danceKillButton from '@/assets/buttons/danceKillButton.png';
+---
+
+<RoleLayout
+  id="neutral/dancer"
+  related={[
+    { title: 'ダンスを踊る役職', ids: ['neutral/superstar'] },
+    { title: '死体の位置がわかる役職', ids: ['neutral/vulture', 'crewmates/noisemaker'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>ダンスを踊ってプレイヤーを惑わせる第三陣営です。<br />ダンスを見たプレイヤーは死の預言を受けます。預言を受けたプレイヤーが時間内に死亡するたびに、ダンサーは勝利に近づきます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="死の舞踏">
+      <p>その場で体を小刻みに動かすと<b class="font-black">ダンス</b>を踊れます。ダンスを目撃した生存者は<b class="font-black">死の預言</b>を受けます。</p>
+      <p>死の預言には有効時間があります。有効時間のうちにそのプレイヤーが死亡すると、死の預言は<b class="font-black">完遂</b>されます。有効時間を過ぎると死の預言は解除されます。</p>
+      <p>死の預言を受けているプレイヤーが誰かのそばでダンスを踊ると、その相手に死の預言を<b class="font-black">なすりつけられます</b>。</p>
+      <p>ダンスを目撃したプレイヤーは、ダンサーと運命を共にするか、誰かになすりつけるか、時間切れまで耐えるかを選ぶことになります。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ダンス" icon={danceButton}>その場で小刻みに動き続けるとダンスを踊れます。ボタンのクリックやキー入力では<b class="font-black">発動できません</b>。ボタンのタイマーが上がりきるまで踊り続けると、死の預言をします。</KeyItem>
+      <KeyItem name="死のダンス" icon={danceKillButton}>死体のそばでダンスを踊ると、次のダンスはプレイヤーをキルできる<b class="font-black">死のダンス</b>に変わります。死のダンスによるキルは、完遂された死の預言として数えられます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>死の預言を受けているあいだ、そのプレイヤーは勝利をブロックされます。</p>
+      <p>死の預言をダンサー本人になすりつけると、その死の預言は消えます。</p>
+      <p>ダンスを目撃しても、踊っているのがダンサーなのか、死の預言をなすりつけに来た別のプレイヤーなのかは見分けられません。</p>
+      <p>ダンサーが勝利したとき、死の預言が完遂されたプレイヤーもダンサーとともに勝利します。</p>
+      <p>死の預言の有効時間は会議中には進みません。</p>
+      <p>「死体発生の通知」がオンの部屋では、プレイヤーが死亡した場所がダンサーに通知されます。死のダンスに使う死体を探す手がかりになります。</p>
+      <p>「ダンサー死亡時の後追い自殺」がオンの部屋では、ダンサーが死亡すると、死の預言を受けているプレイヤーも後を追って死亡します。</p>
+      <p>「ラストダンスモード」がオンの部屋では、必要な数の死の預言を完遂させたあと、生存者にラストダンスを見せると勝利します。</p>
+      <p>死のダンスでキルされたプレイヤーの死因は「狂乱」になります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
