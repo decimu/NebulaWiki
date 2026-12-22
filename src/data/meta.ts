@@ -65,15 +65,16 @@ const markData: Record<string, Mark['key']> = {
 
 export const markOf = (role: { id: string }) => marks.find((m) => m.key === markData[role.id]);
 
-// 能力グループ。役職は ID の後半（小文字）で指定する
+// 能力グループ。役職は ID の後半（小文字）で指定する。
+// 同じ名前が2つの陣営にあって片方だけ入れるときは、陣営つきの ID（impostors/jailer）で書く
 const groupData = [
   {
     label: 'キル',
     groups: [
-      ['remote-kill', '遠隔キル', 'sniper raider rokurokubi cupid'],
-      ['mass-kill', '大量キルが狙える', 'bountyhunter gimlet berserker zeal cupid'],
-      ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger'],
-      ['delayed-kill', '遅延キル', 'creeping thurifer'],
+      ['remote-kill', '遠隔キル', 'sniper raider rokurokubi cupid bubblegun eviltrapper'],
+      ['mass-kill', '大量キルが狙える', 'bountyhunter gimlet berserker zeal cupid raider havoc'],
+      ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis'],
+      ['delayed-kill', '遅延キル', 'creeping thurifer whammy stirrer'],
     ],
   },
   {
@@ -81,38 +82,38 @@ const groupData = [
     groups: [
       ['carry-body', '死体を運ぶ', 'reaper necromancer jester poltergeist'],
       ['erase-body', '死体を消す', 'cleaner viper destroyer bubblegun vulture whammy'],
-      ['find-body', '死体の位置がわかる', 'quack dancer vulture noisemaker psychic seer'],
+      ['find-body', '死体の位置がわかる', 'dancer vulture noisemaker psychic seer havoc jailer'],
       ['revive', '死亡後の蘇生', 'necromancer busker'],
-      ['on-death', '死亡時に発動する', 'bait noisemaker provocateur madmate dyingmessage damned bloody avenger seer'],
+      ['on-death', '死亡時に発動する', 'bait noisemaker provocateur madmate dyingmessage damned bloody avenger seer lover twin obsessional scarlet sidekick spectrefollower immoralist dancer impostors/jailer'],
     ],
   },
   {
     label: '情報',
     groups: [
-      ['track', '位置を追跡する', 'nicetracker eviltracker bountyhunter'],
-      ['remote-watch', '遠隔で状況を把握する', 'jailer marionette echo ubiquitous'],
-      ['investigate', '情報を集める', 'investigator collator oracle doctor'],
-      ['guess', '役職を推察する', 'guesser niceguesser evilguesser'],
-      ['fake-info', '偽の情報をつくる', 'alien graffiti'],
+      ['track', '位置を追跡する', 'nicetracker eviltracker bountyhunter avenger spectre scarlet'],
+      ['remote-watch', '遠隔で状況を把握する', 'jailer marionette echo ubiquitous doctor quack doppelganger nicetrapper'],
+      ['investigate', '情報を集める', 'investigator collator oracle doctor psychic gambler eviltracker scarlet'],
+      ['guess', '役職を推察する', 'guesser niceguesser evilguesser nemesis snatcher'],
+      ['fake-info', '偽の情報をつくる', 'alien graffiti stirrer noiseghost spy busker'],
     ],
   },
   {
     label: '妨害',
     groups: [
       ['block-move', '移動を妨害する', 'cannon disturber clog navvy eviltrapper nicetrapper'],
-      ['vision', '視界を変える', 'comet phosphorus lumine nighty nightmare spectre'],
-      ['device', '端末・設備を妨害する', 'alien ubiquitous quack jailer doctor'],
-      ['task', 'タスク・サボを妨害する', 'whammy stirrer alien'],
+      ['vision', '視界を変える', 'comet phosphorus lumine nighty nightmare spectre investigator superstar'],
+      ['device', '端末・設備を妨害する', 'alien navvy havoc'],
+      ['task', 'タスク・サボを妨害する', 'whammy stirrer'],
     ],
   },
   {
     label: 'だます',
     groups: [
-      ['disguise', '見た目を変える', 'camouflager morphing painter illusioner confused'],
-      ['invisible', '透明になる', 'effacer comet spectre'],
+      ['disguise', '見た目を変える', 'camouflager morphing painter illusioner confused superstar'],
+      ['invisible', '透明になる', 'effacer comet spectre hadar'],
       ['fake-player', '偽のプレイヤー', 'doppelganger sculptor marionette hallucination grudge'],
       ['vote', '投票を操作する', 'niceswapper evilswapper mayor tiebreaker fixer justice scarlet'],
-      ['swap-role', '役職を操作する', 'snatcher chainshifter'],
+      ['swap-role', '役職を操作する', 'snatcher chainshifter amalgam damned jackal cupid'],
     ],
   },
 ];
@@ -123,7 +124,8 @@ export const groupCategories = groupData.map((c) => ({
   label: c.label,
   groups: c.groups.map(([key, label, ids]) => {
     const names = ids.split(' ');
-    return { key, label, category: c.label, roles: roles.filter((r) => names.includes(shortId(r))) };
+    const listed = (r: Role) => names.includes(shortId(r)) || names.includes(r.id.toLowerCase());
+    return { key, label, category: c.label, roles: roles.filter(listed) };
   }),
 }));
 
