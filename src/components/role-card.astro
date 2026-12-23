@@ -1,5 +1,6 @@
 ---
-import { factionName, factionOf, hasPage, lighten, markOf, pagelessHref, tagByKey, type Role } from '@/data/meta';
+import { factionName, factionOf, hasPage, lighten, markOf, tagByKey, type Role } from '@/data/meta';
+import PagelessNote from '@/components/pageless-note.astro';
 import RoleIcon from '@/components/role-icon.astro';
 
 interface Props {
@@ -56,8 +57,7 @@ const roleTags = [markOf(role), ...(showTags ? role.tags.map(tagByKey) : [])].fi
   {
     !hasPage(role) && (
       <span class="mt-2 block border-t-2 border-line pt-2 text-[13px] text-mute">
-        設定では配役されない役職で、個別のページはありません。
-        <a href={pagelessHref(role, Astro.url.pathname)} class="text-sub underline underline-offset-3 transition-colors hover:text-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-hover">特定の条件</a>を満たした時に{role.f === 'mod' ? '付きます' : '変化します'}。
+        <PagelessNote role={role} />
       </span>
     )
   }
