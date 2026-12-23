@@ -60,7 +60,7 @@ NebulaWiki/
 │   │   ├── roles/ghost/        役職ページ(幽霊役職)
 │   │   ├── roles/groups/       能力グループのページ(1つのファイルから全グループを作ります)
 │   │   ├── search/             検索ページ
-│   │   └── assignable.html.ts  以前のサイトの URL を新しいページへ送る転送
+│   │   └── assignable.html.ts  旧サイトの URL を新しいページへ送る転送
 │   ├── layouts/            ページの共通の枠(ヘッダーとフッター、役職ページの骨組み)
 │   ├── components/         ページの部品
 │   ├── data/               役職データ(roles.json)、設定項目(options.json)、陣営と能力グループ(meta.ts)
@@ -69,7 +69,7 @@ NebulaWiki/
 │   └── styles/             色と共通のスタイル(global.css)
 ├── public/                 そのまま公開されるファイル(favicon、SNS 用の画像)
 ├── tools/                  本体のソースから役職データとアイコンを作り直す Python スクリプト
-├── legacy/                 以前のサイトのファイル。設定項目の説明の元として tools が読みます
+├── legacy/                 旧サイトのファイル。設定項目の説明の元として tools が読みます
 ├── docs/                   このマニュアル
 ├── .github/workflows/      公開の自動化(deploy.yml)
 ├── astro.config.mjs        サイトの設定(公開先の URL、フォント、手元のサーバーのポート)

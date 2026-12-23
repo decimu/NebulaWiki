@@ -8,17 +8,17 @@ Wiki の役職まわりのデータは、次の5つのファイルにありま�
 
 | ファイル | 中身 | 作り方 |
 | --- | --- | --- |
-| `src/data/roles.json` | 役職データ。役職の ID、陣営、名前（日本語と英語）、一言、説明、勝利条件、色、タグ、アイコンの位置 | `tools/roles-from-source.py` が本体の C# と言語ファイルから作る |
+| `src/data/roles.json` | 役職データ。役職の ID、陣営、名前（日本語と英語）、キャッチコピー、概要、勝利条件、色、タグ、アイコンの位置 | `tools/roles-from-source.py` が本体の C# と言語ファイルから作る |
 | `src/assets/roleicons.webp` | 全役職のアイコンを1枚に並べた画像 | `tools/role-icons.py` が本体のアセットから作る。同時に `roles.json` と `pageless.json` の `ix` / `iy`（画像の中の位置）を書き換える |
-| `src/data/options.json` | 役職ページの「設定項目」に出る項目 | `tools/options-from-legacy.py` が下の `options-overrides.json` から作る |
+| `src/data/options.json` | 役職ページの「設定項目」に出る項目 | `tools/options-from-legacy.py` が、下の `options-overrides.json` と旧サイトのファイル（`legacy/`）から作る |
 | `tools/options-overrides.json` | 設定項目の元になる表 | 本体の言語ファイルを見て手で書く |
 | `src/data/pageless.json` | 設定で配役されず、ページを持たない役職（エンバー、疾病感染者、スカーレット ラバー） | 手で書く |
 
-役職ページの見出しまわり（名前、一言、勝利条件、タグ、色）、役職一覧のタイル、検索は、`roles.json` をそのまま表示しています。ここを更新すれば、サイトの表示も一緒に変わります。
+役職ページの見出しまわり（名前、キャッチコピー、勝利条件、タグ、色）、役職一覧のタイル、検索は、`roles.json` をそのまま表示しています。ここを更新すれば、サイトの表示も一緒に変わります。
 
 ## 準備（最初の1回だけ）
 
-1. Python が入っているかを確かめます。バージョンが表示されれば成功です。3.10 以上が必要です。
+1. Python が入っているかを確かめます。バージョンが表示されれば成功です。3.10 以上が必要です。入っていないときは、<https://www.python.org/downloads/> から入れます。
 
    ```powershell
    python --version
@@ -34,10 +34,10 @@ Wiki の役職まわりのデータは、次の5つのファイルにありま�
 
    このライブラリを使うのは `role-icons.py` だけです。ほかの2つのツールは Python 本体だけで動きます。動作は Python 3.13、UnityPy 1.25.4、numpy 2.5.3、Pillow 13.0.0 の組み合わせで確かめています。
 
-3. 本体のソースを、Wiki のリポジトリの隣に clone します。`Nebula-Public` フォルダができれば成功です。
+3. 本体のソースを、Wiki のリポジトリの隣に clone します。`NebulaWiki` フォルダで次を実行して、`NebulaWiki` の隣に `Nebula-Public` フォルダができれば成功です。
 
    ```powershell
-   git clone https://github.com/Dolly1016/Nebula-Public.git
+   git clone https://github.com/Dolly1016/Nebula-Public.git ..\Nebula-Public
    ```
 
    以下の手順は、フォルダが次の並びになっている前提で書いています。ツールに渡すのは、本体の中の `NebulaPluginNova` フォルダです。
@@ -90,9 +90,9 @@ Wiki の役職まわりのデータは、次の5つのファイルにありま�
 
    各行は左から、Wiki の役職 ID、見つかった本体のクラス（フォルダ/ファイル:クラス名）、使った絵の名前です。最後の行は、並べた絵の数、画像の大きさ、ファイルの大きさです。
 
-   役職も色も絵も変わっていなければ、このツールを流しても差分は出ません。手順 2 で何も表示されなかったときも、本体の絵だけが変わっていることがあるので、毎回流してかまいません。
+   役職も色も絵も変わっていなければ、このツールを流しても差分は出ません。手順2 で何も表示されなかったときも、本体の絵だけが変わっていることがあるので、毎回流してかまいません。
 
-4. 設定項目を合わせます。手順 2 で `追加:` が出た役職と、本体で設定が変わった役職について、下の「設定項目を足す・直す」のとおりに `tools/options-overrides.json` を直してから、次のコマンドを流します。
+4. 設定項目を合わせます。手順2 で `追加:` が出た役職と、本体で設定が変わった役職について、下の「設定項目を足す・直す」のとおりに `tools/options-overrides.json` を直してから、次のコマンドを流します。
 
    ```powershell
    python tools/options-from-legacy.py
@@ -103,6 +103,8 @@ Wiki の役職まわりのデータは、次の5つのファイルにありま�
    ```text
    112 役職、543 項目を src/data/options.json に書き出しました
    ```
+
+   Windows では、ファイルの場所の区切りが `\` で表示されます（`src\data\options.json`）。
 
 5. 何が変わったかを確かめます。
 
@@ -120,7 +122,7 @@ Wiki の役職まわりのデータは、次の5つのファイルにありま�
     src/data/roles.json       |  15 +++++++++++++++
    ```
 
-   `git diff src/data/roles.json` で、手順 2 で表示された行と同じ変更だけが入っていることを見ます。
+   `git diff src/data/roles.json` で、手順2 で表示された行と同じ変更だけが入っていることを見ます。
 
 6. [準備して手元で開く](01-setup.md) の手順で手元のサイトを開き、役職一覧に新しい名前やアイコンが出ていることを確かめます。
 
@@ -159,7 +161,7 @@ Wiki の役職データにあるのに、本体で見つからなかった役職
 
 1. `src/data/roles.json` から、その役職の `{ … }` を消します。
 2. 役職ページのファイルを消します。`crewmates/agent` なら `src/pages/roles/crewmate/agent.astro` です。
-3. `tools/options-overrides.json` からその役職の項目を消して、`python tools/options-from-legacy.py` を流します。
+3. `tools/options-overrides.json` からその役職の項目を消して、`python tools/options-from-legacy.py` を流します。旧サイトにあった役職は、`options.json` に項目が残ることがあります。役職データに無い役職の項目はどのページにも出ないので、そのままでかまいません。
 4. `python tools/role-icons.py ..\Nebula-Public\NebulaPluginNova` を流して、アイコンを詰め直します。
 5. `bun run build` を流します。ほかのページがその役職にリンクしていると、次のように止まります。
 
@@ -183,8 +185,8 @@ crewmates/sheriff c: '#F0BF00' -> '#FAC80A'
 | 項目 | 意味 | 本体での元 |
 | --- | --- | --- |
 | `jp` / `en` | 日本語と英語の名前 | 言語ファイルの `role.<内部名>.name` |
-| `bl` | 一言 | `role.<内部名>.blurb`（モディファイアは `generalBlurb` があればそちら） |
-| `doc` | 説明 | `role.<内部名>.doc` |
+| `bl` | キャッチコピー | `role.<内部名>.blurb`（モディファイアは `generalBlurb` があればそちら） |
+| `doc` | 概要 | `role.<内部名>.doc` |
 | `win` | 勝利条件 | `role.<内部名>.winCond` |
 | `c` | 役職の色 | C# のコンストラクタに渡している色 |
 | `tags` | ゲーム内タグ | C# の `ConfigurationTags.Tag…` |
@@ -238,7 +240,7 @@ crewmates/sheriff c: '#F0BF00' -> '#FAC80A'
    - 説明の中の `<br>`、`<b>`、`<u>` は、本体の文のまま書けます。
    - 「ベントオプション」のように複数の役職で共通の項目は、役職の言語ファイルにはありません。役職の C#（`Roles\Crewmate\Agent.cs` など）のコンストラクタで、`base(…)` に渡している設定の並びを見て足します。エージェントの `VentConfiguration` が「ベントオプション」に当たります。名前は `Language\Japanese\Options\Common.dat` の `role.general.…` にあります。
 
-4. ファイルの先頭にある `_source` を、取り込んだ本体の版（手順 1 で控えた1行）に書き換えます。次に更新する人が、どの版まで写してあるかを知るための覚え書きです。
+4. ファイルの先頭にある `_source` を、取り込んだ本体の版（手順1 で控えた1行）に書き換えます。次に更新する人が、どの版まで写してあるかを知るための覚え書きです。
 
 5. `python tools/options-from-legacy.py` を流します。`… 役職、… 項目を src/data/options.json に書き出しました` と出れば成功です。
 
@@ -261,7 +263,7 @@ crewmates/sheriff c: '#F0BF00' -> '#FAC80A'
 本体にこの種類の役職が増えたときは、次のようにします。
 
 1. `roles-from-source.py` が `追加:` と表示して `roles.json` に足していたら、足された `{ … }` を消します。
-2. `tools/roles-from-source.py` の `EXCLUDE` に、その役職を足します。次に流したとき、また足されないようにするためです。書き方は下の「ツールの中の表」にあります。本体でヘルプ画面に出ない設定（`ShowOnHelpScreen => false`）になっている役職は、最初から足されないので、この手順と手順 1 は要りません。
+2. `tools/roles-from-source.py` の `EXCLUDE` に、その役職を足します。次に流したとき、また足されないようにするためです。書き方は下の「ツールの中の表」にあります。本体でヘルプ画面に出ない設定（`ShowOnHelpScreen => false`）になっている役職は、最初から足されないので、この手順と手順1 は要りません。
 3. `src/data/pageless.json` に、ほかの役職にならって1件書きます。項目は `roles.json` と同じで、`ix` と `iy` は `-1` にしておきます。加えて `parents` に、その役職の説明を載せる役職ページの ID を書きます。
 
    ```json
@@ -386,7 +388,7 @@ ValueError: substring not found
 
 **`ModuleNotFoundError: No module named 'numpy'`（または `'UnityPy'`、`'PIL'`）**
 
-ライブラリが入っていません。「準備」の手順 2 の `python -m pip install UnityPy numpy Pillow` を流します。
+ライブラリが入っていません。「準備」の手順2 の `python -m pip install UnityPy numpy Pillow` を流します。
 
 **`options-from-legacy.py` が「旧サイトに「…」がありません」で止まる**
 
@@ -414,4 +416,4 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 24 column 3 (char 72
 [ERROR] [build] Caught error rendering /roles/crewmate/agent: Error: unknown role: crewmates/agent
 ```
 
-`roles.json` に無い役職を、ページが参照しています。役職を消したあとなら「役職が消えたとき」の手順 2 と 5 を、消したつもりが無いなら `git diff src/data/roles.json` で、消えた役職が無いかを確かめます。
+`roles.json` に無い役職を、ページが参照しています。役職を消したあとなら「役職が消えたとき」の手順2 と 5 を、消したつもりが無いなら `git diff src/data/roles.json` で、消えた役職が無いかを確かめます。

@@ -102,7 +102,7 @@ bun dev
 http://127.0.0.1/NebulaWiki/
 ```
 
-「Nebula on the Ship 公式Wiki」のトップページが出れば成功です。最初に開くページだけ、表示まで少し時間がかかります。
+「Nebula on the Ship 公式Wiki」のトップページが出れば成功です。最初に開くページだけ、表示まで時間がかかります。数十秒かかることもあります。
 
 ![手元で開いたトップページ](images/01-top.png)
 
@@ -161,6 +161,26 @@ Bun を入れた直後は、開いていた PowerShell からは `bun` が見え
   [System.EnvironmentVariableTarget]::User
 )
 ```
+
+### `Another astro dev server is already running.` と出て止まる
+
+同じフォルダで、手元のサーバーがすでに動いています。
+
+```text
+Another astro dev server is already running.
+  URL:  http://127.0.0.1
+  PID:  31532
+Run `astro dev stop` to stop it, or use `astro dev --force` to replace it.
+error: script "dev" exited with code 1
+```
+
+先に起動したターミナルをさがして、そのまま使います。見つからないときは、次を実行して止めてから、`bun dev` を起動し直します。
+
+```powershell
+bun astro dev stop
+```
+
+`Stopped dev server` と出れば、止まっています。
 
 ### `Port 80 is in use, trying another one...` と出る
 

@@ -208,7 +208,7 @@ import reviveButton from '@/assets/buttons/reviveButton.png';
 <p id="ember" class="scroll-mt-24"><RoleLink id="neutral/avenger" />が復讐対象のダムドをキルするときは、…</p>
 ```
 
-役職一覧の点線のタイルや、説明カードの中の「特定の条件」というリンクは、この `id` の段落へ飛びます。この段落を書き直すときは、`id` と `class="scroll-mt-24"` を残します。
+役職一覧の点線のタイルにカーソルを乗せると出る説明カードの「特定の条件」というリンクは、この `id` の段落へ飛びます。この段落を書き直すときは、`id` と `class="scroll-mt-24"` を残します。
 
 ## Media（スクリーンショットと動画の枠）
 
