@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '@/layouts/index.astro';
+import Button from '@/components/button.astro';
+import RoleIcon from '@/components/role-icon.astro';
+import RoleLink from '@/components/role-link.astro';
+import SearchResult from '@/components/search-result.astro';
+import { factionHref, factions, lighten, pageless, roleById, roles } from '@/data/meta';
+
+const base = import.meta.env.BASE_URL;
+
+// 画面は2通り。開こうとした URL に近い名前の役職があれば「もしかして」で出し（main に data-near が付く）、
+// 無ければ役職ページの冒頭と同じ並びで、死体を消すクリーナーのキャッチコピーを借りて、ページが消えたことに掛ける
+const role = roleById('impostors/cleaner');
+
+// URL と見比べる役職。[役職 ID, 英語名, 日本語名]。
+// カードは検索結果と同じもの（SearchResult）を全役職ぶん置いておき、近い役職だけを見せる
+const candidates = [...roles, ...pageless];
+const names = candidates.map((r) => [r.id, r.en, r.jp]);
+
+const title = 'ページが見つかりません';
+const lead = 'URL が変わったか、ページが無くなった可能性があります。';
+const groupTitle = 'm-0 text-base font-bold text-mute';
+---
+
+<Layout title={title} description="お探しのページは見つかりませんでした。役職一覧や検索から、Nebula on the Ship（NoS）の役職をさがせます。" noindex>
+  <main data-names={JSON.stringify(names)} class="group/lost @container mx-auto max-w-280 px-5 pt-7 pb-20">
+    <script is:inline data-astro-rerun>
+      // URL の最後のことばを役職名と見比べ、スペルミスくらいの近さの役職を main の data-near に入れる（近い順に6つまで）。
+      // どちらの画面にするかを描画の前に決めて、違うほうが一瞬出ないようにする。JavaScript が無いときはクリーナーの画面になる
+      {
+        const root = document.currentScript.parentElement;
+        const parts = location.pathname.split('/').filter(Boolean);
+        let word = parts.pop() ?? '';
+        if (/^index(\.html?)?$/i.test(word)) word = parts.pop() ?? '';
+        try {
+          word = decodeURIComponent(word);
+        } catch {}
+        // 画像などのファイルの名前は見比べない
+        const file = /\.[a-z0-9]{2,5}$/i.test(word) && !/\.html?$/i.test(word);
+        word = word.replace(/\.html?$/i, '');
+
+        // 英字の URL は英語名と、日本語の URL は日本語名と見比べる。大文字と小文字、記号、ひらがなとカタカナの違いは無視する
+        const ascii = /^[\x00-\x7f]*$/.test(word);
+        const latin = (text) => text.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const kana = (text) =>
+          text
+            .normalize('NFKC')
+            .toLowerCase()
+            .replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+            .replace(/[\s・]/g, '');
+        const query = ascii ? latin(word) : kana(word);
+        // 名前の一部として数える長さ（trapper でナイストラッパーとイビルトラッパー）
+        const part = ascii ? 4 : 2;
+        // 役職名ではない、サイトのフォルダーの名前
+        const folders = ['index', 'roles', 'groups', 'search', 'crewmate', 'impostor', 'neutral', 'modifier', 'ghost', 'assignable'];
+
+        // 打ち間違いの字数。抜け、余分、違う字、隣どうしの入れ替えを1と数える
+        const typos = (a, b) => {
+          let before = [];
+          let last = Array.from({ length: b.length + 1 }, (_, j) => j);
+          for (let i = 1; i <= a.length; i++) {
+            const row = [i];
+            for (let j = 1; j <= b.length; j++) {
+              row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+              if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
+            }
+            before = last;
+            last = row;
+          }
+          return last[b.length];
+        };
+
+        // 近さ。打ち間違いは名前の長さの3割まで（多くて3字）を、その字数で返す。名前の一部が合うものは 10、遠いものは Infinity
+        const near = (name) => {
+          const count = typos(query, name);
+          if (count <= Math.min(3, Math.floor(Math.max(query.length, name.length) * 0.3))) return count;
+          return (query.length >= part && name.includes(query)) || (name.length >= part && query.includes(name)) ? 10 : Infinity;
+        };
+
+        const hits =
+          file || query.length < (ascii ? 3 : 2) || folders.includes(query)
+            ? []
+            : JSON.parse(root.dataset.names)
+                .map(([id, en, jp], order) => ({ id, order, score: ascii ? Math.min(near(latin(en)), near(latin(id.split('/')[1]))) : near(kana(jp)) }))
+                .filter((hit) => hit.score < Infinity)
+                .sort((a, b) => a.score - b.score || a.order - b.order)
+                .slice(0, 6);
+        if (hits.length > 0) root.dataset.near = hits.map((hit) => hit.id).join(',');
+      }
+    </script>
+
+    <section aria-labelledby="lost" class="mx-auto max-w-170 text-center group-data-near/lost:hidden">
+      <RoleIcon role={role} size={120} label={`${role.jp}のアイコン`} class="mx-auto" />
+      <h1 id="lost" class="title-page mt-2 [word-break:keep-all]">{title}</h1>
+      <div aria-hidden="true" class="mx-auto mt-2.5 h-1.25 w-30 rounded" style={`background: ${role.c}`}></div>
+      <p class="mt-3 font-redhat text-[17px] leading-normal font-semibold text-mute">404 Not Found</p>
+      <p class="mt-4.5 text-[clamp(22px,5.5vw,28px)] leading-normal font-black" style={`color: ${lighten(role.c)}`}>{role.bl}</p>
+      <div class="mt-3 text-pretty text-sub @max-[520px]:text-left">
+        <p>このページは、<RoleLink id={role.id} />が証拠ごと消してしまったのかもしれません。</p>
+        <p>{lead}</p>
+      </div>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button href={`${base}roles/`}>役職一覧を見る</Button>
+        <Button href={base}>トップページへ戻る</Button>
+      </div>
+    </section>
+
+    <div class="hidden group-data-near/lost:block">
+      <h1 class="title-page m-0">{title}</h1>
+      <p class="mt-3 mb-0">{lead}</p>
+
+      <section aria-labelledby="near" class="mt-7">
+        <h2 id="near" class={groupTitle}>もしかして、この役職ですか？</h2>
+        <ul class="m-0 mt-2 grid list-none grid-cols-3 gap-3.5 p-0 @max-[860px]:grid-cols-2 @max-[520px]:grid-cols-1 @max-[520px]:gap-3 [&>li:not([data-near])]:hidden">
+          {candidates.map((r) => <SearchResult role={r} />)}
+        </ul>
+        <script is:inline data-astro-rerun>
+          // 近い役職のカードに目印を付けて、近い順に先頭へ並べる
+          {
+            const list = document.currentScript.previousElementSibling;
+            const ids = (document.currentScript.closest('main').dataset.near ?? '').split(',').filter(Boolean);
+            const items = ids.map((id) => list.querySelector(`[data-search-item="${id}"]`));
+            for (const item of items) item.dataset.near = '';
+            list.prepend(...items);
+          }
+        </script>
+      </section>
+
+      <nav aria-labelledby="by-faction" class="mt-7">
+        <h2 id="by-faction" class={groupTitle}>陣営から探す</h2>
+        <div class="mt-2 flex flex-wrap gap-2.5 @max-[520px]:grid @max-[520px]:grid-cols-2 @max-[520px]:gap-2">
+          {
+            factions.map((f) => (
+              <Button href={factionHref(f.key)} size="sm" class="pl-2 @max-[520px]:justify-start @max-[520px]:gap-1.5 @max-[520px]:pr-2 @max-[520px]:text-sm">
+                <Image src={f.emblem} alt="" width={28} height={28} class="block" />
+                <span class:list={['whitespace-nowrap', f.text]}>{f.label}</span>
+              </Button>
+            ))
+          }
+        </div>
+      </nav>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <Button href={`${base}roles/`}>役職一覧を見る</Button>
+        <Button href={base}>トップページへ戻る</Button>
+      </div>
+    </div>
+  </main>
+</Layout>

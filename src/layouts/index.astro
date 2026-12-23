@@ -11,6 +11,8 @@ interface Props {
 	title?: string;
 	description?: string;
 	keywords?: string[];
+	// 検索エンジンに載せないページ（404 など）
+	noindex?: boolean;
 }
 
 const siteName = 'Nebula on the Ship 公式Wiki';
@@ -18,6 +20,7 @@ const {
 	title,
 	description = 'Nebula on the Ship（NoS）の公式Wikiです。Among Usに多彩な役職や新機能を追加するModの導入方法、役職・設定の解説をまとめています。',
 	keywords = ['Nebula on the Ship', 'NoS', 'Nebula', 'Among Us', 'アモングアス', 'Mod', '役職', 'Wiki', '導入方法'],
+	noindex = false,
 }: Props = Astro.props;
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -42,6 +45,7 @@ const roleIconCss = `.role-icon{background-image:url("${roleIcons.src}");backgro
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
 		<meta name="keywords" content={keywords.join(', ')} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<meta property="og:type" content={title ? 'article' : 'website'} />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
