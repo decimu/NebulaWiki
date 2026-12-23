@@ -55,5 +55,6 @@ for role, rows in overrides.items():
         merged.append({'name': row['name'], 'desc': desc})
     result[role] = merged
 
-OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+# ほかのツールと同じく、Windows でも LF で書き出す（.gitattributes と合わせる）
+OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 print(f'{len(result)} 役職、{sum(len(v) for v in result.values())} 項目を {OUT.relative_to(ROOT)} に書き出しました')

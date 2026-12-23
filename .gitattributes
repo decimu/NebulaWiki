@@ -1,0 +1,6 @@
+# tools/ のスクリプトが書き出すデータは、どの OS でも LF で持つ。
+# Windows の既定（core.autocrlf=true）では CRLF で取り出されるので、スクリプトを流しただけで
+# 中身が同じファイルが git status に出てしまう
+src/data/roles.json text eol=lf
+src/data/pageless.json text eol=lf
+src/data/options.json text eol=lf
