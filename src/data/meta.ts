@@ -1,4 +1,5 @@
 import roleData from '@/data/roles.json';
+import pagelessData from '@/data/pageless.json';
 import embCrew from '@/assets/emblems/crew.png';
 import embImp from '@/assets/emblems/imp.png';
 import embNeu from '@/assets/emblems/neu.png';
@@ -11,11 +12,16 @@ import tagChaotic from '@/assets/tags/chaotic.png';
 import markNew from '@/assets/tags/new.svg';
 import markSnapshot from '@/assets/tags/snapshot.svg';
 
-export type Role = (typeof roleData)[number];
+// parents があるのは、設定で配役されずページを持たない役職（pageless.json）。説明は parents のページにある
+export type Role = (typeof roleData)[number] & { parents?: string[] };
 
 const base = import.meta.env.BASE_URL;
 
 export const roles: Role[] = [...roleData].sort((a, b) => a.jp.localeCompare(b.jp, 'ja'));
+
+// ページを持たない役職。一覧では陣営ごとの並びの最後に、押せないタイルで出す
+export const pageless: Role[] = [...pagelessData].sort((a, b) => a.jp.localeCompare(b.jp, 'ja'));
+export const hasPage = (role: Role) => !role.parents;
 
 export const factions = [
   {
@@ -48,8 +54,9 @@ export const tagByKey = (key: string) => tags.find((t) => t.key === key);
 // 役職名の先頭に来る言葉。タイルで名前が1行に収まらないとき、この直後で折り返す
 const nameLeads = ['ナイス', 'イビル', 'バウンティ', 'チェイン', 'ダイイング', 'タイ', 'ノイズ', 'スーパー', 'サイド', 'ジキルと', '追加'];
 
-// 役職名を語に分ける。先頭の言葉が無い名前と、1行に収まる6文字以下の名前は1語のまま返す
+// 役職名を語に分ける。空白のある名前は空白で分け、先頭の言葉が無い名前と、1行に収まる6文字以下の名前は1語のまま返す
 export const nameParts = (jp: string) => {
+  if (jp.includes(' ')) return jp.split(' ');
   const lead = jp.length > 6 ? nameLeads.find((w) => jp.startsWith(w)) : undefined;
   return lead ? [lead, jp.slice(lead.length)] : [jp];
 };
@@ -145,10 +152,13 @@ export type Group = (typeof groups)[number];
 export const groupsOf = (role: Role) => groups.filter((g) => g.roles.includes(role));
 
 export const roleById = (id: string) => {
-  const role = roles.find((r) => r.id === id);
+  const role = roles.find((r) => r.id === id) ?? pageless.find((r) => r.id === id);
   if (!role) throw new Error(`unknown role: ${id}`);
   return role;
 };
+
+// ページを持たない役職を説明しているページの役職名（「ダムドとアヴェンジャー」）
+export const parentNames = (role: Role) => (role.parents ?? []).map((id) => roleById(id).jp).join('と');
 
 export const factionOf = (role: Role) => factions.find((f) => f.key === role.f)!;
 

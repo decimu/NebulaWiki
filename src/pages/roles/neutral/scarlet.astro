@@ -3,6 +3,7 @@ import RoleLayout from '@/layouts/role.astro';
 import Ability from '@/components/ability.astro';
 import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import flirtatiousMainButton from '@/assets/buttons/flirtatiousMainButton.png';
@@ -13,6 +14,7 @@ import flirtatiousMeetingButton from '@/assets/buttons/flirtatiousMeetingButton.
 <RoleLayout
   id="neutral/scarlet"
   related={[
+    { title: '本命とキープに付くモディファイア', ids: ['modifiers/scarletLover'] },
     { title: '恋人に関わる役職', ids: ['modifiers/lover', 'impostors/cupid', 'neutral/avenger'] },
     { title: '投票に関わる役職', ids: ['neutral/gambler', 'crewmates/mayor', 'modifiers/tieBreaker'] },
   ]}
@@ -24,6 +26,7 @@ import flirtatiousMeetingButton from '@/assets/buttons/flirtatiousMeetingButton.
   <Section id="ability" title="能力の解説">
     <Ability name="魔性">
       <p>プレイヤーを1人<b class="font-black">本命</b>に選び、本命の勝利を助けます。ほかのプレイヤーを誑かして<b class="font-black">キープ</b>にすることもできます。</p>
+      <p>本命とキープには、モディファイアの<RoleLink id="modifiers/scarletLover" />が付きます。本人には、自分が本命なのかキープなのかはわかりません。</p>
     </Ability>
 
     <KeyList>

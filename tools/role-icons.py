@@ -1,6 +1,6 @@
 # 役職アイコンのスプライトを NoS のソースから作り直す
 #   python tools/role-icons.py <NebulaPluginNova のパス> [nebula_asset のパス]
-# src/assets/roleicons.webp を書き出し、src/data/roles.json の ix / iy を更新する
+# src/assets/roleicons.webp を書き出し、src/data/roles.json と pageless.json の ix / iy を更新する
 import json
 import os
 import re
@@ -15,6 +15,8 @@ NOVA = Path(sys.argv[1])
 BUNDLE = Path(sys.argv[2]) if len(sys.argv) > 2 else NOVA / 'Resources/Assets/nebula_asset'
 ROOT = Path(__file__).resolve().parent.parent
 ROLES_JSON = ROOT / 'src/data/roles.json'
+# 設定で配役されず、Wiki にページの無い役職（手で書いたデータ）。アイコンは roles.json のあとに並べる
+PAGELESS_JSON = ROOT / 'src/data/pageless.json'
 SPRITE = ROOT / 'src/assets/roleicons.webp'
 
 CELL, COLS = 120, 12
@@ -22,6 +24,8 @@ IMP, CREW, WHITE = '#FF1919', '#8CFFFF', '#FFFFFF'
 FALLBACK = {'crew': 'crewmate', 'imp': 'impostor', 'neu': 'neutral', 'mod': 'modifier', 'ghost': 'ghostrole'}
 # Wiki の ID とゲーム内の名前が違うもの
 ALIAS = {'immoralist': 'spectreImmoralist'}
+# ゲームとは別の絵を使うもの。スカーレット ラバーはゲームではスカーレットの絵だが、Wiki では見分けられるよう専用の絵にする
+ICON_OVERRIDE = {'modifiers/scarletLover': 'scarletlover'}
 
 
 def load_icons():
@@ -129,14 +133,16 @@ def recolor(icon, main, sub):
 def main():
     icons = load_icons()
     classes = parse_classes()
-    roles = json.loads(ROLES_JSON.read_text(encoding='utf-8'))
+    files = [ROLES_JSON, PAGELESS_JSON]
+    loaded = [json.loads(f.read_text(encoding='utf-8')) for f in files]
+    roles = [role for part in loaded for role in part]
 
     cells, pos, report = [], {}, []
     for role in roles:
         cls = find_class(classes, role['id'])
         name = role['id'].split('/')[1]
         icon = resolve_icon(classes, cls, ALIAS.get(name, name), icons) if cls else None
-        icon = icon or FALLBACK[role['f']]
+        icon = ICON_OVERRIDE.get(role['id']) or icon or FALLBACK[role['f']]
         main_color, sub_color = role['c'], WHITE
         if cls and classes[cls]['color']:
             main_color = color_of(classes[cls]['color'][0]) or main_color
@@ -157,16 +163,17 @@ def main():
         sheet.alpha_composite(im, (x + (CELL - im.width) // 2, y + (CELL - im.height) // 2))
     sheet.save(SPRITE, quality=90, method=6)
 
-    # roles.json は ix / iy の値だけ書き換えて、ほかの差分を出さない
-    text = ROLES_JSON.read_text(encoding='utf-8')
-    for role in roles:
-        x, y = (role['_cell'] % COLS) * CELL, (role['_cell'] // COLS) * CELL
-        start = text.index(f'"id": "{role["id"]}"')
-        end = text.index('}', start)
-        block = re.sub(r'"ix": -?\d+', f'"ix": {x}', text[start:end])
-        block = re.sub(r'"iy": -?\d+', f'"iy": {y}', block)
-        text = text[:start] + block + text[end:]
-    ROLES_JSON.write_text(text, encoding='utf-8', newline='')
+    # ix / iy の値だけ書き換えて、ほかの差分を出さない
+    for file, part in zip(files, loaded):
+        text = file.read_text(encoding='utf-8')
+        for role in part:
+            x, y = (role['_cell'] % COLS) * CELL, (role['_cell'] // COLS) * CELL
+            start = text.index(f'"id": "{role["id"]}"')
+            end = text.index('}', start)
+            block = re.sub(r'"ix": -?\d+', f'"ix": {x}', text[start:end])
+            block = re.sub(r'"iy": -?\d+', f'"iy": {y}', block)
+            text = text[:start] + block + text[end:]
+        file.write_text(text, encoding='utf-8', newline='')
 
     print('\n'.join(report))
     print(f'{len(cells)} cells, {sheet.size}, {os.path.getsize(SPRITE)} bytes')

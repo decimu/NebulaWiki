@@ -1,0 +1,51 @@
+[
+ {
+  "id": "neutral/ember",
+  "f": "neu",
+  "jp": "エンバー",
+  "en": "Ember",
+  "bl": "惨憺たる運命の結末",
+  "doc": "アヴェンジャーとの対決に敗北し、ダムドの呪詛によって燃え尽きた残骸。\nここに希望はない。",
+  "win": "",
+  "c": "#635050",
+  "ix": 240,
+  "iy": 1080,
+  "tags": [],
+  "parents": [
+   "modifiers/damned",
+   "neutral/avenger"
+  ]
+ },
+ {
+  "id": "modifiers/plagueInfected",
+  "f": "mod",
+  "jp": "疾病感染者",
+  "en": "Plague Infected",
+  "bl": "身体は病の乗り物",
+  "doc": "プレイグの疾病に感染したプレイヤーです。感染は緊急会議の開始時に発覚します。\nプレイグに毒素の瓶を打ち込まれて直接感染していれば、プレイグ勝利でともに勝利できます。",
+  "win": "",
+  "c": "#97C216",
+  "ix": 360,
+  "iy": 1080,
+  "tags": [],
+  "parents": [
+   "neutral/plague"
+  ]
+ },
+ {
+  "id": "modifiers/scarletLover",
+  "f": "mod",
+  "jp": "スカーレット ラバー",
+  "en": "Scarlet Lover",
+  "bl": "夢は夢のまま、闇は闇のまま",
+  "doc": "スカーレットに誑かされた恋人です。\n自身が本命なのか、キープなのか知る由はありません。",
+  "win": "",
+  "c": "#8A1A31",
+  "ix": 480,
+  "iy": 1080,
+  "tags": [],
+  "parents": [
+   "neutral/scarlet"
+  ]
+ }
+]

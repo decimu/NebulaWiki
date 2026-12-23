@@ -3,6 +3,7 @@ import RoleLayout from '@/layouts/role.astro';
 import Ability from '@/components/ability.astro';
 import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import plagueSampleButton from '@/assets/buttons/plagueSampleButton.png';
@@ -12,6 +13,7 @@ import infectButton from '@/assets/buttons/infectButton.png';
 <RoleLayout
   id="neutral/plague"
   related={[
+    { title: '感染したプレイヤーに付くモディファイア', ids: ['modifiers/plagueInfected'] },
     { title: 'プレイヤーに近づいて勝利を目指す第三陣営', ids: ['neutral/arsonist', 'neutral/paparazzo', 'neutral/dancer'] },
   ]}
 >
@@ -23,6 +25,7 @@ import infectButton from '@/assets/buttons/infectButton.png';
     <Ability name="精神を喰らう疾病">
       <p>毒素を集めて生存者に打ち込み、感染を広げます。感染には<b class="font-black">直接感染</b>と<b class="font-black">間接感染</b>の2種類があります。</p>
       <p><b class="font-black">直接感染</b>はプレイグに毒素の瓶を打ち込まれると起こります。<b class="font-black">間接感染</b>は感染者のそばにいると進みます。進行度が100%になると感染します。</p>
+      <p>感染は次の緊急会議が始まるときに発覚し、感染したプレイヤーにはモディファイアの<RoleLink id="modifiers/plagueInfected" />が付きます。</p>
     </Ability>
 
     <KeyList>

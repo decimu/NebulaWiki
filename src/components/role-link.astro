@@ -1,6 +1,6 @@
 ---
 import RoleCard from '@/components/role-card.astro';
-import { factionOf, roleById, roleHref } from '@/data/meta';
+import { factionOf, hasPage, roleById, roleHref } from '@/data/meta';
 
 interface Props {
   id: string;
@@ -9,15 +9,25 @@ interface Props {
 const role = roleById(Astro.props.id);
 const cardId = `link-${role.id.replace('/', '-')}`;
 const win = role.win || factionOf(role).win;
+// ページを持たない役職はリンクにせず、点線の下線で見分ける。説明カードはタッチ端末でも出す
+const linked = hasPage(role);
 ---
 
 <span class="group/link relative" data-pop
-  ><a href={roleHref(role)} aria-describedby={cardId} class="underline underline-offset-3 transition-colors hover:text-hover">{role.jp}</a
-  ><span
+  >{
+    linked ? (
+      <a href={roleHref(role)} aria-describedby={cardId} class="underline underline-offset-3 transition-colors hover:text-hover">{role.jp}</a>
+    ) : (
+      <span tabindex="0" aria-describedby={cardId} class="cursor-help underline decoration-dotted decoration-2 underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover">{role.jp}</span>
+    )
+  }<span
     id={cardId}
     role="tooltip"
     data-pop-card="above"
-    class="pointer-events-none invisible absolute bottom-full -left-3 z-20 block w-80 translate-x-[var(--pop-shift,0px)] pb-2.5 opacity-0 transition-[opacity,visibility] duration-150 pointer-coarse:hidden group-hover/link:visible group-hover/link:opacity-100 group-focus-within/link:visible group-focus-within/link:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2.5 data-below:pb-0"
+    class:list={[
+      'pointer-events-none invisible absolute bottom-full -left-3 z-20 block w-80 translate-x-[var(--pop-shift,0px)] pb-2.5 opacity-0 transition-[opacity,visibility] duration-150 group-hover/link:visible group-hover/link:opacity-100 group-focus-within/link:visible group-focus-within/link:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2.5 data-below:pb-0',
+      linked && 'pointer-coarse:hidden',
+    ]}
   >
     <RoleCard role={role} win={win} showIcon />
   </span></span

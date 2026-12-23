@@ -1,5 +1,5 @@
 ---
-import { factionName, factionOf, lighten, markOf, tagByKey, type Role } from '@/data/meta';
+import { factionName, factionOf, hasPage, lighten, markOf, parentNames, tagByKey, type Role } from '@/data/meta';
 import RoleIcon from '@/components/role-icon.astro';
 
 interface Props {
@@ -53,4 +53,5 @@ const roleTags = [markOf(role), ...(showTags ? role.tags.map(tagByKey) : [])].fi
       </span>
     )
   }
+  {!hasPage(role) && <span class="mt-2 block border-t-2 border-line pt-2 text-[13px] text-mute">設定では配役されない役職です。個別のページはありません。{parentNames(role)}のページで説明しています。</span>}
 </span>

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Button from '@/components/button.astro';
 import RoleTile from '@/components/role-tile.astro';
-import { factions, groupCategories, groupHref, roles, type Group } from '@/data/meta';
+import { factions, groupCategories, groupHref, pageless, roles, type Group } from '@/data/meta';
 
 interface Props {
   group?: Group;
@@ -15,7 +15,8 @@ const shown = group ? group.roles : roles;
 const siblings = group ? groupCategories.find((c) => c.label === group.category)!.groups : [];
 const title = group ? `「${group.label}」役職` : '役職一覧';
 const bands = factions
-  .map((f) => ({ ...f, roles: shown.filter((r) => r.f === f.key) }))
+  // ページを持たない役職は数に入れず、全役職の一覧でだけ陣営ごとの最後に出す
+  .map((f) => ({ ...f, roles: shown.filter((r) => r.f === f.key), extras: group ? [] : pageless.filter((r) => r.f === f.key) }))
   .filter((b) => b.roles.length > 0);
 
 const status = `${shown.length} 役職・あいうえお順`;
@@ -63,7 +64,7 @@ const status = `${shown.length} 役職・あいうえお順`;
             <span class="text-sm font-medium text-mute">{b.roles.length}役職</span>
           </h2>
           <div class="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-1 px-3 pt-2 pb-4 @max-[520px]:grid-cols-3 @max-[520px]:gap-0.5 @max-[520px]:px-1 @max-[520px]:pt-1.5 @max-[520px]:pb-3">
-            {b.roles.map((role) => (
+            {[...b.roles, ...b.extras].map((role) => (
               <RoleTile role={role} detail win={role.win || b.win} />
             ))}
           </div>
