@@ -49,6 +49,14 @@
 
 1. 同じフォルダから、形の近い役職のページを1つ選びます。ボタンのある役職なら `crewmate/sheriff.astro`、ボタンの無い役職なら `crewmate/bait.astro`、モディファイアなら `modifier/bloody.astro`、幽霊役職なら `ghost/clog.astro` が短くて見やすい例です。
 2. 選んだファイルを同じフォルダに複製し、名前を「ID の後半 + `.astro`」に変えます。サンプルなら `src/pages/roles/crewmate/sample.astro` です。大文字と小文字も ID とそろえます（ID が `crewmates/niceGuesser` なら `niceGuesser.astro`）。
+
+   PowerShell なら、次の1行で複製できます。
+
+   ```powershell
+   Copy-Item src\pages\roles\crewmate\sheriff.astro src\pages\roles\crewmate\sample.astro
+   ```
+
+   エクスプローラーで複製するときは、拡張子を表示する設定にしておきます。隠れたままだと、`sample.astro.astro` という名前になることがあります。
 3. 複製したファイルを開き、`<RoleLayout` のすぐ次の行にある `id` を、新しい役職の ID に書き換えます。
 
    ```astro
@@ -76,9 +84,9 @@
 
 ## 4. 能力の解説を書く
 
-本文の材料は、本体の言語ファイルにあります。場所は `NebulaPluginNova/Resources/Addons/DefaultLanguage/Language/Japanese/Roles/` の下で、陣営ごとのフォルダ（`Crewmate`、`Impostor`、`Neutral`、`Modifier`、`Ghost`）に役職ごとの `.dat` があります。ナイスとイビルで共通の役職は `Complex` フォルダにあります。
+本文の材料は、本体の言語ファイルにあります。場所は `NebulaPluginNova\Resources\Addons\DefaultLanguage\Language\Japanese\Roles\` の下で、陣営ごとのフォルダ（`Crewmate`、`Impostor`、`Neutral`、`Modifier`、`Ghost`）に役職ごとの `.dat` があります。ナイスとイビルで共通の役職は `Complex` フォルダにあります。
 
-シェリフ（`Crewmate/Sheriff.dat`）を例に、言語ファイルとページの対応を示します。
+シェリフ（`Crewmate\Sheriff.dat`）を例に、言語ファイルとページの対応を示します。
 
 | 言語ファイルのキー | 中身の例 | ページで使う場所 |
 | --- | --- | --- |
@@ -105,7 +113,9 @@
 
 ボタンの無い役職では、この手順の代わりに、`<KeyList>` から `</KeyList>` までと、ファイルの先頭にある `KeyItem`、`KeyList`、ボタン画像の import の行を消します。
 
-1. 本体の `NebulaPluginNova/Resources/Buttons/` から、その役職のボタンの PNG をさがします。
+複製元にボタンの説明が無かったとき（ベイトやブラッディを複製したとき）は、この章の「完成したページの例」から、`<KeyList>` の部分と、`KeyItem`、`KeyList`、ボタン画像の import の行を写してから始めます。
+
+1. 本体の `NebulaPluginNova\Resources\Buttons\` から、その役職のボタンの PNG をさがします。
 2. PNG を `src/assets/buttons/` にコピーし、名前の先頭の1文字を小文字にします（`SampleKillButton.png` なら `sampleKillButton.png`）。いま置いてある画像がこの形の名前でそろっています。
 3. ファイルの先頭にあるボタン画像の import の行を、置いた画像に書き換えます。ボタンが複数あるときは、行を増やします。
 
@@ -139,7 +149,7 @@
 
 ## 7. 関連する役職を書く
 
-1. `related` を書き換えます。見出し（`title`）と、役職の ID の並び（`ids`）の組を、2つか3つ書きます。
+1. `related` を書き換えます。見出し（`title`）と、役職の ID の並び（`ids`）の組を、1つから3つ書きます。
 
    ```astro
    related={[
@@ -217,31 +227,32 @@
 2. ブラウザの幅を狭めて、スマホの幅でも読めることを確かめます。
 3. 役職一覧を開き、新しい役職のタイルを押します。役職ページが開けば成功です。ページが見つからない（404）ときは、ファイルを置いたフォルダと名前が ID と合っていません。
 4. 検索ボックスに、役職の名前と、本文に書いたことばを入れます。どちらでも新しい役職が出れば成功です。
-5. ターミナルで、公開するときと同じ形にサイトを組み立てます。
+5. PowerShell をもう1つ開き、`NebulaWiki` フォルダで、公開するときと同じ形にサイトを組み立てます。`bun dev` は動かしたままでかまいません。
 
-   ```
+   ```powershell
    bun run build
    ```
 
    最後に次の2行が出れば成功です。数字は例です。`page(s) built` の数は、足す前より、足した役職の数だけ増えます。
 
-   ```
+   ```text
    [build] 139 page(s) built in 10.16s
    [build] Complete!
    ```
 
 6. 途中に次の行が出ていないことを確かめます。出ているときは、その役職のページが無いか、ページの `id` が `<RoleLayout` のすぐ次に書かれていません。
 
-   ```
+   ```text
    [search] 役職ページが見つからないため、本文をさがせません: crewmates/sample
    ```
 
-7. `git status` を実行して、触ったファイルを確かめます。サンプルの例では、次の5つが出ます（出力の一部です）。
+7. `git status` を実行して、触ったファイルを確かめます。サンプルの例では、次の6つが出ます（出力の一部です）。
 
-   ```
+   ```text
    modified:   src/data/meta.ts
    modified:   src/data/roles.json
    modified:   src/pages/roles/crewmate/sheriff.astro
+   modified:   src/pages/roles/neutral/jackal.astro
 
    Untracked files:
            src/assets/buttons/sampleKillButton.png
@@ -375,7 +386,7 @@ import sampleKillButton from '@/assets/buttons/sampleKillButton.png';
 
 ほかのページがその役職を指している場所は、消す前に次のコマンドでまとめてさがせます。ベイト（`crewmates/bait`）の例です。
 
-```
+```powershell
 git grep -n "crewmates/bait" -- src tools
 ```
 
@@ -383,7 +394,7 @@ git grep -n "crewmates/bait" -- src tools
 
 ## うまくいかないとき
 
-ブラウザが「An error occurred.」という画面になったときと、`bun run build` が `[ERROR]` で止まったときは、エラーの文を次の表でさがします。ブラウザのエラー画面は、直して保存し、ページを読み込み直すと元に戻ります。
+ブラウザが「An error occurred.」という画面になったときと、`bun run build` が `[ERROR]` で止まったときは、エラーの文を次の表でさがします。ブラウザのエラー画面は、直して保存すると、数秒で元のページに戻ります。
 
 | エラーの文 | 原因 | 直し方 |
 | --- | --- | --- |
@@ -401,6 +412,7 @@ git grep -n "crewmates/bait" -- src tools
 | --- | --- | --- |
 | 役職一覧のタイルを押すと、ページが見つからない（404） | ページのファイルのフォルダか名前が、ID と合っていない（`crewmates/` に置いた、`Sample.astro` と大文字にした、など） | 手順1の表のフォルダに、ID の後半と同じ名前（大文字と小文字も同じ）で置く |
 | 本文に書いたことばで検索しても出ない | ページの `id` が `<RoleLayout` のすぐ次に書かれていない | `id` を `<RoleLayout` のすぐ次の行に移す |
+| 手元の Windows ではビルドが通るのに、公開のときだけ `Cannot find module` や `failed to resolve import` で失敗する | ファイルの名前の大文字と小文字が、import の行と違う。Windows は大文字と小文字を区別しないが、公開のビルド（Linux）は区別する | ファイルの名前と import の行の大文字と小文字をそろえる。コミットしたあとで名前の大文字と小文字だけを直すときは、`git mv` で名前を変える |
 | 能力グループに出ない | `meta.ts` に書いた名前のつづりが違う、大文字が混じっている | ID の後半を全部小文字にして書く |
 | NEW の目印が出ない | `markData` に書いた ID のつづりが違う | ID を `roles.json` からコピーする |
 | アイコンがエージェントの絵になっている | アイコンの位置（`ix`、`iy`）がまだ入っていない（`-1` のまま） | 03 の手順で `tools/role-icons.py` を流す |
