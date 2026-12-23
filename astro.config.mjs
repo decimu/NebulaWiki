@@ -14,7 +14,9 @@ export default defineConfig({
       name: 'Noto Sans JP',
       cssVariable: '--font-noto-sans-jp',
       provider: fontProviders.google(),
-      weights: ['500', '700', '900'],
+      // 使う太さは 500・700・900。可変フォントなので範囲で1回だけ定義する
+      // （太さごとに分けて書くと、同じファイルの定義が3回ずつ全ページの HTML に入る）
+      weights: ['500 900'],
       styles: ['normal'],
       subsets: ['japanese', 'latin'],
       formats: ['woff2'],
