@@ -152,10 +152,10 @@ export const roleById = (id: string) => {
 
 export const factionOf = (role: Role) => factions.find((f) => f.key === role.f)!;
 
-// モディファイアと幽霊役職は陣営ではないので「陣営」を付けない
+// モディファイアと幽霊役職は陣営ではなく、第三陣営は名前に「陣営」が入っているので、「陣営」を付けない
 export const factionName = (role: Role) => {
   const faction = factionOf(role);
-  return faction.key === 'mod' || faction.key === 'ghost' ? faction.label : `${faction.label}陣営`;
+  return faction.key === 'crew' || faction.key === 'imp' ? `${faction.label}陣営` : faction.label;
 };
 
 // 役職色は暗いものが多いので、文字に使うときは白に寄せる
