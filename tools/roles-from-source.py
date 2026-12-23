@@ -14,7 +14,8 @@ ROLES_JSON = ROOT / 'src/data/roles.json'
 
 # Wiki の ID とゲーム内の名前が違うもの
 ALIAS = {'immoralist': 'spectreImmoralist'}
-# ヘルプには出るが Wiki には載せないもの
+# ヘルプには出るが Wiki のページにはしないもの。
+# 疾病感染者とスカーレット ラバー、ヘルプに出ないエンバーは、ページの無い役職として src/data/pageless.json に手で書いてある
 EXCLUDE = {
     ('crewmate', 'crew'), ('impostor', 'imp'),  # 素のクルーメイト・インポスター
     ('sidekick', 'mod'), ('plagueInfected', 'mod'), ('scarletLover', 'mod'),  # 他の役職の能力で付くもの
