@@ -9,7 +9,7 @@ import RoleTile from '@/components/role-tile.astro';
 import Section from '@/components/section.astro';
 import YouTube from '@/components/youtube.astro';
 import optionData from '@/data/options.json';
-import { factionHref, factionName, factionOf, groupHref, groupsOf, lighten, markOf, roleById, tagByKey } from '@/data/meta';
+import { docOf, factionHref, factionName, factionOf, groupHref, groupsOf, lighten, markOf, roleById, tagByKey } from '@/data/meta';
 
 interface Props {
   id: string;
@@ -40,7 +40,7 @@ const wins =
   : [];
 ---
 
-<Layout title={role.jp} description={`${role.jp}（${role.en}）：${role.doc}`}>
+<Layout title={role.jp} description={`${role.jp}（${role.en}）：${docOf(role)}`}>
   <main class="@container mx-auto max-w-280 px-5 pt-7 pb-20">
     <Media image={shot} alt={`${role.jp}のゲーム画面`} note={shotNote} class="mx-auto max-h-110 max-w-240" />
 
@@ -56,7 +56,7 @@ const wins =
         <span class="ml-3 font-redhat text-[15px] font-semibold text-mute">{role.en}</span>
       </p>
       {role.bl && <p class="mt-4.5 text-[clamp(22px,5.5vw,28px)] leading-normal font-black" style={`color: ${lighten(role.c)}`}>{role.bl}</p>}
-      <div class="mt-3 text-pretty text-sub @max-[520px]:text-left"><slot name="intro"><p>{role.doc}</p></slot></div>
+      <div class="mt-3 text-pretty text-sub @max-[520px]:text-left"><slot name="intro"><p>{docOf(role)}</p></slot></div>
     </section>
 
     <div class="mx-auto mt-8 flex max-w-170 flex-col gap-4">

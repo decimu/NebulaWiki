@@ -1,7 +1,7 @@
 ---
 import PagelessNote from '@/components/pageless-note.astro';
 import RoleIcon from '@/components/role-icon.astro';
-import { factionName, factionOf, hasPage, lighten, markOf, roleHref, tagByKey, type Role } from '@/data/meta';
+import { docOf, factionName, factionOf, hasPage, lighten, markOf, roleHref, tagByKey, type Role } from '@/data/meta';
 
 // 検索結果のカード。全役職ぶんをページに置いておき、検索のたびに search.ts が並べ替えて、見つかった文を入れる
 interface Props {
@@ -11,8 +11,7 @@ interface Props {
 const { role } = Astro.props;
 const faction = factionOf(role);
 const roleTags = [markOf(role), ...role.tags.map(tagByKey)].filter((t) => t !== undefined);
-// 概要は1段落で出す。データの中の改行を残すと、文のあいだに空白が入る
-const doc = role.doc.replaceAll('\n', '');
+const doc = docOf(role);
 
 // ページを持たない役職はリンクにせず、点線の枠で見分ける（役職タイルと同じ）
 const linked = hasPage(role);
