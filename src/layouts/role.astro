@@ -69,7 +69,7 @@ const wins =
                   <img src={t.icon.src} alt="" width="26" height="26" class="block" />
                   {t.label}
                 </span>
-                <span id={`tag-${t.key}`} role="tooltip" data-pop-card class="pointer-events-none invisible absolute top-full left-0 z-20 block w-80 translate-x-[var(--pop-shift,0px)] pt-2.5 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover/tag:visible group-hover/tag:opacity-100 group-focus-within/tag:visible group-focus-within/tag:opacity-100">
+                <span id={`tag-${t.key}`} role="tooltip" data-pop-card class="invisible absolute top-full left-0 z-20 block w-80 translate-x-[var(--pop-shift,0px)] pt-2.5 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover/tag:visible group-hover/tag:opacity-100 group-focus-within/tag:visible group-focus-within/tag:opacity-100">
                   <span class="card block px-3.5 pt-3 pb-3.5 text-sm leading-[1.7] font-medium">
                     <b class="block font-black">{t === mark ? t.label : `ゲーム内タグ「${t.label}」`}</b>
                     {t.desc}

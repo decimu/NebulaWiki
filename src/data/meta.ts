@@ -158,7 +158,6 @@ export const roleById = (id: string) => {
 };
 
 // ページを持たない役職を説明しているページの役職名（「ダムドとアヴェンジャー」）
-export const parentNames = (role: Role) => (role.parents ?? []).map((id) => roleById(id).jp).join('と');
 
 export const factionOf = (role: Role) => factions.find((f) => f.key === role.f)!;
 
@@ -184,3 +183,13 @@ export const roleSlug = (role: Role) => {
 export const roleHref = (role: Role) => `${base}roles/${roleSlug(role)}/`;
 export const factionHref = (key: string) => `${base}roles/#f-${key}`;
 export const groupHref = (key: string) => `${base}roles/groups/${key}/`;
+
+// ページを持たない役職の説明がある場所。親の役職ページの該当する段落に、役職の名前の id を付けておく。
+// 親の役職ページの中では同じページ内のアンカーだけにし、ほかのページからは最初の親のページへ飛ばす
+export const pagelessAnchor = (role: Role) => role.id.split('/')[1];
+export const pagelessHref = (role: Role, pathname: string) => {
+  const anchor = `#${pagelessAnchor(role)}`;
+  const parents = (role.parents ?? []).map(roleById);
+  const trim = (path: string) => path.replace(/\/$/, '');
+  return parents.some((p) => trim(roleHref(p)) === trim(pathname)) ? anchor : `${roleHref(parents[0])}${anchor}`;
+};
