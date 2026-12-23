@@ -1,0 +1,65 @@
+---
+import PagelessNote from '@/components/pageless-note.astro';
+import RoleIcon from '@/components/role-icon.astro';
+import { factionName, factionOf, hasPage, lighten, markOf, roleHref, tagByKey, type Role } from '@/data/meta';
+
+// 検索結果のカード。全役職ぶんをページに置いておき、検索のたびに search.ts が並べ替えて、見つかった文を入れる
+interface Props {
+  role: Role;
+}
+
+const { role } = Astro.props;
+const faction = factionOf(role);
+const roleTags = [markOf(role), ...role.tags.map(tagByKey)].filter((t) => t !== undefined);
+// 概要は1段落で出す。データの中の改行を残すと、文のあいだに空白が入る
+const doc = role.doc.replaceAll('\n', '');
+
+// ページを持たない役職はリンクにせず、点線の枠で見分ける（役職タイルと同じ）
+const linked = hasPage(role);
+const Card = linked ? 'a' : 'div';
+// 見つかったことばの目印。キャッチコピーの中では役職色のままにする
+const marks = '[&_mark]:rounded-[3px] [&_mark]:bg-hover/24 [&_mark]:px-px [&_mark]:font-bold';
+---
+
+<li data-search-item={role.id} data-faction={role.f} class="flex">
+  <Card
+    href={linked ? roleHref(role) : undefined}
+    class:list={[
+      'flex min-w-0 flex-1 flex-col text-left text-sm leading-[1.7] text-text',
+      marks,
+      linked
+        ? 'group card px-3.5 pt-3 pb-3.5 transition-colors hover:border-hover focus-visible:border-hover'
+        : 'rounded-lg border-2 border-dashed border-edge bg-panel px-[15px] pt-[13px] pb-[15px] outline-2 outline-edge-dark',
+    ]}
+  >
+    <span class="flex items-center gap-3">
+      <RoleIcon role={role} size={48} />
+      <span class="block min-w-0">
+        <b class="block text-lg leading-[1.3] font-black transition-colors group-hover:text-hover group-focus-visible:text-hover">{role.jp}</b>
+        <span class:list={['text-[13px] font-bold', faction.text]}>{factionName(role)}</span>
+        <span class="ml-2 font-redhat text-[13px] font-semibold text-mute">{role.en}</span>
+      </span>
+      {
+        roleTags.length > 0 && (
+          <span class="ml-auto flex gap-0.5 self-start">
+            {roleTags.map((t) => (
+              <img src={t.icon.src} alt={t.label} width="22" height="22" class="block" />
+            ))}
+          </span>
+        )
+      }
+    </span>
+    <span data-search-blurb class="mt-1.5 block text-[15px] font-black [&_mark]:text-inherit" style={`color: ${lighten(role.c)}`}>{role.bl}</span>
+    <span data-search-doc class="mt-1 block flex-auto text-sub [&_mark]:text-text">{doc}</span>
+    <span data-search-excerpt hidden class="mt-2 block border-t-2 border-line pt-2 text-sub [&_mark]:text-text"
+      ><b data-search-where class="mr-2 inline-block max-w-full rounded-md bg-line px-2 text-[13px] leading-[1.7] font-bold text-text"></b><span data-search-text></span></span
+    >
+    {
+      !linked && (
+        <span class="mt-2 block border-t-2 border-line pt-2 text-[13px] text-mute">
+          <PagelessNote role={role} />
+        </span>
+      )
+    }
+  </Card>
+</li>
