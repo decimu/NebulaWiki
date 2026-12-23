@@ -1,0 +1,407 @@
+# 役職を足す
+
+この章でできること: 本体に新しい役職が増えたときに、その役職のページを書き、ボタン画像を置いて、役職一覧、能力グループ、検索に出るところまで仕上げられます。
+
+説明には、架空のクルーメイト「サンプル」（ID は `crewmates/sample`）を使います。実際に足すときは、名前と ID を読み替えてください。
+
+## 始める前に
+
+- [準備して手元で開く](01-setup.md) の手順で、手元のサイトを開いておきます。
+- [本体の更新をデータに取り込む](03-sync-game.md) を済ませて、新しい役職が役職データ（`src/data/roles.json`）に入った状態にします。
+
+データが入っているかは、手元のサイトの役職一覧で確かめられます。新しい役職のタイルが並んでいれば、入っています。この時点ではページがまだ無いので、タイルを押すとページが見つからない（404）という表示になります。
+
+ツールを使わずに、役職データへ手で1件足すこともできます。やり方は、この章の「役職データに手で1件足す」にあります。
+
+## 全体の流れ
+
+| 手順 | 触るファイル（サンプルの場合） |
+| --- | --- |
+| 1. ID とフォルダを確かめる | なし |
+| 2. 似た役職のページを複製する | `src/pages/roles/crewmate/sample.astro`（新しく作る） |
+| 3. 紹介文を書く | 同上 |
+| 4. 能力の解説を書く | 同上 |
+| 5. ボタン画像を置いて、ボタンの説明を書く | 同上と `src/assets/buttons/sampleKillButton.png`（新しく置く） |
+| 6. Tips を書く | 同上 |
+| 7. 関連する役職を書く | 同上と、相手の役職のページ |
+| 8. 能力グループに入れる | `src/data/meta.ts` |
+| 9. NEW の目印を付ける | `src/data/meta.ts` |
+| 10. 検索の読みを足す（名前に漢字があるときだけ） | `src/data/search.ts` |
+| 11. 確かめる | なし |
+
+部品ごとのくわしい書き方は [役職ページの部品](parts.md) に、本文の書き方は [役職ページの文面を直す](02-edit-page.md) にあります。
+
+## 1. ID とフォルダを確かめる
+
+1. `src/data/roles.json` を開き、新しい役職の日本語の名前で検索します。
+2. 見つかった項目の `"id"` を控えます。サンプルなら `crewmates/sample` です。
+3. ID の前半から、ページを置くフォルダを決めます。
+
+| ID の前半 | ページを置くフォルダ |
+| --- | --- |
+| `crewmates` | `src/pages/roles/crewmate/` |
+| `impostors` | `src/pages/roles/impostor/` |
+| `neutral` | `src/pages/roles/neutral/` |
+| `modifiers` | `src/pages/roles/modifier/` |
+| `ghostRoles` | `src/pages/roles/ghost/` |
+
+## 2. 似た役職のページを複製する
+
+1. 同じフォルダから、形の近い役職のページを1つ選びます。ボタンのある役職なら `crewmate/sheriff.astro`、ボタンの無い役職なら `crewmate/bait.astro`、モディファイアなら `modifier/bloody.astro`、幽霊役職なら `ghost/clog.astro` が短くて見やすい例です。
+2. 選んだファイルを同じフォルダに複製し、名前を「ID の後半 + `.astro`」に変えます。サンプルなら `src/pages/roles/crewmate/sample.astro` です。大文字と小文字も ID とそろえます（ID が `crewmates/niceGuesser` なら `niceGuesser.astro`）。
+3. 複製したファイルを開き、`<RoleLayout` のすぐ次の行にある `id` を、新しい役職の ID に書き換えます。
+
+   ```astro
+   <RoleLayout
+     id="crewmates/sample"
+   ```
+
+4. ブラウザで、手元のサイトの `/NebulaWiki/roles/crewmate/sample/` を開きます。新しい役職の名前、アイコン、キャッチコピー、勝利条件が出ていれば成功です。本文はまだ複製元のままです。
+
+名前から勝利条件までと、ページの下のほうの設定項目は、役職データから自動で出ています。ページのファイルには書きません。
+
+## 3. 紹介文を書く
+
+1. `<Fragment slot="intro">` の中の文を書き換えます。
+
+   ```astro
+   <Fragment slot="intro">
+     <p>手順の確認に使う、架空のクルーメイトです。<br />2行目からは、どんな役職かを自分の言葉で紹介します。</p>
+   </Fragment>
+   ```
+
+2. 保存して、キャッチコピーの下に2行で出ていれば成功です。
+
+1行目は、役職データの概要（`roles.json` の `doc`）をもとに、何ができる役職かを1文で書きます。`<br />` で改行して、2行目（多くても3行目まで）にどんな役職かの紹介を書きます。
+
+## 4. 能力の解説を書く
+
+本文の材料は、本体の言語ファイルにあります。場所は `NebulaPluginNova/Resources/Addons/DefaultLanguage/Language/Japanese/Roles/` の下で、陣営ごとのフォルダ（`Crewmate`、`Impostor`、`Neutral`、`Modifier`、`Ghost`）に役職ごとの `.dat` があります。ナイスとイビルで共通の役職は `Complex` フォルダにあります。
+
+シェリフ（`Crewmate/Sheriff.dat`）を例に、言語ファイルとページの対応を示します。
+
+| 言語ファイルのキー | 中身の例 | ページで使う場所 |
+| --- | --- | --- |
+| `role.sheriff.ability.title` | `固有能力 "正義の執行"` | `<Ability name="正義の執行">` |
+| `role.sheriff.ability.kill` | `<title>キル</title>キルを試みます。…` | `<KeyItem name="キル">` と、その説明 |
+| `role.sheriff.tips` | `・誤射によって死亡した場合の死因は…` | `<Tips>` の段落 |
+| `options.role.sheriff.…` | 設定項目の名前と説明 | ページには書かない（03 で取り込み、自動で出る） |
+
+1. `<Ability>` の `name` を、言語ファイルの能力の名前に書き換えます。
+2. `<Ability>` の中に、能力の説明を `<p>` の段落で書きます。言語ファイルの文をそのまま写すのではなく、はじめて読む人にわかる文に書き直します。
+
+   ```astro
+   <Ability name="能力の名前">
+     <p>能力の説明を書きます。大事な言葉は<b class="font-black">太字</b>にできます。</p>
+     <p>ほかの役職は<RoleLink id="crewmates/sheriff" />のように書くと、リンクと説明カードが付きます。</p>
+   </Ability>
+   ```
+
+3. 保存して、「能力の解説」の下に、能力の名前と説明が出ていれば成功です。
+
+本体に能力の名前が無い役職では、`label` を付けて `<Ability name="キル" label="役職の特徴">` のように書きます。`label` の使い分けは [役職ページの部品](parts.md) の「Ability」にあります。
+
+## 5. ボタン画像を置いて、ボタンの説明を書く
+
+ボタンの無い役職では、この手順の代わりに、`<KeyList>` から `</KeyList>` までと、ファイルの先頭にある `KeyItem`、`KeyList`、ボタン画像の import の行を消します。
+
+1. 本体の `NebulaPluginNova/Resources/Buttons/` から、その役職のボタンの PNG をさがします。
+2. PNG を `src/assets/buttons/` にコピーし、名前の先頭の1文字を小文字にします（`SampleKillButton.png` なら `sampleKillButton.png`）。いま置いてある画像がこの形の名前でそろっています。
+3. ファイルの先頭にあるボタン画像の import の行を、置いた画像に書き換えます。ボタンが複数あるときは、行を増やします。
+
+   ```astro
+   import sampleKillButton from '@/assets/buttons/sampleKillButton.png';
+   ```
+
+4. `<KeyItem>` を書き換えます。`name` はゲーム内のボタンの名前（言語ファイルの `<title>` の部分）、`icon` は import で付けた名前です。
+
+   ```astro
+   <KeyList>
+     <KeyItem name="ボタンの名前" icon={sampleKillButton}>ボタンを押すと何が起きるかを書きます。</KeyItem>
+   </KeyList>
+   ```
+
+5. 保存して、ボタンの画像の右に、名前と説明が出ていれば成功です。
+
+## 6. Tips を書く
+
+1. `<Tips>` の中を書き換えます。1つの段落に1つのことを書きます。
+
+   ```astro
+   <Tips>
+     <p>立ち回りのこつを、1段落に1つずつ書きます。</p>
+   </Tips>
+   ```
+
+2. 保存して、「Tips」の枠の中に段落が出ていれば成功です。
+
+言語ファイルの `tips` にある仕様の補足と、その役職の立ち回りのこつを書きます。
+
+## 7. 関連する役職を書く
+
+1. `related` を書き換えます。見出し（`title`）と、役職の ID の並び（`ids`）の組を、2つか3つ書きます。
+
+   ```astro
+   related={[
+     { title: 'インポスター以外でキルできる役職', ids: ['crewmates/sheriff', 'neutral/jackal'] },
+   ]}
+   ```
+
+2. 保存して、ページの下の「関連する役職」に、見出しと役職のタイルが出ていれば成功です。
+3. 相手の役職のページ（上の例なら `crewmate/sheriff.astro` と `neutral/jackal.astro`）を開き、そちらの `related` の `ids` にも新しい役職の ID を足します。足さなくてもエラーにはなりませんが、相手のページから新しい役職へたどれません。
+
+## 8. 能力グループに入れる
+
+能力グループは、「遠隔キル」「死体を運ぶ」のように、できることで役職をまとめた一覧です。`src/data/meta.ts` の `groupData` に、1グループが1行で書いてあります。
+
+```ts
+['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis'],
+```
+
+1. 新しい役職が当てはまるグループの行をさがします。グループの名前が言うことを、実際にできる役職を入れます。設定をオンにしたときだけ使える能力も含めます。
+2. その行の3つ目（役職の並び）の最後に、半角の空白で区切って、ID の後半を全部小文字にしたものを足します。サンプルなら `sample`、`niceGuesser` なら `niceguesser` です。
+
+   ```ts
+   ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis sample'],
+   ```
+
+3. 保存して、新しい役職のページを開きます。勝利条件の上の「能力グループ」に、グループの名前のボタンが出ていれば成功です。
+4. そのボタンを押して、グループのページに新しい役職のタイルが出ていることを確かめます。
+
+   ![能力グループ「インポスター以外のキル」のページ](images/04-group.png)
+
+つづりを間違えても、大文字が混じっていても、エラーにはなりません。グループに入らないだけなので、必ず画面で確かめます。
+
+同じ名前の役職が2つの陣営にあって（ジェイラーなど）、片方だけを入れたいときは、`impostors/jailer` のように ID を全部小文字で書きます。
+
+当てはまるグループが無い役職は、どこにも入れなくてかまいません。
+
+## 9. NEW の目印を付ける
+
+新しく増えた役職には、タイルの左上と役職ページに NEW の目印を付けられます。
+
+1. `src/data/meta.ts` の `markData` に、1行足します。こちらは ID をそのまま（大文字と小文字もそのまま）書きます。
+
+   ```ts
+   const markData: Record<string, Mark['key']> = {
+     'crewmates/niceSlip': 'new',
+     …
+     'crewmates/sample': 'new',
+   };
+   ```
+
+2. 保存して、役職ページのタグの並びに「NEW」が出ていれば成功です。
+
+目印を外すときは、その行を消します。スナップショット版だけで使える役職には、`'new'` の代わりに `'snapshot'` と書きます。ID のつづりを間違えると、エラーにはならず、目印が出ないだけです。
+
+## 10. 検索の読みを足す（名前に漢字があるときだけ）
+
+カタカナの名前は、ひらがなで入力しても検索に出ます。この手順は要りません。
+
+名前に漢字がある役職（ろくろ首、妖狐など）は、読みを足しておくと、ひらがなで検索できます。
+
+1. `src/data/search.ts` の `yomi` に、ID と読みを1行足します。
+
+   ```ts
+   const yomi: Record<string, string[]> = {
+     'impostors/rokurokubi': ['ろくろくび'],
+     …
+   };
+   ```
+
+2. 保存して、手元のサイトの検索ボックスに読みを入れます。その役職が出れば成功です。
+
+## 11. 確かめる
+
+1. 新しい役職のページを上から下まで読み、複製元の文が残っていないことを確かめます。
+2. ブラウザの幅を狭めて、スマホの幅でも読めることを確かめます。
+3. 役職一覧を開き、新しい役職のタイルを押します。役職ページが開けば成功です。ページが見つからない（404）ときは、ファイルを置いたフォルダと名前が ID と合っていません。
+4. 検索ボックスに、役職の名前と、本文に書いたことばを入れます。どちらでも新しい役職が出れば成功です。
+5. ターミナルで、公開するときと同じ形にサイトを組み立てます。
+
+   ```
+   bun run build
+   ```
+
+   最後に次の2行が出れば成功です。数字は例です。`page(s) built` の数は、足す前より、足した役職の数だけ増えます。
+
+   ```
+   [build] 139 page(s) built in 10.16s
+   [build] Complete!
+   ```
+
+6. 途中に次の行が出ていないことを確かめます。出ているときは、その役職のページが無いか、ページの `id` が `<RoleLayout` のすぐ次に書かれていません。
+
+   ```
+   [search] 役職ページが見つからないため、本文をさがせません: crewmates/sample
+   ```
+
+7. `git status` を実行して、触ったファイルを確かめます。サンプルの例では、次の5つが出ます（出力の一部です）。
+
+   ```
+   modified:   src/data/meta.ts
+   modified:   src/data/roles.json
+   modified:   src/pages/roles/crewmate/sheriff.astro
+
+   Untracked files:
+           src/assets/buttons/sampleKillButton.png
+           src/pages/roles/crewmate/sample.astro
+   ```
+
+   03 のツールでデータを取り込んだときは、これに `src/data/` と `src/assets/` のデータのファイルが加わります。
+
+公開するまでの手順は、[確かめて公開する](05-publish.md) にあります。
+
+## 完成したページの例
+
+サンプルのページ（`src/pages/roles/crewmate/sample.astro`）の全文です。
+
+```astro
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+import sampleKillButton from '@/assets/buttons/sampleKillButton.png';
+---
+
+<RoleLayout
+  id="crewmates/sample"
+  related={[
+    { title: 'インポスター以外でキルできる役職', ids: ['crewmates/sheriff', 'neutral/jackal'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>手順の確認に使う、架空のクルーメイトです。<br />2行目からは、どんな役職かを自分の言葉で紹介します。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="能力の名前">
+      <p>能力の説明を書きます。大事な言葉は<b class="font-black">太字</b>にできます。</p>
+      <p>ほかの役職は<RoleLink id="crewmates/sheriff" />のように書くと、リンクと説明カードが付きます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="ボタンの名前" icon={sampleKillButton}>ボタンを押すと何が起きるかを書きます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>立ち回りのこつを、1段落に1つずつ書きます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
+```
+
+## 文章をそろえるための決まり
+
+いまある役職ページは、次の形でそろえてあります。新しいページも同じ形で書くと、サイト全体が読みやすくなります。
+
+- 文体はです・ますにします。文は最後まで書き、「早めに。」のような言いさしで終えません。
+- 紹介文は2行か3行にします。1行目は、何ができる役職かを1文で書きます。
+- 能力の名前とボタンの名前は、ゲーム内の表記のまま使います。
+- 設定で変わる内容は、設定項目の名前を「」で囲んで、「『隠れているプレイヤーをキル可能』がオンの部屋では」のように書きます。秒数や回数は数字で書かず、「『幽霊の出現時間』が過ぎると」のように設定項目の名前で指します。
+- 設定項目の一覧はページの下に自動で出るので、本文には書き写しません。
+- ほかの役職の名前は `<RoleLink>` で書きます。
+- 太字（`<b class="font-black">`）は、その能力でいちばん大事な言葉だけに使います。
+- 1つの段落はソースの1行で書きます。
+
+## 役職データに手で1件足す
+
+本体のソースが手元に無いときなどは、`src/data/roles.json` に手で1件足しても、ページを作れます。
+
+1. `src/data/roles.json` を開き、いちばん最後の役職の項目（`{` から `}` まで）をコピーします。
+2. 最後の `}` のあとに `,` を付け、コピーした項目を貼り付けて、中身を書き換えます。
+
+   ```json
+    {
+     "id": "crewmates/sample",
+     "f": "crew",
+     "jp": "サンプル",
+     "en": "Sample",
+     "bl": "手順を確かめるための役職",
+     "doc": "手順の確認に使う、架空のクルーメイトです。",
+     "win": "",
+     "c": "#7FD1AE",
+     "ix": 0,
+     "iy": 0,
+     "tags": [
+      "beginner"
+     ]
+    }
+   ```
+
+3. 保存して、手元のサイトの役職一覧を開きます。新しい役職のタイルが、その陣営の枠の中にあいうえお順で並んでいれば成功です。
+
+項目は11個とも書きます。空にしたいものは、`""` や `[]` と書きます。
+
+| 項目 | 中身 | 書かなかったとき |
+| --- | --- | --- |
+| `id` | `ID の前半/名前`。名前は本体の内部名（言語ファイルの `role.<名前>.name` の `<名前>`） | |
+| `f` | 陣営。`crew`、`imp`、`neu`、`mod`、`ghost` のどれか。`id` の前半と同じ陣営にする | 役職一覧から消え、役職ページがエラーになる |
+| `jp` | 日本語の名前 | すべてのページがエラーになる |
+| `en` | 英語の名前 | 検索がエラーになる |
+| `bl` | キャッチコピー | エラーにはならないが、キャッチコピーが出ない |
+| `doc` | 概要。説明カードと検索結果に出る | 一覧と役職ページがエラーになる |
+| `win` | 勝利条件。陣営共通のときは `""` | 検索がエラーになる |
+| `c` | 役職の色（`#RRGGBB`） | 一覧と役職ページがエラーになる |
+| `ix`、`iy` | アイコンの位置 | エラーにはならないが、アイコンが正しく出ない |
+| `tags` | ゲーム内のタグ。`beginner`、`funny`、`difficult`、`chaotic` から当てはまるものを並べる。無ければ `[]` | 一覧と役職ページがエラーになる |
+
+`win` が `""` のとき、クルーメイトとインポスターのページには陣営共通の勝利条件が出ます。第三陣営、モディファイア、幽霊役職のページには、勝利条件の枠が出ません。
+
+アイコンの絵は、03 のツールが本体から取り出して、位置（`ix`、`iy`）を書き込みます。手で足しただけの役職には、その役職の絵がありません。`ix` と `iy` を `0` にしておくと、仮にエージェントの絵が出ます。
+
+## 能力グループを新しく作る
+
+当てはまるグループが無く、同じことができる役職がいくつかあるときは、グループを足せます。
+
+1. `src/data/meta.ts` の `groupData` で、近い分類（`label: 'キル'` などのまとまり）の `groups` に、1行足します。1つ目は URL に使う英小文字とハイフンの名前、2つ目は画面に出る名前、3つ目は役職の並びです。
+
+   ```ts
+   ['delayed-kill', '遅延キル', 'creeping thurifer whammy stirrer'],
+   ['sample-group', '手順の確認', 'sample sheriff'],
+   ```
+
+2. 保存して、手元のサイトの `/NebulaWiki/roles/groups/sample-group/` を開きます。足した役職のタイルが並んでいれば成功です。
+
+グループのページ、トップページのグループの一覧、各役職ページの「能力グループ」のボタンは、この1行から自動でできます。
+
+## 役職を消す
+
+本体から役職が無くなったときの片づけ方は、[本体の更新をデータに取り込む](03-sync-game.md) の「役職が消えたとき」にあります。
+
+ほかのページがその役職を指している場所は、消す前に次のコマンドでまとめてさがせます。ベイト（`crewmates/bait`）の例です。
+
+```
+git grep -n "crewmates/bait" -- src tools
+```
+
+見つかった行のうち、ほかの役職ページの `related` と `<RoleLink>` にある ID を消しておくと、`bun run build` が `unknown role` で止まりません。
+
+## うまくいかないとき
+
+ブラウザが「An error occurred.」という画面になったときと、`bun run build` が `[ERROR]` で止まったときは、エラーの文を次の表でさがします。ブラウザのエラー画面は、直して保存し、ページを読み込み直すと元に戻ります。
+
+| エラーの文 | 原因 | 直し方 |
+| --- | --- | --- |
+| `unknown role: crewmates/sample` | ページの `id`、`related`、`<RoleLink>` に書いた ID が役職データに無い | ID のつづりを `roles.json` と見比べる。前半は `crewmates` のように ID の形（フォルダの名前 `crewmate` ではない）。データがまだ無いなら 03 に戻る |
+| `Cannot find module '@/assets/buttons/sampleKillButton.png' imported from '…/sample.astro'`（ビルドでは `Rolldown failed to resolve import "@/assets/buttons/…"`） | import に書いた画像が `src/assets/buttons/` に無い | 画像を置く。名前のつづりと大文字小文字を import の行とそろえる |
+| `RoleLink is not defined`（`KeyItem` など、ほかの部品の名前でも同じ） | 使っている部品の import の行が、ファイルの先頭に無い | 複製元のページから、その部品の import の行を写す |
+| `Image's and getImage's src parameter must be an imported image or a URL, it cannot be a string filepath.` | `icon="sampleKillButton.png"` のように、画像の名前を文字で渡した | `icon={sampleKillButton}` のように、import で付けた名前を `{ }` で渡す |
+| `Expected corresponding JSX closing tag for 'Ability'.`（`'p'` など、ほかのタグでも同じ） | 閉じタグ（`</Ability>`）が無い | エラーに出る行番号の少し上で、閉じ忘れをさがす |
+| `Cannot read properties of undefined (reading 'map')`（`'replaceAll'`、`'slice'`、`'key'`、`'split'`、`'localeCompare'` でも同じ） | `roles.json` に手で足した項目に、書いていないものがある | 「役職データに手で1件足す」の表を見て、11個とも書く |
+| `Unexpected token ']', … is not valid JSON` | `roles.json` の書式が崩れている。最後の項目のあとに `,` が残っていることが多い | 項目と項目のあいだにだけ `,` を置く |
+
+エラーは出ないのに、表示がおかしいときは次を確かめます。
+
+| 起きていること | 原因 | 直し方 |
+| --- | --- | --- |
+| 役職一覧のタイルを押すと、ページが見つからない（404） | ページのファイルのフォルダか名前が、ID と合っていない（`crewmates/` に置いた、`Sample.astro` と大文字にした、など） | 手順1の表のフォルダに、ID の後半と同じ名前（大文字と小文字も同じ）で置く |
+| 本文に書いたことばで検索しても出ない | ページの `id` が `<RoleLayout` のすぐ次に書かれていない | `id` を `<RoleLayout` のすぐ次の行に移す |
+| 能力グループに出ない | `meta.ts` に書いた名前のつづりが違う、大文字が混じっている | ID の後半を全部小文字にして書く |
+| NEW の目印が出ない | `markData` に書いた ID のつづりが違う | ID を `roles.json` からコピーする |
+| アイコンがエージェントの絵になっている | アイコンの位置（`ix`、`iy`）がまだ入っていない（`-1` のまま） | 03 の手順で `tools/role-icons.py` を流す |
+| 「設定項目」が出ない | その役職の設定項目のデータが無い | 03 の「設定項目を足す・直す」の手順で足す |

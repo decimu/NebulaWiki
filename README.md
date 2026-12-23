@@ -1,43 +1,83 @@
-# Astro Starter Kit: Minimal
+# Nebula on the Ship 公式Wiki
 
-```sh
-bun create astro@latest -- --template minimal
+Among Us に役職や新機能を追加する Mod「Nebula on the Ship」（NoS）の公式 Wiki のソースです。[Astro](https://astro.build/) で組み立てた静的サイトで、GitHub Pages で公開しています。
+
+公開先: <https://dolly1016.github.io/NebulaWiki/>
+
+役職の名前、説明、設定項目は本体（Nebula on the Ship のソース）から取り込んだデータで、能力の解説は役職ページに直接書いた文章です。
+
+## 手元で開く
+
+Git と [Bun](https://bun.com/) が入っていれば、次のコマンドで手元のサイトが開きます。Node.js は入れなくても動きます。
+
+```powershell
+git clone https://github.com/Dolly1016/NebulaWiki.git
+cd NebulaWiki
+bun install
+bun dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`Local    http://127.0.0.1/NebulaWiki/` と表示されたら、その URL をブラウザで開きます。止めるときは Ctrl + C です。
 
-## 🚀 Project Structure
+くわしい手順と、うまくいかないときの直し方は [準備して手元で開く](docs/01-setup.md) にあります。
 
-Inside of your Astro project, you'll see the following folders and files:
+## よく使うコマンド
+
+どれもリポジトリの一番上のフォルダで実行します。
+
+| コマンド | すること |
+| --- | --- |
+| `bun install` | 必要なパッケージを入れます。最初の1回と、`git pull` のあとに実行します |
+| `bun dev` | 手元のサーバーを起動します。ファイルを保存すると、開いているページにすぐ反映されます |
+| `bun run build` | 公開用のファイルを `dist/` に作ります。公開前の確認に使います |
+| `bun run preview` | `dist/` の中身を手元で開きます |
+
+ビルドは `bun build` ではなく `bun run build` です。`bun build` は Bun 自身の別のコマンドです。
+
+## 更新のしかた
+
+| やりたいこと | 読む章 |
+| --- | --- |
+| はじめて触るので、手元でサイトを開きたい | [準備して手元で開く](docs/01-setup.md) |
+| 役職ページの文章を直したい | [役職ページの文面を直す](docs/02-edit-page.md) |
+| 本体が更新されたので、役職の名前や設定項目を合わせたい | [本体の更新をデータに取り込む](docs/03-sync-game.md) |
+| 新しい役職のページを作りたい | [役職を足す](docs/04-add-role.md) |
+| 直した内容を公開したい | [確かめて公開する](docs/05-publish.md) |
+| 役職ページで使える部品を調べたい | [役職ページの部品](docs/parts.md) |
+
+## フォルダの地図
 
 ```text
-/
-├── public/
+NebulaWiki/
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── pages/              ページ。ファイルの場所がそのまま URL になります
+│   │   ├── index.astro         トップページ
+│   │   ├── roles/index.astro   役職一覧
+│   │   ├── roles/crewmate/     役職ページ(クルーメイト)。1役職が1ファイルです
+│   │   ├── roles/impostor/     役職ページ(インポスター)
+│   │   ├── roles/neutral/      役職ページ(第三陣営)
+│   │   ├── roles/modifier/     役職ページ(モディファイア)
+│   │   ├── roles/ghost/        役職ページ(幽霊役職)
+│   │   ├── roles/groups/       能力グループのページ(1つのファイルから全グループを作ります)
+│   │   ├── search/             検索ページ
+│   │   └── assignable.html.ts  以前のサイトの URL を新しいページへ送る転送
+│   ├── layouts/            ページの共通の枠(ヘッダーとフッター、役職ページの骨組み)
+│   ├── components/         ページの部品
+│   ├── data/               役職データ(roles.json)、設定項目(options.json)、陣営と能力グループ(meta.ts)
+│   ├── assets/             画像(役職アイコン、ボタン、陣営の紋章、タグ)
+│   ├── scripts/            ブラウザで動くスクリプト(検索、説明カードなど)
+│   └── styles/             色と共通のスタイル(global.css)
+├── public/                 そのまま公開されるファイル(favicon、SNS 用の画像)
+├── tools/                  本体のソースから役職データとアイコンを作り直す Python スクリプト
+├── legacy/                 以前のサイトのファイル。設定項目の説明の元として tools が読みます
+├── docs/                   このマニュアル
+├── .github/workflows/      公開の自動化(deploy.yml)
+├── astro.config.mjs        サイトの設定(公開先の URL、フォント、手元のサーバーのポート)
+└── package.json、bun.lock  使うパッケージとその版
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+`node_modules/`、`dist/`、`.astro/` はコマンドが作るフォルダです。Git には入らず、消しても `bun install` と `bun run build` で作り直せます。
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 公開のしくみ
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`main` ブランチに入った変更は、GitHub Actions が自動でビルドして GitHub Pages に公開します。push から公開までは1分ほどです。手順と設定は [確かめて公開する](docs/05-publish.md) にあります。
