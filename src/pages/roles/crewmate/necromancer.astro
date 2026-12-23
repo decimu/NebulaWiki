@@ -1,48 +1,48 @@
 ---
 import RoleLayout from '@/layouts/role.astro';
 import Ability from '@/components/ability.astro';
-import Hint from '@/components/hint.astro';
-import HintItem from '@/components/hint-item.astro';
 import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
 import Media from '@/components/media.astro';
 import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import dragAndDropButton from '@/assets/buttons/dragAndDropButton.png';
+import reviveButton from '@/assets/buttons/reviveButton.png';
 ---
 
 <RoleLayout
   id="crewmates/necromancer"
   shotNote="[スクショ] ネクロマンサーが死体を運んでいるゲーム画面"
   related={[
-    { title: '死体を運べる役職', ids: ['impostors/reaper', 'neutral/jester'] },
+    { title: '死体を運べる役職', ids: ['impostors/reaper', 'neutral/jester', 'ghostRoles/poltergeist'] },
     { title: '復活に関係する役職', ids: ['crewmates/busker'] },
   ]}
 >
   <Fragment slot="intro">
-    <p>死体を運んで復活させられるクルーメイトです。<br />死んだらおしまいの Among Us で、常識を覆す異端児的役職！<br />死体を運ぶところを見られると後々面倒かも？</p>
+    <p>死体を運んで復活させられるクルーメイトです。<br />死んだらおしまい、とは限らない。死体を復活部屋へ運び、死者を船内に呼び戻します。<br />ただし、死体を運ぶところを見られると、疑われることもあります。</p>
   </Fragment>
 
   <Section id="ability" title="能力の解説">
     <Ability name="禁忌の降霊術">
-      <p>
-        死体を<Hint id="hint-room" title="復活部屋の決まり方">
-          <Fragment slot="term">希望する場所</Fragment>
-          <HintItem term="候補になる部屋">ホストが設定した最小距離以上、最大距離以内にある部屋。その中からランダムに1つ選ばれます。最大距離以内に部屋がひとつもないときは、最小距離より外でいちばん近い部屋になります。</HintItem>
-          <HintItem term="選ばれない部屋">エアシップの Ventilation と、ザ・ファングルの派生マップで使わない部屋。</HintItem>
-        </Hint>に運ぶと<b class="font-black">復活</b>の儀式を行えます。自分のすぐ近く（設定によっては周辺）に死体があると、画面が紫がかります。
-      </p>
+      <p>死体を掴んで復活部屋まで運ぶと、<b class="font-black">復活</b>の儀式を行えます。儀式を終えると、死んだプレイヤーがその場に蘇ります。復活に回数の制限はなく、クールダウンが明けるたびに行えます。</p>
+      <p>復活部屋は死体ごとに異なります。その死体をはじめて掴んだときに、掴んだ場所から「復活部屋までの最小距離」以上、「復活部屋までの最大距離」以内にある部屋の中からランダムに1つ選ばれます。その範囲に部屋がひとつもないときは、最小距離より外でいちばん近い部屋になります。</p>
+      <p>自分の近くに死体があると、画面が紫がかります。どこまで近づくと紫がかるかは「死体探知可能範囲」で決まります。</p>
     </Ability>
 
     <Media note="[動画] 死体を運んで復活させるまで（字幕つき）" class="mt-6" />
 
     <KeyList>
-      <KeyItem name="掴む／離す">死体を掴んで運べます。矢印が示す復活部屋に死体を連れていくと復活させられます。復活部屋は死体ごとに異なります。</KeyItem>
-      <KeyItem name="復活">復活部屋の中で死体を掴んでいると、復活の儀式ができます。儀式を終えると、死んだプレイヤーがその場に蘇ります。</KeyItem>
+      <KeyItem name="掴む/離す" icon={dragAndDropButton}>死体を掴んで運びます。もう一度押すと、死体を離します。掴んでいるあいだは画面に「（部屋の名前）に連れて行って...」と表示され、復活部屋に着くまで矢印がその方向を指します。</KeyItem>
+      <KeyItem name="復活" icon={reviveButton}>復活部屋の中で死体を掴んでいるときに使えます。復活の儀式を始め、「復活所要時間」が過ぎると死んだプレイヤーがその場に蘇ります。途中で復活部屋を出たり死体を離したりすると、儀式は中断されます。</KeyItem>
     </KeyList>
 
     <Tips>
-      <p><RoleLink id="impostors/reaper" />・<RoleLink id="neutral/jester" />も死体を運べます。複数の「運べる役職」を一緒に入れると、推理の幅が広がります。</p>
+      <p>復活させる相手の陣営は問いません。インポスターや第三陣営のプレイヤーも、死体を復活部屋まで運べば復活します。誰の死体なのかを確かめてから運びましょう。</p>
+      <p>一度決まった復活部屋は、死体を離しても変わりません。途中で手を離しても、掴みなおして同じ部屋まで運べば復活させられます。</p>
+      <p>画面が紫がかったら、近くに死体があります。掴んでいる死体には反応しないので、運んでいる途中で紫がかったときは、別の死体が近くにあります。</p>
+      <p>死体を運ぶ姿はほかのプレイヤーにも見えます。<RoleLink id="impostors/reaper" />や<RoleLink id="neutral/jester" />も死体を運べるので、運んでいるだけではネクロマンサーだと証明できません。</p>
+      <p>エアシップの Ventilation と、ザ・ファングルの派生マップで使わない部屋は、復活部屋に選ばれません。</p>
     </Tips>
   </Section>
 </RoleLayout>
