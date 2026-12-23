@@ -72,14 +72,13 @@ export const marks = [
 
 export type Mark = (typeof marks)[number];
 
-// 役職 ID ごとの目印。本家の allAssignables.dat の <bdg n> / <bdg s> に合わせる
+// 役職 ID ごとの目印。本家の allAssignables.dat の <bdg n> / <bdg s> が元。
+// ネメシスとスーパースターは正式版（v3.8.6）に入っているので、Snapshot を外している
 const markData: Record<string, Mark['key']> = {
   'crewmates/niceSlip': 'new',
   'impostors/evilSlip': 'new',
   'neutral/havoc': 'new',
   'modifiers/twin': 'new',
-  'neutral/nemesis': 'snapshot',
-  'neutral/superstar': 'snapshot',
 };
 
 export const markOf = (role: { id: string }) => marks.find((m) => m.key === markData[role.id]);
