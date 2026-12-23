@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 
 // ゲーム内ボタンひとつ分の説明。
-// name はゲーム内のボタン名（枠つきで表示）。ボタン名を確認できていないときは action に「何をするボタンか」を書く
+// name はゲーム内のボタン名（太字の小見出し。押せないので枠で囲まない）。ボタン名を確認できていないときは action に「何をするボタンか」を書く
+// 名前と説明のあいだは細い線で分ける
 // icon を渡すとボタンの画像が付く。広い画面では画像（120px）の右に名前と説明を並べ、
 // 狭い画面では画像（96px）と名前を横に並べて、説明をその下に置く
 interface Props {
@@ -17,8 +18,8 @@ const { name, action, icon } = Astro.props;
 <div class:list={[icon && 'grid grid-cols-[auto_1fr] grid-rows-[auto_1fr] items-start gap-x-5 @max-[520px]:grid-rows-none @max-[520px]:items-center @max-[520px]:gap-x-3']}>
   {icon && <Image src={icon} alt="" width={120} height={120} class="row-span-2 block size-30 @max-[520px]:row-span-1 @max-[520px]:size-24" />}
   <dt class:list={[icon && 'pt-1 @max-[520px]:pt-0']}>
-    {name && <span class="key">{name}</span>}
+    {name && <span class="title-panel">{name}</span>}
     {action && <span class="font-black">{action}</span>}
   </dt>
-  <dd class:list={['mt-2', icon && '@max-[520px]:col-span-2']}><slot /></dd>
+  <dd class:list={['mt-2 border-t-2 border-line pt-2', icon && '@max-[520px]:col-span-2']}><slot /></dd>
 </div>
