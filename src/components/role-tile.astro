@@ -15,7 +15,8 @@ const roleTags = detail ? role.tags.map(tagByKey).filter((t) => t !== undefined)
 const mark = markOf(role);
 const cardId = `card-${role.id.replace('/', '-')}`;
 
-// ページを持たない役職はリンクにせず、点線の枠で見分ける。説明カードはタッチ端末でも出す
+// ページを持たない役職はリンクにせず、点線の枠で見分ける。説明カードはタッチ端末でも出し、カードの中のリンクを押せるように、カードにカーソルやフォーカスがある間も出したままにする。
+// ページを持つ役職のカードは、一覧で上の段のタイルを選ぶ邪魔にならないように、カーソルを受け取らない
 const linked = hasPage(role);
 const Tile = linked ? 'a' : 'span';
 
@@ -59,8 +60,8 @@ const longest = Math.max(...parts.map((p) => p.length));
     role="tooltip"
     data-pop-card="above"
     class:list={[
-      'pointer-events-none invisible absolute bottom-full left-1/2 z-20 w-80 translate-x-[calc(-50%+var(--pop-shift,0px))] pb-2 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2 data-below:pb-0',
-      linked ? 'pointer-coarse:hidden group-focus-visible:visible group-focus-visible:opacity-100' : 'group-focus:visible group-focus:opacity-100',
+      'invisible absolute bottom-full left-1/2 z-20 w-80 translate-x-[calc(-50%+var(--pop-shift,0px))] pb-2 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2 data-below:pb-0',
+      linked ? 'pointer-events-none pointer-coarse:hidden group-focus-visible:visible group-focus-visible:opacity-100' : 'cursor-auto group-focus-within:visible group-focus-within:opacity-100',
     ]}
   >
     <RoleCard role={role} win={win} showTags={detail} showIcon={!linked} />

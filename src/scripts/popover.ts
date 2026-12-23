@@ -27,5 +27,12 @@ function onEnter(event: Event) {
   if (trigger) place(trigger);
 }
 
+// カードの中のリンクを押したら、フォーカスを外してカードを閉じる（同じページ内の場所へ飛んだあとに残さない）
+function onClick(event: Event) {
+  const link = event.target instanceof Element ? event.target.closest('[data-pop-card] a') : null;
+  if (link && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+}
+
 document.addEventListener('pointerover', onEnter);
 document.addEventListener('focusin', onEnter);
+document.addEventListener('click', onClick);
