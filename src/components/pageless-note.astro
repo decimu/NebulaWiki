@@ -1,0 +1,13 @@
+---
+import { pagelessHref, type Role } from '@/data/meta';
+
+// ページを持たない役職の注意書き。説明カードと検索結果で同じ文を出す
+interface Props {
+  role: Role;
+}
+
+const { role } = Astro.props;
+---
+
+設定では配役されない役職で、個別のページはありません。
+<a href={pagelessHref(role, Astro.url.pathname)} class="text-sub underline underline-offset-3 transition-colors hover:text-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-hover">特定の条件</a>を満たした時に{role.f === 'mod' ? '付きます' : '変化します'}。
