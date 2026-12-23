@@ -1,5 +1,5 @@
 ---
-import { factionName, factionOf, hasPage, lighten, markOf, tagByKey, type Role } from '@/data/meta';
+import { docOf, factionName, factionOf, hasPage, lighten, markOf, tagByKey, type Role } from '@/data/meta';
 import PagelessNote from '@/components/pageless-note.astro';
 import RoleIcon from '@/components/role-icon.astro';
 
@@ -34,7 +34,7 @@ const roleTags = [markOf(role), ...(showTags ? role.tags.map(tagByKey) : [])].fi
     )
   }
   {role.bl && <span class="mt-1.5 block text-[15px] font-black" style={`color: ${lighten(role.c)}`}>{role.bl}</span>}
-  <span class="mt-1 block text-sub">{role.doc}</span>
+  <span class="mt-1 block text-sub">{docOf(role)}</span>
   {
     roleTags.length > 0 && (
       <span class="mt-2 flex flex-wrap gap-x-3.5 gap-y-1">

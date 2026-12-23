@@ -23,6 +23,9 @@ export const roles: Role[] = [...roleData].sort((a, b) => a.jp.localeCompare(b.j
 export const pageless: Role[] = [...pagelessData].sort((a, b) => a.jp.localeCompare(b.jp, 'ja'));
 export const hasPage = (role: Role) => !role.parents;
 
+// 概要は1段落で出す。データの中の改行をそのまま出すと、文のあいだに空白が入る
+export const docOf = (role: Role) => role.doc.replaceAll('\n', '');
+
 export const factions = [
   {
     key: 'crew',
