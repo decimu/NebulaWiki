@@ -1,7 +1,7 @@
 ---
 import RoleCard from '@/components/role-card.astro';
 import RoleIcon from '@/components/role-icon.astro';
-import { markOf, roleHref, tagByKey, type Role } from '@/data/meta';
+import { markOf, nameParts, roleHref, tagByKey, type Role } from '@/data/meta';
 
 interface Props {
   role: Role;
@@ -14,6 +14,11 @@ const { role, detail = false, win = '' } = Astro.props;
 const roleTags = detail ? role.tags.map(tagByKey).filter((t) => t !== undefined) : [];
 const mark = markOf(role);
 const cardId = `card-${role.id.replace('/', '-')}`;
+
+// 名前は語の区切りで折り返す。字の大きさはいちばん長い語で決める（7文字の語だけ小さくして1行に収める）。
+// タイルが狭い画面では、6文字（7文字の語は7文字）が1行に入る大きさまで字を縮める
+const parts = nameParts(role.jp);
+const longest = Math.max(...parts.map((p) => p.length));
 ---
 
 <a
@@ -23,7 +28,11 @@ const cardId = `card-${role.id.replace('/', '-')}`;
   class="group relative flex flex-col items-center gap-1.5 rounded-lg border-3 border-transparent px-1 pt-2.5 pb-2 text-center leading-[1.35] font-bold text-text [line-break:strict] transition-colors hover:border-hover hover:text-hover focus-visible:border-hover focus-visible:outline-none @max-[520px]:px-0.5 @max-[520px]:pt-2 @max-[520px]:pb-1.5"
 >
   <RoleIcon role={role} size={64} />
-  <span class:list={['text-balance', role.jp.length >= 7 ? 'text-[12.5px]' : 'text-sm']}>{role.jp}</span>
+  <span class="@container block self-stretch">
+    <span class:list={['block', longest === 7 ? 'text-[length:min(12.5px,calc(100cqw/7.1))]' : 'text-[length:min(14px,calc(100cqw/6.1))]', parts.length > 1 ? 'wrap-anywhere [word-break:keep-all]' : 'text-balance']}
+      >{parts.map((p, i) => <>{i > 0 && <wbr />}{p}</>)}</span
+    >
+  </span>
 
   {mark && <img src={mark.icon.src} alt={mark.label} width="22" height="22" class="absolute top-1 left-1 block" />}
 

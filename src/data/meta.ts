@@ -45,6 +45,15 @@ export type Tag = (typeof tags)[number];
 
 export const tagByKey = (key: string) => tags.find((t) => t.key === key);
 
+// 役職名の先頭に来る言葉。タイルで名前が1行に収まらないとき、この直後で折り返す
+const nameLeads = ['ナイス', 'イビル', 'バウンティ', 'チェイン', 'ダイイング', 'タイ', 'ノイズ', 'スーパー', 'サイド', 'ジキルと', '追加'];
+
+// 役職名を語に分ける。先頭の言葉が無い名前と、1行に収まる6文字以下の名前は1語のまま返す
+export const nameParts = (jp: string) => {
+  const lead = jp.length > 6 ? nameLeads.find((w) => jp.startsWith(w)) : undefined;
+  return lead ? [lead, jp.slice(lead.length)] : [jp];
+};
+
 // 本家 Wiki の NEW / Snapshot のバッジ。ゲーム内タグとは別の目印
 export const marks = [
   { key: 'new', label: 'NEW', icon: markNew, desc: '最近追加された役職です。' },
