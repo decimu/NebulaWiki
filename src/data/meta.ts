@@ -134,6 +134,11 @@ const groupData = [
       ['swap-role', '役職を操作する', 'snatcher chainshifter amalgam damned jackal cupid'],
     ],
   },
+  {
+    // ほかのどのグループにも入らない、その役職だけの能力を持つ役職
+    label: 'その他',
+    groups: [['unique', '独自性', 'agent climber niceslip evilslip arsonist opportunist paparazzo plague disclosure extramission secret trilemma']],
+  },
 ];
 
 const shortId = (role: Role) => role.id.split('/')[1].toLowerCase();
