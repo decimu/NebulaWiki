@@ -7,32 +7,22 @@ interface Props {
   role: Role;
   win?: string;
   showTags?: boolean;
-  showIcon?: boolean;
 }
 
-const { role, win = '', showTags = false, showIcon = false } = Astro.props;
+const { role, win = '', showTags = false } = Astro.props;
 const faction = factionOf(role);
 const roleTags = [markOf(role), ...(showTags ? role.tags.map(tagByKey) : [])].filter((t) => t !== undefined);
 ---
 
 <span class="card block px-3.5 pt-3 pb-3.5 text-left text-sm leading-[1.7] font-medium text-text">
-  {
-    showIcon ? (
-      <span class="flex items-center gap-3">
-        <RoleIcon role={role} size={48} />
-        <span>
-          <b class="block text-lg leading-[1.3] font-black">{role.jp}</b>
-          <span class:list={['text-[13px] font-bold', faction.text]}>{factionName(role)}</span>
-          <span class="ml-2 font-redhat text-[13px] font-semibold text-mute">{role.en}</span>
-        </span>
-      </span>
-    ) : (
-      <b class="block text-[17px] leading-[1.4] font-black">
-        {role.jp}
-        <span class="ml-2 font-redhat text-[13px] font-semibold text-mute">{role.en}</span>
-      </b>
-    )
-  }
+  <span class="flex items-center gap-3">
+    <RoleIcon role={role} size={48} />
+    <span>
+      <b class="block text-lg leading-[1.3] font-black">{role.jp}</b>
+      <span class:list={['text-[13px] font-bold', faction.text]}>{factionName(role)}</span>
+      <span class="ml-2 font-redhat text-[13px] font-semibold text-mute">{role.en}</span>
+    </span>
+  </span>
   {role.bl && <span class="mt-1.5 block text-[15px] font-black" style={`color: ${lighten(role.c)}`}>{role.bl}</span>}
   <span class="mt-1 block text-sub">{docOf(role)}</span>
   {

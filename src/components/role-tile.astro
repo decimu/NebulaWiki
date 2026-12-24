@@ -64,6 +64,6 @@ const longest = Math.max(...parts.map((p) => p.length));
       linked ? 'pointer-events-none pointer-coarse:hidden group-focus-visible:visible group-focus-visible:opacity-100' : 'cursor-auto group-focus-within:visible group-focus-within:opacity-100',
     ]}
   >
-    <RoleCard role={role} win={win} showTags={detail} showIcon={!linked} />
+    <RoleCard role={role} win={win} showTags={detail} />
   </span>
 </Tile>
