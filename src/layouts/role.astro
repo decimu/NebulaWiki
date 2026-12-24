@@ -9,7 +9,7 @@ import RoleTile from '@/components/role-tile.astro';
 import Section from '@/components/section.astro';
 import YouTube from '@/components/youtube.astro';
 import optionData from '@/data/options.json';
-import { docOf, factionHref, factionName, factionOf, groupHref, groupsOf, lighten, markOf, roleById, tagByKey } from '@/data/meta';
+import { docOf, factionHref, factionName, factionOf, groupHref, groupsOf, lighten, markOf, roleById, sharesName, tagByKey } from '@/data/meta';
 
 interface Props {
   id: string;
@@ -30,6 +30,11 @@ const roleGroups = groupsOf(role);
 const options = (optionData as Record<string, { name: string; desc: string }[]>)[id] ?? [];
 const hasShot = Boolean(shot) || (Boolean(shotNote) && import.meta.env.DEV);
 
+// ブラウザのタブ、検索結果、共有したときに出る題と説明。同じ名前の役職がほかの陣営にもあるときは、陣営を添える
+const twin = sharesName(role);
+const title = twin ? `${role.jp}（${faction.label}）` : role.jp;
+const description = `${role.jp}（${twin ? `${role.en}、${faction.label}` : role.en}）：${docOf(role)}`;
+
 const wins =
   role.win ? [{ text: role.win, note: '' }]
   : faction.key === 'crew' ? [
@@ -40,7 +45,7 @@ const wins =
   : [];
 ---
 
-<Layout title={role.jp} description={`${role.jp}（${role.en}）：${docOf(role)}`}>
+<Layout title={title} description={description}>
   <main class="@container mx-auto max-w-280 px-5 pt-7 pb-20">
     <Media image={shot} alt={`${role.jp}のゲーム画面`} note={shotNote} class="mx-auto max-h-110 max-w-240" />
 

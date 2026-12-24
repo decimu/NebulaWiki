@@ -254,6 +254,8 @@ def scan():
             body_at = region.find('{', close_of(region, start))
             body = region[body_at:close_of(region, body_at)] if region[close_of(region, start):].lstrip().startswith('{') else ''
             evil_param = cm.group(1).strip().startswith('bool isEvil')
+            # ヘルプの文書を引くときの名前。役職と同じ名前のモディファイア (ジェイラー) などが、別の名前を付けている
+            internal = re.search(r'InternalName\s*=>\s*"([^"]+)"', region)
             for inst in insts:
                 is_evil = inst.strip() == 'true' if evil_param else None
 
@@ -274,6 +276,7 @@ def scan():
                     'hidden': bool(re.search(r'ShowOnHelpScreen\s*=>\s*false', region)),
                     'hasWin': bool(re.search(r'HasWinCondition\s*=>\s*true', region)),
                     'tags': re.findall(r'ConfigurationTags\.Tag(\w+)', body),
+                    'internal': internal.group(1) if internal else None,
                     'reps': replacements(region),
                 })
     return found
@@ -289,10 +292,14 @@ def build(s):
     # モディファイアはヘルプで generalBlurb を出す (blurb はゲーム中の、相方の名前入りの文)
     bl = JA.get(f'role.{n}.generalBlurb') if s['f'] == 'mod' else None
     bl = bl or JA.get(f'role.{n}.blurb', '')
+    # 役職と同じ名前のモディファイア (ジェイラー) は、言語ファイルにモディファイア用の説明が内部名で入っている。
+    # ゲームのヘルプは役職の説明をそのまま出すが、Wiki では2つを見分けられるように内部名の説明を使う
+    doc = JA.get(f'role.{s["internal"]}.doc') if s['internal'] else None
+    doc = doc or JA.get(f'role.{n}.doc', '')
     r = {
         'f': s['f'], 'jp': jp, 'en': en,
         'bl': plain(fill(bl, s['reps'])),
-        'doc': plain(fill(JA.get(f'role.{n}.doc', ''), s['reps'])),
+        'doc': plain(fill(doc, s['reps'])),
         'c': '#%02X%02X%02X' % color_of(s['color'], s['src']),
         'tags': [TAGS[t] for t in s['tags'] if t in TAGS],
     }
