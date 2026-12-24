@@ -10,9 +10,16 @@ function place(trigger: Element) {
 
   let rect = card.getBoundingClientRect();
   const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+  // 上に出すカードがヘッダーに近すぎるときは下に出す。下も画面からはみ出すときは、隠れる量が少ない側に出す
   if (card.dataset.popCard === 'above' && rect.top < headerBottom + MARGIN) {
+    const hiddenAbove = headerBottom - rect.top;
     card.setAttribute('data-below', '');
     rect = card.getBoundingClientRect();
+    const hiddenBelow = rect.bottom - document.documentElement.clientHeight;
+    if (hiddenBelow > 0 && hiddenAbove < hiddenBelow) {
+      card.removeAttribute('data-below');
+      rect = card.getBoundingClientRect();
+    }
   }
 
   const viewportWidth = document.documentElement.clientWidth;
