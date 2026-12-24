@@ -187,6 +187,9 @@ export const roleHref = (role: Role) => `${base}roles/${roleSlug(role)}/`;
 export const factionHref = (key: string) => `${base}roles/#f-${key}`;
 export const groupHref = (key: string) => `${base}roles/groups/${key}/`;
 
+// 同じ名前の役職がほかの陣営にもあるか（ジェイラー）。ページの題と説明に陣営を添えて、検索結果や共有したときに見分けられるようにする
+export const sharesName = (role: Role) => roles.some((r) => r.id !== role.id && r.jp === role.jp);
+
 // ページを持たない役職の説明がある場所。親の役職ページの該当する段落に、役職の名前の id を付けておく。
 // 親の役職ページの中では同じページ内のアンカーだけにし、ほかのページからは最初の親のページへ飛ばす
 export const pagelessAnchor = (role: Role) => role.id.split('/')[1];
