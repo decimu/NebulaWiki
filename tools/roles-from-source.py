@@ -2,15 +2,18 @@
 #   python tools/roles-from-source.py <NebulaPluginNova のパス>
 # 陣営・名前・一言・説明・勝利条件・色・タグを、ゲームの C# と言語ファイルから取る。
 # ix / iy (アイコンの位置) は触らないので、役職が増えたら role-icons.py も流すこと。
+# 読んだソースの版（コミット）は src/data/game-source.json に書き残す。
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 NOVA = Path(sys.argv[1])
 ROOT = Path(__file__).resolve().parent.parent
 ROLES_JSON = ROOT / 'src/data/roles.json'
+SOURCE_JSON = ROOT / 'src/data/game-source.json'
 
 # Wiki の ID とゲーム内の名前が違うもの
 ALIAS = {'immoralist': 'spectreImmoralist'}
@@ -308,6 +311,28 @@ def build(s):
     return r
 
 
+def git(*args):
+    return subprocess.run(['git', '-C', str(NOVA), *args], capture_output=True, text=True, encoding='utf-8').stdout.strip()
+
+
+def record_source():
+    # 役職データをどの版のソースから作ったかを書き残す。zip で落としたソースなど、git で版がわからないときは何もしない
+    commit = git('log', '-1', '--format=%H')
+    if not commit:
+        print('ソースの版がわからないので、game-source.json は書き換えません')
+        return
+    source = {
+        'repo': re.sub(r'^https://github\.com/|\.git$', '', git('remote', 'get-url', 'origin')),
+        'commit': commit,
+        'subject': git('log', '-1', '--format=%s'),
+        'date': git('log', '-1', '--format=%cs'),
+    }
+    old = json.loads(SOURCE_JSON.read_text(encoding='utf-8')) if SOURCE_JSON.exists() else {}
+    if old != source:
+        print(f'ソースの版: {old.get("commit", "なし")[:7]} -> {commit[:7]} {source["subject"]}')
+        SOURCE_JSON.write_text(json.dumps(source, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+
+
 def main():
     roles = json.loads(ROLES_JSON.read_text(encoding='utf-8'))
     found = {(s['name'], s['f']): s for s in scan() if not s['hidden'] and (s['name'], s['f']) not in EXCLUDE}
@@ -335,6 +360,7 @@ def main():
         print('追加:', role['id'], role['jp'], s['file'])
         roles.append(role)
     ROLES_JSON.write_text(json.dumps(roles, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
+    record_source()
 
 
 main()
