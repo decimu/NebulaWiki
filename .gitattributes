@@ -4,3 +4,4 @@
 src/data/roles.json text eol=lf
 src/data/pageless.json text eol=lf
 src/data/options.json text eol=lf
+src/data/game-source.json text eol=lf
