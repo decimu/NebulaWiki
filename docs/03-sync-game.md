@@ -166,6 +166,16 @@ python tools/button-images.py ..\Nebula-Public\NebulaPluginNova
 
 `更新:` の行が1つも出なければ、Wiki の画像は本体と同じ絵です。
 
+流し忘れは、GitHub Actions の「Check button images」（`.github/workflows/check-images.yml`）が見つけます。プルリクエストを出したときと、`main` か `feature/rework` に push したときに動き、`src/data/game-source.json` に書いてある版の本体と画像を比べます。古い画像が1枚でもあれば、赤い × が付きます。ログの `古い:` の行が、その画像です。
+
+```text
+古い: snatchButton.png <- Resources/Buttons/SnatchButton.png
+```
+
+× が付いたら、手元で上のコマンドを流して、書き換わった画像をコミットします。手元で同じ確認だけをしたいときは、コマンドの最後に `--check` を付けます。ファイルは書き換わらず、古い画像があればエラーで終わります。
+
+この確認が見るのはボタン画像だけです。役職アイコン（`roleicons.webp`）は見ないので、`role-icons.py` はこれまでどおり手で流します。
+
 ## 出力の読み方
 
 `roles-from-source.py` が表示する行は3種類です。
