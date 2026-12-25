@@ -21,6 +21,9 @@ SPRITE = ROOT / 'src/assets/roleicons.webp'
 
 CELL, COLS = 120, 12
 IMP, CREW, WHITE = '#FF1919', '#8CFFFF', '#FFFFFF'
+# 輪郭線の太さ。本体の RoleIcon.GetRoleIconMaterial に渡す outline と同じ数字で、大きいほど太い。
+# 本体は設定画面で 0.8、ヘルプの役職詳細で 0.6、文中のアイコンで 0.45 を使っている
+OUTLINE = 0.45
 FALLBACK = {'crew': 'crewmate', 'imp': 'impostor', 'neu': 'neutral', 'mod': 'modifier', 'ghost': 'ghostrole'}
 # Wiki の ID とゲーム内の名前が違うもの
 ALIAS = {'immoralist': 'spectreImmoralist'}
@@ -126,7 +129,8 @@ def recolor(icon, main, sub):
     # ゲームのシェーダーと同じく、赤をメインの色、緑をサブの色に置き換えて 2 割白に寄せる
     col = np.clip(r * (rgb(main) * 0.8 + 0.2) + g * (rgb(sub) * 0.8 + 0.2) + b, 0, 1)
     edge = (r + g + b)[..., 0] < 0.15
-    alpha = np.where(edge, np.clip((alpha - 0.3) / 0.15, 0, 1), alpha)
+    # 元の絵の輪郭は外へ向かって薄くなっている。本体と同じく 1.07 - outline より薄いところを切り落とす
+    alpha = np.where(edge, np.clip((alpha - (1.07 - OUTLINE)) / 0.15, 0, 1), alpha)
     return Image.fromarray((np.dstack([col, alpha[..., None]]) * 255).astype('uint8'), 'RGBA')
 
 
