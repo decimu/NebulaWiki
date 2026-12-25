@@ -115,8 +115,19 @@
 
 複製元にボタンの説明が無かったとき（ベイトやブラッディを複製したとき）は、この章の「完成したページの例」から、`<KeyList>` の部分と、`KeyItem`、`KeyList`、ボタン画像の import の行を写してから始めます。
 
-1. 本体の `NebulaPluginNova\Resources\Buttons\` から、その役職のボタンの PNG をさがします。ボタンではない画像（死体や設置物など）は、1つ上の `Resources\` にあります。1枚に何コマも並んだ絵や、色を塗って使う絵は、コピーする代わりに `tools/button-images.py` の `DERIVED` に1行足して、ツールに作らせます。役職がどの画像を使っているかは、役職のソース（`Roles\` の `.cs`）にある `"Nebula.Resources.….png"` の行でわかります。載せる画像に迷ったら、`python tools/button-images.py ..\Nebula-Public\NebulaPluginNova` を流します。本体のヘルプ画面が能力の説明に付けている画像のうち、Wiki に無いものが一覧で出ます。
-2. PNG を `src/assets/buttons/` にコピーし、名前の先頭の1文字を小文字にします（`SampleKillButton.png` なら `sampleKillButton.png`）。いま置いてある画像がこの形の名前でそろっています。
+1. 画像をツールに取り出させます。本体のヘルプ画面がその役職の能力に付けている画像が、`src/assets/buttons/` に書き出されます。
+
+   ```powershell
+   python tools/button-images.py ..\Nebula-Public\NebulaPluginNova
+   ```
+
+   ```text
+   更新: sampleKillButton.png <- Resources/Buttons/SampleKillButton.png
+   本体のヘルプにあって、どのページにも出していない画像:
+     sampleKillButton.png                 role.sample.ability.kill
+   ```
+
+2. 書き出された画像の名前を控えます。上の一覧の左が画像のファイル名、右がどの能力の画像か（言語ファイルのキー）です。同じ対応は `src/data/help-images.json` にもあります。本体のヘルプに画像が無い能力は、画像なしで書きます（`icon` を付けません）。
 3. ファイルの先頭にあるボタン画像の import の行を、置いた画像に書き換えます。ボタンが複数あるときは、行を増やします。
 
    ```astro
