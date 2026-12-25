@@ -1,8 +1,9 @@
 # 役職ページのボタン画像 (src/assets/buttons/) を NoS のソースと突き合わせる
-#   python tools/button-images.py <NebulaPluginNova のパス>
+#   python tools/button-images.py <NebulaPluginNova のパス> [--check]
 # 1. Wiki にある画像を本体の同じ名前の画像と比べ、絵が変わっていたら本体のもので上書きする
 # 2. 本体の絵を色付けして作る画像 (DERIVED) を作り直す
 # 3. 本体のヘルプ画面が能力の説明に付けている画像のうち、Wiki に無いものを一覧にする
+# --check を付けると、1 と 2 でファイルを書き換えずに、古い画像があれば失敗で終わる（CI 用）
 import re
 import sys
 from pathlib import Path
@@ -11,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 NOVA = Path(sys.argv[1])
+CHECK = '--check' in sys.argv[2:]
 RESOURCES = NOVA / 'Resources'
 ROOT = Path(__file__).resolve().parent.parent
 BUTTONS = ROOT / 'src/assets/buttons'
@@ -64,6 +66,7 @@ def player_colored(image, body, shadow):
 
 
 def update_images():
+    stale = 0
     for file in sorted(BUTTONS.glob('*.png')):
         if file.name in DERIVED:
             continue
@@ -71,14 +74,19 @@ def update_images():
         if not source:
             print(f'本体に無い: {file.name}')
         elif not same_picture(Image.open(file), Image.open(source)):
-            file.write_bytes(source.read_bytes())
-            print(f'更新: {file.name} <- {source.relative_to(NOVA).as_posix()}')
+            stale += 1
+            if not CHECK:
+                file.write_bytes(source.read_bytes())
+            print(f'{"古い" if CHECK else "更新"}: {file.name} <- {source.relative_to(NOVA).as_posix()}')
     for name, (source, body, shadow) in DERIVED.items():
         image = player_colored(Image.open(RESOURCES / source), body, shadow)
         file = BUTTONS / name
         if not file.exists() or not same_picture(Image.open(file), image):
-            image.save(file, optimize=True)
-            print(f'更新: {name} <- Resources/{source}（色付け）')
+            stale += 1
+            if not CHECK:
+                image.save(file, optimize=True)
+            print(f'{"古い" if CHECK else "更新"}: {name} <- Resources/{source}（色付け）')
+    return stale
 
 
 def report_help_images():
@@ -106,5 +114,7 @@ def report_help_images():
         print('\n'.join(unknown))
 
 
-update_images()
+stale = update_images()
 report_help_images()
+if CHECK and stale:
+    sys.exit(f'本体と絵が違う画像が {stale} 枚あります。--check を外して流すと、本体の画像で上書きします')
