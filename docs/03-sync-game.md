@@ -4,13 +4,14 @@
 
 ## どのデータがどこから来ているか
 
-Wiki の役職まわりのデータは、次の6つのファイルにあります。上の4つはツールが作るので、手では直しません。
+Wiki の役職まわりのデータは、次の7つにあります。`roles.json`、`game-source.json`、`roleicons.webp`、`options.json` はツールが作るので、手では直しません。
 
 | ファイル | 中身 | 作り方 |
 | --- | --- | --- |
 | `src/data/roles.json` | 役職データ。役職の ID、陣営、名前（日本語と英語）、キャッチコピー、概要、勝利条件、色、タグ、アイコンの位置、入った版と日付 | `tools/roles-from-source.py` が本体の C# と言語ファイルから作る |
 | `src/data/game-source.json` | 役職データを作るのに読んだ本体の版。リポジトリ、コミットの番号、件名、日付、版の名前、取り込んだことのある最後の正式版。NEW と SNAPSHOT の目印は、ここと役職の入った日付から自動で決まる | `tools/roles-from-source.py` が、渡された本体のフォルダの git から読んで書く |
 | `src/assets/roleicons.webp` | 全役職のアイコンを1枚に並べた画像 | `tools/role-icons.py` が本体のアセットから作る。同時に `roles.json` と `pageless.json` の `ix` / `iy`（画像の中の位置）を書き換える |
+| `src/assets/buttons/` | 役職ページの能力の説明に付けるボタンなどの画像 | 本体の `Resources` から手でコピーする。置いたあとは `tools/button-images.py` が本体と比べ、絵が変わっていれば上書きする |
 | `src/data/options.json` | 役職ページの「設定項目」に出る項目 | `tools/options-from-legacy.py` が、下の `options-overrides.json` と旧サイトのファイル（`legacy/`）から作る |
 | `tools/options-overrides.json` | 設定項目の元になる表 | 本体の言語ファイルを見て手で書く |
 | `src/data/pageless.json` | 設定で配役されず、ページを持たない役職（エンバー、疾病感染者、スカーレット ラバー） | 手で書く |
@@ -33,7 +34,7 @@ Wiki の役職まわりのデータは、次の6つのファイルにありま�
    python -m pip install UnityPy numpy Pillow
    ```
 
-   このライブラリを使うのは `role-icons.py` だけです。ほかの2つのツールは Python 本体だけで動きます。動作は Python 3.13、UnityPy 1.25.4、numpy 2.5.3、Pillow 13.0.0 の組み合わせで確かめています。
+   このライブラリを使うのは `role-icons.py` と `button-images.py` です。ほかの2つのツールは Python 本体だけで動きます。動作は Python 3.13、UnityPy 1.25.4、numpy 2.5.3、Pillow 13.0.0 の組み合わせで確かめています。
 
 3. 本体のソースを、Wiki のリポジトリの隣に clone します。`NebulaWiki` フォルダで次を実行して、`NebulaWiki` の隣に `Nebula-Public` フォルダができれば成功です。
 
@@ -92,7 +93,7 @@ Wiki の役職まわりのデータは、次の6つのファイルにありま�
    neutral/ember                    Neutral/Ember:Ember          ember
    modifiers/plagueInfected         Neutral/Plague:PlagueInfected plagueinfected
    modifiers/scarletLover           Neutral/Scarlet:ScarletLover scarletlover
-   113 cells, (1440, 1200), 540332 bytes
+   113 cells, (1440, 1200), 522518 bytes
    ```
 
    各行は左から、Wiki の役職 ID、見つかった本体のクラス（フォルダ/ファイル:クラス名）、使った絵の名前です。最後の行は、並べた絵の数、画像の大きさ、ファイルの大きさです。
@@ -121,7 +122,7 @@ Wiki の役職まわりのデータは、次の6つのファイルにありま�
    git diff src/data/roles.json
    ```
 
-   変わってよいファイルは、この章の最初の表にある6つだけです。役職が1つ増えたときの `git diff --stat` は、たとえば次のようになります。
+   変わってよいファイルは、この章の最初の表にある7つだけです。役職が1つ増えたときの `git diff --stat` は、たとえば次のようになります。
 
    ```text
     src/assets/roleicons.webp | Bin 540332 -> 544496 bytes
@@ -134,6 +135,36 @@ Wiki の役職まわりのデータは、次の6つのファイルにありま�
 6. [準備して手元で開く](01-setup.md) の手順で手元のサイトを開き、役職一覧に新しい名前やアイコンが出ていることを確かめます。
 
 ここまでで、データは本体と揃いました。役職が増えたときは [役職を足す](04-add-role.md) へ、説明や仕様が変わったときは [役職ページの文面を直す](02-edit-page.md) へ進みます。公開の手順は [確かめて公開する](05-publish.md) にあります。
+
+## ボタン画像を合わせる
+
+役職ページの能力の説明に付けている画像（`src/assets/buttons/`）は、本体の画像を手でコピーしたものです。本体で絵が描き直されても、Wiki の画像は古いまま残ります。本体を更新したら、次のコマンドで突き合わせます。
+
+```powershell
+python tools/button-images.py ..\Nebula-Public\NebulaPluginNova
+```
+
+このツールは3つのことをします。
+
+1. Wiki にある画像を、本体の同じ名前の画像と比べます。絵が変わっていれば本体の画像で上書きして、`更新:` の行を出します。
+
+   ```text
+   更新: snatchButton.png <- Resources/Buttons/SnatchButton.png
+   ```
+
+2. 本体の絵をそのままでは使えない画像を作り直します。いまは「食い荒らされた死体」（`devouredCorpse.png`）だけです。本体の絵は、プレイヤーの色を入れる場所が赤と青で塗ってあるので、Among Us の赤いプレイヤーの色に置き換えています。対象はツールの中の `DERIVED` に書いてあります。
+3. 本体のヘルプ画面が能力の説明に付けている画像のうち、Wiki に無いものを一覧にします。
+
+   ```text
+   本体のヘルプにあって Wiki に無い画像:
+     role.jester.ability.perk                     JesterPerkButton.png
+   本体のどの画像か、このツールではたどれなかったもの（ソースを見て確かめる）:
+     role.trapper.ability.accelTrap               Trapper.cs: Trap.GetTrapSprite(0)
+   ```
+
+   左は本体の言語ファイルのキーで、どの役職のどの能力かがわかります。右は本体の画像のファイル名か、ソースでその画像を指している式です。この一覧は、画像を足す候補です。ページに載せるかどうかは、役職ページを見て決めます。足し方は [役職を足す](04-add-role.md) の手順5 にあります。
+
+`更新:` の行が1つも出なければ、Wiki の画像は本体と同じ絵です。
 
 ## 出力の読み方
 
@@ -310,6 +341,7 @@ crewmates/sheriff c: '#F0BF00' -> '#FAC80A'
 | `TAGS` | `roles-from-source.py` | 本体のタグ（`ConfigurationTags.Tag…` の `…` の部分）と Wiki のタグの対応 | 本体に新しい種類のタグが増えたとき。`src/data/meta.ts` の `tags` にも足す |
 | `COLORS` | `roles-from-source.py` | 数字ではなく名前で書かれた色（`VColor.ImpostorColor` など）の値 | `色がわからない` で止まったとき |
 | `CATEGORY` / `PREFIX` | `roles-from-source.py` | 本体の区分と、Wiki の陣営、ID の前半の対応 | 本体に新しい区分が増えたとき |
+| `OUTLINE` | `role-icons.py` | アイコンの輪郭線の太さ。本体の `RoleIcon.GetRoleIconMaterial` に渡す `outline` と同じ数字で、大きいほど太い。いまは `0.45` | 輪郭線を太く、または細くしたいとき |
 | `ICON_OVERRIDE` | `role-icons.py` | ゲームとは別の絵を使う役職。`{'役職 ID': '絵の名前'}` | ゲームではほかの役職と同じ絵だが、Wiki では見分けたいとき |
 | `FALLBACK` | `role-icons.py` | 専用の絵が無いときに使う、陣営共通の絵の名前 | 本体で共通の絵の名前が変わったとき |
 

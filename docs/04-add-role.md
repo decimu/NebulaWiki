@@ -115,7 +115,7 @@
 
 複製元にボタンの説明が無かったとき（ベイトやブラッディを複製したとき）は、この章の「完成したページの例」から、`<KeyList>` の部分と、`KeyItem`、`KeyList`、ボタン画像の import の行を写してから始めます。
 
-1. 本体の `NebulaPluginNova\Resources\Buttons\` から、その役職のボタンの PNG をさがします。
+1. 本体の `NebulaPluginNova\Resources\Buttons\` から、その役職のボタンの PNG をさがします。ボタンではない画像（死体や設置物など）は、1つ上の `Resources\` にあります。役職がどの画像を使っているかは、役職のソース（`Roles\` の `.cs`）にある `"Nebula.Resources.….png"` の行でわかります。載せる画像に迷ったら、`python tools/button-images.py ..\Nebula-Public\NebulaPluginNova` を流します。本体のヘルプ画面が能力の説明に付けている画像のうち、Wiki に無いものが一覧で出ます。
 2. PNG を `src/assets/buttons/` にコピーし、名前の先頭の1文字を小文字にします（`SampleKillButton.png` なら `sampleKillButton.png`）。いま置いてある画像がこの形の名前でそろっています。
 3. ファイルの先頭にあるボタン画像の import の行を、置いた画像に書き換えます。ボタンが複数あるときは、行を増やします。
 
