@@ -5,12 +5,13 @@ import Button from '@/components/button.astro';
 import RoleIcon from '@/components/role-icon.astro';
 import RoleLink from '@/components/role-link.astro';
 import SearchResult from '@/components/search-result.astro';
-import { factionHref, factions, lighten, pageless, roleById, roles } from '@/data/meta';
+import { factionHref, factions, pageless, roleById, roles } from '@/data/meta';
 
 const base = import.meta.env.BASE_URL;
 
 // 画面は2通り。開こうとした URL に近い名前の役職があれば「もしかして」で出し（main に data-near が付く）、
-// 無ければ役職ページの冒頭と同じ並びで、死体を消すクリーナーのキャッチコピーを借りて、ページが消えたことに掛ける
+// 無ければ役職ページの冒頭と同じ並びで、死体を消すクリーナーを借りて、ページが消えたことに掛ける。
+// キャッチコピーは、ページが見つからない説明より目立つので置かない
 const role = roleById('impostors/cleaner');
 
 // URL と見比べる役職。[役職 ID, 英語名, 日本語名]。
@@ -95,8 +96,7 @@ const groupTitle = 'm-0 text-base font-bold text-mute';
       <h1 id="lost" class="title-page mt-2 [word-break:keep-all]">{title}</h1>
       <div aria-hidden="true" class="mx-auto mt-2.5 h-1.25 w-30 rounded" style={`background: ${role.c}`}></div>
       <p class="mt-3 font-redhat text-[17px] leading-normal font-semibold text-mute">404 Not Found</p>
-      <p class="mt-4.5 text-[clamp(22px,5.5vw,28px)] leading-normal font-black" style={`color: ${lighten(role.c)}`}>{role.bl}</p>
-      <div class="mt-3 text-pretty text-sub @max-[520px]:text-left">
+      <div class="mt-4.5 text-pretty text-sub @max-[520px]:text-left">
         <p>このページは、<RoleLink id={role.id} />が証拠ごと消してしまったのかもしれません。</p>
         <p>{lead}</p>
       </div>
