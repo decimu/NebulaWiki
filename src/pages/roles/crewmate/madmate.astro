@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import madmateSuicideButton from '@/assets/buttons/madmateSuicideButton.png';
 ---
 
 <RoleLayout
@@ -26,7 +27,7 @@ import Tips from '@/components/tips.astro';
     </Ability>
 
     <KeyList>
-      <KeyItem name="自決">任意のタイミングで自殺できます。</KeyItem>
+      <KeyItem name="自決" icon={madmateSuicideButton}>任意のタイミングで自殺できます。</KeyItem>
     </KeyList>
 
     <Ability name="設定で変わること" label="役職の特徴">
