@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import spectreButton from '@/assets/buttons/spectreButton.png';
+import spectreDish from '@/assets/buttons/spectreDish.png';
 ---
 
 <RoleLayout
@@ -26,7 +27,7 @@ import spectreButton from '@/assets/buttons/spectreButton.png';
     </Ability>
 
     <KeyList>
-      <KeyItem name="お揚げ">マップに皿が現れます。お揚げが載っている皿にインタラクトすると、お揚げを食べるミニゲームが始まります。</KeyItem>
+      <KeyItem name="お揚げ" icon={spectreDish}>マップに皿が現れます。お揚げが載っている皿にインタラクトすると、お揚げを食べるミニゲームが始まります。</KeyItem>
       <KeyItem name="透明化" icon={spectreButton}>しばらくのあいだ透明になります。使うと満腹度を消費します。消費したあとにお揚げ1つ分の満腹度が残るときだけ使えます。</KeyItem>
     </KeyList>
 

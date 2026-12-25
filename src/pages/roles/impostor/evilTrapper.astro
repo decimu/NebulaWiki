@@ -8,6 +8,7 @@ import Tips from '@/components/tips.astro';
 import accelTrapButton from '@/assets/buttons/accelTrapButton.png';
 import decelTrapButton from '@/assets/buttons/decelTrapButton.png';
 import killTrapButton from '@/assets/buttons/killTrapButton.png';
+import killTrapBroken from '@/assets/buttons/killTrapBroken.png';
 ---
 
 <RoleLayout
@@ -34,7 +35,7 @@ import killTrapButton from '@/assets/buttons/killTrapButton.png';
       <KeyItem name="加速トラップ" icon={accelTrapButton}>踏むと移動速度が上昇するトラップです。</KeyItem>
       <KeyItem name="減速トラップ" icon={decelTrapButton}>踏むと移動速度が低下するトラップです。</KeyItem>
       <KeyItem name="キルトラップ" icon={killTrapButton}>ほかのプレイヤーからは見えないトラップです。踏んだプレイヤー（味方を除く）をキルします。イビルトラッパーのキルクールダウンが明けているあいだだけ発動します。設定によっては、仕掛けるときに独特な設置音が鳴ります。</KeyItem>
-      <KeyItem name="壊れたキルトラップ">キルトラップが発動するのは一度きりです。プレイヤーをキルしたトラップは壊れ、すべてのプレイヤーから見えるようになります。</KeyItem>
+      <KeyItem name="壊れたキルトラップ" icon={killTrapBroken}>キルトラップが発動するのは一度きりです。プレイヤーをキルしたトラップは壊れ、すべてのプレイヤーから見えるようになります。</KeyItem>
     </KeyList>
 
     <Tips>

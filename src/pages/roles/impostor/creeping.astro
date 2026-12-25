@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import poisonButton from '@/assets/buttons/poisonButton.png';
+import depoisonBox from '@/assets/buttons/depoisonBox.png';
 ---
 
 <RoleLayout
@@ -26,7 +27,7 @@ import poisonButton from '@/assets/buttons/poisonButton.png';
 
     <KeyList>
       <KeyItem name="毒" icon={poisonButton}>プレイヤーに毒を仕掛けます。このとき、キルと同じように相手の位置へ移動する<b class="font-black">ブリンク</b>が発生します。</KeyItem>
-      <KeyItem name="救急箱">毒を仕掛けられたプレイヤーは、救急箱を使って解毒できます。救急箱はマップ中にひとつだけ出現します。</KeyItem>
+      <KeyItem name="救急箱" icon={depoisonBox}>毒を仕掛けられたプレイヤーは、救急箱を使って解毒できます。救急箱はマップ中にひとつだけ出現します。</KeyItem>
     </KeyList>
 
     <Tips>

@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import snipeButton from '@/assets/buttons/snipeButton.png';
+import vanillaKillButton from '@/assets/buttons/vanillaKillButton.png';
 ---
 
 <RoleLayout
@@ -26,7 +27,7 @@ import snipeButton from '@/assets/buttons/snipeButton.png';
 
     <KeyList>
       <KeyItem name="装備/格納" icon={snipeButton}>スナイパーライフルを構えます。構えているときに押すと、ライフルをしまいます。構えているスナイパーライフルはほかのプレイヤーからも見えます。</KeyItem>
-      <KeyItem name="狙撃">スナイパーライフルを構えているあいだだけ、狙撃ボタンが光ります。照準はマウスカーソルの方向に合わせます。キルのキーボードショートカットを使うか、画面の中央付近で左クリックして狙撃するのがおすすめです。</KeyItem>
+      <KeyItem name="狙撃" icon={vanillaKillButton}>スナイパーライフルを構えているあいだだけ、狙撃ボタンが光ります。照準はマウスカーソルの方向に合わせます。キルのキーボードショートカットを使うか、画面の中央付近で左クリックして狙撃するのがおすすめです。</KeyItem>
     </KeyList>
 
     <Tips>

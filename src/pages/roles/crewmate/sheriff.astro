@@ -7,6 +7,7 @@ import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
+import lockedButton from '@/assets/buttons/lockedButton.png';
 ---
 
 <RoleLayout
@@ -29,6 +30,7 @@ import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
 
     <KeyList>
       <KeyItem name="キル" icon={sheriffKillButton}>キルを試みます。相手がクルーメイトだった場合、誤射して自分が死亡します。「隠れているプレイヤーをキル可能」がオンの部屋では、ベントの中のプレイヤーもキルできます。</KeyItem>
+      <KeyItem name="能力封印" icon={lockedButton}>「第一犠牲者の発覚までキル能力を封印」がオンの部屋では、死体が報告されるまで、設定によってはレポートボタンが光るまで、キル能力は封印されています。</KeyItem>
     </KeyList>
 
     <Tips>

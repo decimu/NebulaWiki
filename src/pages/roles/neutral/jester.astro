@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import dragAndDropButton from '@/assets/buttons/dragAndDropButton.png';
+import jesterPerkButton from '@/assets/buttons/jesterPerkButton.png';
 ---
 
 <RoleLayout
@@ -25,7 +26,7 @@ import dragAndDropButton from '@/assets/buttons/dragAndDropButton.png';
 
     <KeyList>
       <KeyItem name="掴む/離す" icon={dragAndDropButton}>死体を掴んで運びます。もう一度押すと死体を離します。「死体掴みと移動」がオフの部屋では使えません。</KeyItem>
-      <KeyItem name="パーク">「ジェスターパーク」がオンの部屋で使えます。パークを獲得します。</KeyItem>
+      <KeyItem name="パーク" icon={jesterPerkButton}>「ジェスターパーク」がオンの部屋で使えます。パークを獲得します。</KeyItem>
     </KeyList>
 
     <Tips>

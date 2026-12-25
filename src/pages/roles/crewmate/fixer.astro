@@ -1,9 +1,13 @@
 ---
 import RoleLayout from '@/layouts/role.astro';
 import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
 import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import meetingJammingIcon from '@/assets/buttons/meetingJammingIcon.png';
+import meetingNoSignalPlayer from '@/assets/buttons/meetingNoSignalPlayer.png';
 ---
 
 <RoleLayout
@@ -24,6 +28,11 @@ import Tips from '@/components/tips.astro';
       <p>同時に、遮断されたプレイヤーは<b class="font-black">他人から投票されず、会議中に能力も行使されません</b>。相手の行動を止めるためにも、味方を守るためにも使えます。</p>
       <p>妨害工作の回数には制限があります。また、会議の残り時間が設定された秒数より少なくなると使えません。</p>
     </Ability>
+
+    <KeyList>
+      <KeyItem name="妨害工作" icon={meetingJammingIcon}>会議中、選択したプレイヤーのタブレット通信を遮断します。使える回数には制限があります。</KeyItem>
+      <KeyItem name="遮断されたプレイヤー" icon={meetingNoSignalPlayer}>通信を遮断されたプレイヤーには、このマークが付きます。遮断されたプレイヤーは投票権を失い、その会議で能力を使えなくなります。また、他人から投票されず、会議中に能力も行使されません。</KeyItem>
+    </KeyList>
 
     <Tips>
       <p>守りに使うなら、ゲッサー（<RoleLink id="crewmates/niceGuesser" />、<RoleLink id="impostors/evilGuesser" />など）に狙われそうな味方を遮断しましょう。遮断されたプレイヤーには、会議中の能力が行使されません。</p>

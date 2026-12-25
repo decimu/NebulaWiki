@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import meetingSwapIcon from '@/assets/buttons/meetingSwapIcon.png';
 ---
 
 <RoleLayout
@@ -24,7 +25,7 @@ import Tips from '@/components/tips.astro';
     </Ability>
 
     <KeyList>
-      <KeyItem name="スワップ">投じられた票を入れ替えます。ゲーム中に使える回数には上限があります。</KeyItem>
+      <KeyItem name="スワップ" icon={meetingSwapIcon}>投じられた票を入れ替えます。ゲーム中に使える回数には上限があります。</KeyItem>
     </KeyList>
 
     <Tips>

@@ -7,6 +7,7 @@ import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import snatchButton from '@/assets/buttons/snatchButton.png';
 import snatcherClockButton from '@/assets/buttons/snatcherClockButton.png';
+import meetingSnatchIcon from '@/assets/buttons/meetingSnatchIcon.png';
 ---
 
 <RoleLayout
@@ -28,7 +29,7 @@ import snatcherClockButton from '@/assets/buttons/snatcherClockButton.png';
     </Ability>
 
     <KeyList>
-      <KeyItem name="推察">スナッチ方法が「会議時推察」の部屋では、会議中にプレイヤーの能力を推察します。推察に成功すると、その能力を奪えます。推察に失敗すると、壊れた能力を手に入れます。</KeyItem>
+      <KeyItem name="推察" icon={meetingSnatchIcon}>スナッチ方法が「会議時推察」の部屋では、会議中にプレイヤーの能力を推察します。推察に成功すると、その能力を奪えます。推察に失敗すると、壊れた能力を手に入れます。</KeyItem>
       <KeyItem name="スナッチ" icon={snatchButton}>スナッチ方法が「インタラクション」の部屋では、近くのプレイヤーにボタンを使って能力を奪います。</KeyItem>
       <KeyItem name="クールダウン変速" icon={snatcherClockButton}>奪える能力がない役職から奪おうとした場合は、代わりにこの能力を獲得します。効果時間のあいだ、クールダウンの進みが速くなります。</KeyItem>
     </KeyList>

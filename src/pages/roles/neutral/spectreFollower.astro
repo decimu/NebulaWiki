@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import spectreDish from '@/assets/buttons/spectreDish.png';
 ---
 
 <RoleLayout
@@ -24,7 +25,7 @@ import Tips from '@/components/tips.astro';
     </Ability>
 
     <KeyList>
-      <KeyItem name="お揚げ">マップに皿が現れます。お揚げが載っている皿にインタラクトすると、お揚げを食べるミニゲームが始まります。</KeyItem>
+      <KeyItem name="お揚げ" icon={spectreDish}>マップに皿が現れます。お揚げが載っている皿にインタラクトすると、お揚げを食べるミニゲームが始まります。</KeyItem>
     </KeyList>
 
     <Tips>
