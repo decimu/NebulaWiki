@@ -11,7 +11,7 @@ interface Props {
 	title?: string;
 	description?: string;
 	keywords?: string[];
-	// 検索エンジンに載せないページ（404 など）
+	// 検索エンジンに載せないページ（404 など）。決まった URL を持たないので、og:url も出さない
 	noindex?: boolean;
 }
 
@@ -49,7 +49,7 @@ const roleIconCss = `.role-icon{background-image:url("${roleIcons.src}");backgro
 		<meta property="og:type" content={title ? 'article' : 'website'} />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={url} />
+		{!noindex && <meta property="og:url" content={url} />}
 		<meta property="og:image" content={image} />
 		<meta name="twitter:card" content="summary_large_image" />
 	</head>
