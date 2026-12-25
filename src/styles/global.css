@@ -41,6 +41,11 @@
   --color-neutral: #ffc93c;
   --color-modifier: #c9c3e6;
   --color-ghost: #b79cff;
+
+  /* NEW / SNAPSHOT のラベル */
+  --color-new: #d93a3f;
+  --color-snapshot: #ffa63d;
+  --color-snapshot-ink: #2b1503;
 }
 
 :root {

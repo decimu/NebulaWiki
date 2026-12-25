@@ -9,8 +9,6 @@ import tagBeginner from '@/assets/tags/beginner.png';
 import tagFunny from '@/assets/tags/funny.png';
 import tagDifficult from '@/assets/tags/difficult.png';
 import tagChaotic from '@/assets/tags/chaotic.png';
-import markNew from '@/assets/tags/new.svg';
-import markSnapshot from '@/assets/tags/snapshot.svg';
 
 // parents があるのは、設定で配役されずページを持たない役職（pageless.json）。説明は parents のページにある
 export type Role = (typeof roleData)[number] & { parents?: string[] };
@@ -64,10 +62,10 @@ export const nameParts = (jp: string) => {
   return lead ? [lead, jp.slice(lead.length)] : [jp];
 };
 
-// 本家 Wiki の NEW / Snapshot のバッジ。ゲーム内タグとは別の目印
+// 本家 Wiki の NEW / Snapshot のバッジ。ゲーム内タグとは別の目印で、文字のラベル（mark-label.astro）で出す
 export const marks = [
-  { key: 'new', label: 'NEW', icon: markNew, desc: '最近追加された役職です。' },
-  { key: 'snapshot', label: 'SNAPSHOT', icon: markSnapshot, desc: 'スナップショット版だけで使える役職です。' },
+  { key: 'new', label: 'NEW', desc: '最近追加された役職です。' },
+  { key: 'snapshot', label: 'SNAPSHOT', desc: 'スナップショット版だけで使える役職です。' },
 ] as const;
 
 export type Mark = (typeof marks)[number];

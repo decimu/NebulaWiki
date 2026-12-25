@@ -1,4 +1,5 @@
 ---
+import MarkLabel from '@/components/mark-label.astro';
 import PagelessNote from '@/components/pageless-note.astro';
 import RoleIcon from '@/components/role-icon.astro';
 import { docOf, factionName, factionOf, hasPage, lighten, markOf, roleHref, tagByKey, type Role } from '@/data/meta';
@@ -10,7 +11,8 @@ interface Props {
 
 const { role } = Astro.props;
 const faction = factionOf(role);
-const roleTags = [markOf(role), ...role.tags.map(tagByKey)].filter((t) => t !== undefined);
+const mark = markOf(role);
+const roleTags = role.tags.map(tagByKey).filter((t) => t !== undefined);
 const doc = docOf(role);
 
 // ページを持たない役職はリンクにせず、点線の枠で見分ける（役職タイルと同じ）
@@ -39,8 +41,9 @@ const marks = '[&_mark]:rounded-[3px] [&_mark]:bg-hover/24 [&_mark]:px-px [&_mar
         <span class="ml-2 font-redhat text-[13px] font-semibold text-mute">{role.en}</span>
       </span>
       {
-        roleTags.length > 0 && (
-          <span class="ml-auto flex gap-0.5 self-start">
+        (mark || roleTags.length > 0) && (
+          <span class="ml-auto flex items-center gap-1 self-start">
+            {mark && <MarkLabel mark={mark} class="text-xs" />}
             {roleTags.map((t) => (
               <img src={t.icon.src} alt={t.label} width="22" height="22" class="block" />
             ))}
