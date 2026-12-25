@@ -58,7 +58,7 @@ ID の後半、ファイルの名前、URL の最後の部分は、大文字と�
 | 図には無い | 概要（役職タイルや文中のリンクにカーソルを乗せると出る説明カードと、検索結果に出る短い説明） | `src/data/roles.json` の `doc` | 同上 |
 | 10 | 設定項目 | `src/data/options.json`（ツールで作る） | 同上 |
 | 5 | 能力グループ | `src/data/meta.ts` | [役職を足す](04-add-role.md) の「能力グループに入れる」 |
-| 4 | NEW、SNAPSHOT の目印（タグの並びに出る） | `src/data/meta.ts` | [役職を足す](04-add-role.md) の「NEW の目印を付ける」 |
+| 4 | NEW、SNAPSHOT の目印（タグの並びに出る） | `src/data/roles.json` と `src/data/game-source.json`（ツールで作る。自動で付く） | [役職を足す](04-add-role.md) の「NEW の目印を確かめる」 |
 
 `roles.json` と `options.json` は、ツールが本体の内容から書き出すファイルです。手で直しても、次にツールを流したときに書き直されます。直したいときは 03 の手順で、元になるほうを直します。
 
