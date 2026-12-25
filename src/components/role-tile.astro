@@ -1,5 +1,6 @@
 ---
 import RoleCard from '@/components/role-card.astro';
+import MarkLabel from '@/components/mark-label.astro';
 import RoleIcon from '@/components/role-icon.astro';
 import { hasPage, markOf, nameParts, roleHref, tagByKey, type Role } from '@/data/meta';
 
@@ -43,7 +44,7 @@ const longest = Math.max(...parts.map((p) => p.length));
     >
   </span>
 
-  {mark && <img src={mark.icon.src} alt={mark.label} width="22" height="22" class="absolute top-1 left-1 block" />}
+  {mark && <MarkLabel mark={mark} class="absolute top-0.5 left-0.5 text-[11px]" />}
 
   {
     roleTags.length > 0 && (

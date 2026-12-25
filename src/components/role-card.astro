@@ -1,5 +1,6 @@
 ---
 import { docOf, factionName, factionOf, hasPage, lighten, markOf, tagByKey, type Role } from '@/data/meta';
+import MarkLabel from '@/components/mark-label.astro';
 import PagelessNote from '@/components/pageless-note.astro';
 import RoleIcon from '@/components/role-icon.astro';
 
@@ -11,7 +12,8 @@ interface Props {
 
 const { role, win = '', showTags = false } = Astro.props;
 const faction = factionOf(role);
-const roleTags = [markOf(role), ...(showTags ? role.tags.map(tagByKey) : [])].filter((t) => t !== undefined);
+const mark = markOf(role);
+const roleTags = showTags ? role.tags.map(tagByKey).filter((t) => t !== undefined) : [];
 ---
 
 <span class="card block px-3.5 pt-3 pb-3.5 text-left text-sm leading-[1.7] font-medium text-text">
@@ -26,8 +28,9 @@ const roleTags = [markOf(role), ...(showTags ? role.tags.map(tagByKey) : [])].fi
   {role.bl && <span class="mt-1.5 block text-[15px] font-black" style={`color: ${lighten(role.c)}`}>{role.bl}</span>}
   <span class="mt-1 block text-sub">{docOf(role)}</span>
   {
-    roleTags.length > 0 && (
-      <span class="mt-2 flex flex-wrap gap-x-3.5 gap-y-1">
+    (mark || roleTags.length > 0) && (
+      <span class="mt-2 flex flex-wrap items-center gap-x-3.5 gap-y-1">
+        {mark && <MarkLabel mark={mark} class="text-xs" />}
         {roleTags.map((t) => (
           <span class="inline-flex items-center gap-1 font-bold">
             <img src={t.icon.src} alt="" width="22" height="22" class="block" />

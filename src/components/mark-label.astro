@@ -1,0 +1,19 @@
+---
+import type { Mark } from '@/data/meta';
+
+// NEW / SNAPSHOT の文字ラベル。大きさは class の文字サイズで決める
+interface Props {
+  mark: Mark;
+  class?: string;
+}
+
+const { mark, class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-block h-[1.64em] rounded-[0.55em] px-[0.55em] text-center leading-[1.64em] font-black tracking-[0.03em] whitespace-nowrap',
+    mark.key === 'new' ? 'bg-new text-white' : 'bg-snapshot text-snapshot-ink',
+    className,
+  ]}>{mark.label}</span
+>
