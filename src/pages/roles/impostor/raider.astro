@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import axeButton from '@/assets/buttons/axeButton.png';
+import vanillaKillButton from '@/assets/buttons/vanillaKillButton.png';
 ---
 
 <RoleLayout
@@ -27,7 +28,7 @@ import axeButton from '@/assets/buttons/axeButton.png';
 
     <KeyList>
       <KeyItem name="装備/格納" icon={axeButton}>斧を構えます。構えているときに押すと、斧をしまいます。構えている斧はほかのプレイヤーからも見えます。</KeyItem>
-      <KeyItem name="投擲">斧を構えているあいだだけ、投擲ボタンが光ります。斧はマウスカーソルの方向に飛びます。キルのキーボードショートカットを使うか、画面の中央付近で左クリックして投げるのがおすすめです。</KeyItem>
+      <KeyItem name="投擲" icon={vanillaKillButton}>斧を構えているあいだだけ、投擲ボタンが光ります。斧はマウスカーソルの方向に飛びます。キルのキーボードショートカットを使うか、画面の中央付近で左クリックして投げるのがおすすめです。</KeyItem>
     </KeyList>
 
     <Tips>

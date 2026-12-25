@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import echoButton from '@/assets/buttons/echoButton.png';
+import echoIcon from '@/assets/buttons/echoIcon.png';
 ---
 
 <RoleLayout
@@ -26,6 +27,7 @@ import echoButton from '@/assets/buttons/echoButton.png';
 
     <KeyList>
       <KeyItem name="エコー" icon={echoButton}>周囲のプレイヤーを探知します。近くで探知されたプレイヤーの方向がわかります。遠くのプレイヤーほど、探知されるまでのタイムラグが長くなります。</KeyItem>
+      <KeyItem name="アクション感知" icon={echoIcon}>船内で発生したアクションを感知できます。アクションが起こると画面にこのアイコンが現れ、どこで起こったのかを知らせます。</KeyItem>
     </KeyList>
 
     <Tips>

@@ -1,8 +1,11 @@
 ---
 import RoleLayout from '@/layouts/role.astro';
 import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import meetingJusticeIcon from '@/assets/buttons/meetingJusticeIcon.png';
 ---
 
 <RoleLayout
@@ -22,6 +25,10 @@ import Tips from '@/components/tips.astro';
       <p>つまり、選んだ2人のうち少なくとも1人は必ず追放されます。強力なぶん、責任も重い能力です。</p>
       <p>「ジャスティス自身を審判に掛ける」がオンの部屋では、選ぶのは1人で、自分自身とその相手が審判の会議にかけられます。</p>
     </Ability>
+
+    <KeyList>
+      <KeyItem name="選択" icon={meetingJusticeIcon}>会議中、審判の会議にかける対象を選びます。</KeyItem>
+    </KeyList>
 
     <Tips>
       <p>必ず1人は追放されるので、クルーメイト2人を選ぶと確実に味方を失います。少なくとも片方は根拠を持って疑える相手にしましょう。</p>

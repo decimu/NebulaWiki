@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import balloonButton from '@/assets/buttons/balloonButton.png';
+import balloonConsole from '@/assets/buttons/balloonConsole.png';
 ---
 
 <RoleLayout
@@ -27,7 +28,7 @@ import balloonButton from '@/assets/buttons/balloonButton.png';
 
     <KeyList>
       <KeyItem name="設置" icon={balloonButton}>タスクや緊急タスクに風船を仕掛けます。自分を含むプレイヤーがそのタスクに触れると、風船を手にします。設定によっては、仕掛けるときにまわりに聞こえる音が鳴ります。</KeyItem>
-      <KeyItem name="パチンコ">マップ内にいくつかあるパチンコで風船を割れます。設定された数のパチンコを回れば、確実に風船を割れます。</KeyItem>
+      <KeyItem name="パチンコ" icon={balloonConsole}>マップ内にいくつかあるパチンコで風船を割れます。設定された数のパチンコを回れば、確実に風船を割れます。</KeyItem>
     </KeyList>
 
     <Tips>

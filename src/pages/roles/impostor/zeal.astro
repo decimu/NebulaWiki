@@ -6,6 +6,7 @@ import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import zealButton from '@/assets/buttons/zealButton.png';
+import vanillaKillButton from '@/assets/buttons/vanillaKillButton.png';
 ---
 
 <RoleLayout
@@ -26,7 +27,7 @@ import zealButton from '@/assets/buttons/zealButton.png';
 
     <KeyList>
       <KeyItem name="吸収" icon={zealButton}>プレイヤーから熱狂を吸収し、キルボタンを獲得します。吸収には時間がかかり、すでに持っているキルボタンが多いほど長くなります。</KeyItem>
-      <KeyItem name="キル">キルボタンは使い切り式で、同時に複数のキルボタンをストックできます。キルボタンが残っているあいだ、明けたキルクールダウンはリセットされません。</KeyItem>
+      <KeyItem name="キル" icon={vanillaKillButton}>キルボタンは使い切り式で、同時に複数のキルボタンをストックできます。キルボタンが残っているあいだ、明けたキルクールダウンはリセットされません。</KeyItem>
     </KeyList>
 
     <Tips>

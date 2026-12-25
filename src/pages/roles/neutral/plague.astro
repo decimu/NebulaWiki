@@ -8,6 +8,7 @@ import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import plagueSampleButton from '@/assets/buttons/plagueSampleButton.png';
 import infectButton from '@/assets/buttons/infectButton.png';
+import plaguePod from '@/assets/buttons/plaguePod.png';
 ---
 
 <RoleLayout
@@ -29,7 +30,7 @@ import infectButton from '@/assets/buttons/infectButton.png';
     </Ability>
 
     <KeyList>
-      <KeyItem name="毒のウツボカズラ">マップに、毒素を採取できるウツボカズラが現れます。現れる数の上限は設定で決まります。一度採取したウツボカズラは緊急会議を挟むとまた採取できるようになることがあります。</KeyItem>
+      <KeyItem name="毒のウツボカズラ" icon={plaguePod}>マップに、毒素を採取できるウツボカズラが現れます。現れる数の上限は設定で決まります。一度採取したウツボカズラは緊急会議を挟むとまた採取できるようになることがあります。</KeyItem>
       <KeyItem name="採取" icon={plagueSampleButton}>毒のウツボカズラから毒素を採取します。決められた回数だけ採取すると、瓶が毒素でいっぱいになります。</KeyItem>
       <KeyItem name="感染" icon={infectButton}>毒素でいっぱいになった瓶をプレイヤーに使うと、そのプレイヤーを疾病に直接感染させます。直接感染させられる人数の上限は設定で決まります。</KeyItem>
     </KeyList>

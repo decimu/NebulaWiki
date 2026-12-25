@@ -7,6 +7,7 @@ import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import hadarHideButton from '@/assets/buttons/hadarHideButton.png';
 import hadarAppearButton from '@/assets/buttons/hadarAppearButton.png';
+import hadarEvidence from '@/assets/buttons/hadarEvidence.png';
 ---
 
 <RoleLayout
@@ -28,7 +29,7 @@ import hadarAppearButton from '@/assets/buttons/hadarAppearButton.png';
     <KeyList>
       <KeyItem name="潜入" icon={hadarHideButton}>地底に潜ります。</KeyItem>
       <KeyItem name="顕現" icon={hadarAppearButton}>地上に脱出します。「ベントからの顕現」がオンの部屋では、近くのベントからしか脱出できません。</KeyItem>
-      <KeyItem name="潜入の痕跡">「潜入時の痕跡」がオンの部屋では、地底に潜ったときにその場に穴を残します。穴は会議をまたぐたびに小さくなり、やがて消えます。</KeyItem>
+      <KeyItem name="潜入の痕跡" icon={hadarEvidence}>「潜入時の痕跡」がオンの部屋では、地底に潜ったときにその場に穴を残します。穴は会議をまたぐたびに小さくなり、やがて消えます。</KeyItem>
     </KeyList>
 
     <Tips>
