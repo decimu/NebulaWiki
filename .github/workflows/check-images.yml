@@ -1,6 +1,6 @@
 name: Check button images
 
-# ボタン画像 (src/assets/buttons/) が、役職データを作った本体の版 (src/data/game-source.json) と同じ絵かを確かめる
+# 能力の説明の画像 (src/assets/buttons/) が、役職データを作った本体の版 (src/data/game-source.json) のヘルプ画面とそろっているかを確かめる
 on:
   push:
     branches: [main, feature/rework]
@@ -19,18 +19,13 @@ jobs:
         run: |
           echo "repo=$(jq -r .repo src/data/game-source.json)" >> "$GITHUB_OUTPUT"
           echo "commit=$(jq -r .commit src/data/game-source.json)" >> "$GITHUB_OUTPUT"
-      # 画像と役職のソースだけを取る。Resources の直下の画像は、Buttons を指定すると一緒に付いてくる。
-      # tools/button-images.py が Resources のほかのフォルダを読むようになったら、ここにも足す
+      # 本体のソースと画像だけを取る
       - uses: actions/checkout@v7
         with:
           repository: ${{ steps.source.outputs.repo }}
           ref: ${{ steps.source.outputs.commit }}
           path: Nebula-Public
-          sparse-checkout: |
-            NebulaPluginNova/Resources/Buttons
-            NebulaPluginNova/Resources/Balloon
-            NebulaPluginNova/Resources/Documents
-            NebulaPluginNova/Roles
+          sparse-checkout: NebulaPluginNova
       - run: |
           python3 -m venv .venv
           .venv/bin/pip install numpy Pillow
