@@ -9,6 +9,7 @@ import { factionHref, factions as factionList, groupCategories, groupHref, roles
 const base = import.meta.env.BASE_URL;
 const github = 'https://github.com/Dolly1016/Nebula';
 const discord = 'https://discord.gg/kHNZD4pq9E';
+const starlight = 'https://play.google.com/store/apps/details?id=dev.allofus.starlight&hl=ja';
 
 const factions = factionList.map((f) => ({ ...f, count: roles.filter((r) => r.f === f.key).length }));
 const beginners = roles.filter((r) => r.tags.includes('beginner'));
@@ -112,7 +113,10 @@ const textLink = 'underline transition-colors hover:text-hover';
         <p class="mt-2">
           NoS は <a href={github} target="_blank" rel="noopener" class={textLink}>GitHub</a> で配布しているインストーラから、お使いの PC にインストールできます。
         </p>
-        <p class="mt-2 text-sub">PC 以外の端末（Android・iOS・Switch など）にはインストールできません。</p>
+        <p class="mt-2">
+          Android では <a href={starlight} target="_blank" rel="noopener" class={textLink}>Starlight</a>（Google Play）から遊べます。
+        </p>
+        <p class="mt-2 text-sub">iOS と Switch にはインストールできません。</p>
       </section>
 
       <section aria-labelledby="sec-link">
@@ -120,7 +124,7 @@ const textLink = 'underline transition-colors hover:text-hover';
         <ul class="mt-3 flex flex-wrap gap-3">
           <li><Button href={github} target="_blank" rel="noopener">GitHub</Button></li>
           <li><Button href={discord} target="_blank" rel="noopener">Discord</Button></li>
-          <li><Button href="https://twitter.com/NebulaOnTheShip" target="_blank" rel="noopener">開発者の X</Button></li>
+          <li><Button href="https://twitter.com/NebulaOnTheShip" target="_blank" rel="noopener">開発者X</Button></li>
         </ul>
         <p class="mt-2.5 text-[15px] text-mute">更新のお知らせや不具合の報告は Discord で受け付けています。</p>
       </section>

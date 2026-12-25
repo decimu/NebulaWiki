@@ -45,7 +45,7 @@ export const tags = [
   { key: 'beginner', label: '初心者向け', icon: tagBeginner, desc: 'この役職は操作が簡単で、初心者にもおすすめです。' },
   { key: 'funny', label: '面白い', icon: tagFunny, desc: 'この役職は独特で面白い能力を持っています。一味違うゲームを楽しみたい方にお勧めです。' },
   { key: 'difficult', label: '難しい', icon: tagDifficult, desc: 'この役職は特殊で難しい操作が求められます。フリープレイなどで一度確認してみることをお勧めします。' },
-  { key: 'chaotic', label: '闇鍋向き', icon: tagChaotic, desc: 'この役職は闇鍋向きです。' },
+  { key: 'chaotic', label: '闇鍋向け', icon: tagChaotic, desc: 'この役職は闇鍋向きです。' },
 ] as const;
 
 export type Tag = (typeof tags)[number];
