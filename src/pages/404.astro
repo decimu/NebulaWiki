@@ -10,9 +10,21 @@ import { factionHref, factions, pageless, roleById, roles } from '@/data/meta';
 const base = import.meta.env.BASE_URL;
 
 // 画面は2通り。開こうとした URL に近い名前の役職があれば「もしかして」で出し（main に data-near が付く）、
-// 無ければ役職ページの冒頭と同じ並びで、死体を消すクリーナーを借りて、ページが消えたことに掛ける。
+// 無ければ役職ページの冒頭と同じ並びで、役職の能力に掛けた一言を出す。
 // キャッチコピーは、ページが見つからない説明より目立つので置かない
-const role = roleById('impostors/cleaner');
+
+// 一言に出す役職。[役職 ID, 役職名の前の文, 役職名のあとの文]。文は、その役職の能力（roles.json の doc）に合わせて書く。
+// どれを出すかは URL の文字から決める（main に data-pick が付く）。JavaScript が無いときは先頭のクリーナーになる
+const jokes = [
+  ['impostors/cleaner', 'このページは、', 'が証拠ごと消してしまったのかもしれません。'],
+  ['neutral/vulture', 'このページは、', 'が食べてしまったのかもしれません。'],
+  ['impostors/effacer', 'このページは、', 'が透明にしてしまったのかもしれません。'],
+  ['impostors/reaper', 'このページは、', 'がベントの奥へ運んでしまったのかもしれません。'],
+  ['crewmates/navvy', 'このページへの道は、', 'が封鎖してしまったのかもしれません。'],
+  ['crewmates/psychic', '', 'が捜索しても、このページは見つかりませんでした。'],
+  ['crewmates/niceTracker', '', 'にも、このページの行き先は追跡できませんでした。'],
+  ['ghostRoles/poltergeist', 'このページは、', 'がどこかへ動かしてしまったのかもしれません。'],
+].map(([id, before, after]) => ({ role: roleById(id), before, after }));
 
 // URL と見比べる役職。[役職 ID, 英語名, 日本語名]。
 // カードは検索結果と同じもの（SearchResult）を全役職ぶん置いておき、近い役職だけを見せる
@@ -25,7 +37,7 @@ const groupTitle = 'm-0 text-base font-bold text-mute';
 ---
 
 <Layout title={title} description="お探しのページは見つかりませんでした。役職一覧や検索から、Nebula on the Ship（NoS）の役職をさがせます。" noindex>
-  <main data-names={JSON.stringify(names)} class="group/lost @container mx-auto max-w-280 px-5 pt-7 pb-20">
+  <main data-names={JSON.stringify(names)} data-picks={jokes.length} class="group/lost @container mx-auto max-w-280 px-5 pt-7 pb-20">
     <script is:inline data-astro-rerun>
       // URL の最後のことばを役職名と見比べ、スペルミスくらいの近さの役職を main の data-near に入れる（近い順に6つまで）。
       // どちらの画面にするかを描画の前に決めて、違うほうが一瞬出ないようにする。JavaScript が無いときはクリーナーの画面になる
@@ -88,23 +100,43 @@ const groupTitle = 'm-0 text-base font-bold text-mute';
                 .sort((a, b) => a.score - b.score || a.order - b.order)
                 .slice(0, 6);
         if (hits.length > 0) root.dataset.near = hits.map((hit) => hit.id).join(',');
+
+        // 近い役職が無いときに出す一言は、URL の文字から決める。同じ URL なら、いつも同じ役職になる
+        let seed = 0;
+        for (const ch of [...parts, word].join('/').toLowerCase()) seed = (seed * 31 + ch.codePointAt(0)) % 9973;
+        root.dataset.pick = seed % Number(root.dataset.picks);
       }
     </script>
 
-    <section aria-labelledby="lost" class="mx-auto max-w-170 text-center group-data-near/lost:hidden">
-      <RoleIcon role={role} size={120} label={`${role.jp}のアイコン`} class="mx-auto" />
-      <h1 id="lost" class="title-page mt-2 [word-break:keep-all]">{title}</h1>
-      <div aria-hidden="true" class="mx-auto mt-2.5 h-1.25 w-30 rounded" style={`background: ${role.c}`}></div>
-      <p class="mt-3 font-redhat text-[17px] leading-normal font-semibold text-mute">404 Not Found</p>
-      <div class="mt-4.5 text-pretty text-sub @max-[520px]:text-left">
-        <p>このページは、<RoleLink id={role.id} />が証拠ごと消してしまったのかもしれません。</p>
-        <p>{lead}</p>
-      </div>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <Button href={`${base}roles/`}>役職一覧を見る</Button>
-        <Button href={base}>トップページへ戻る</Button>
-      </div>
-    </section>
+    <div class="group-data-near/lost:hidden">
+      {
+        jokes.map(({ role, before, after }, i) => (
+          <div class:list={['mx-auto hidden max-w-170 text-center data-on:block', i === 0 && '[main:not([data-pick])_&]:block']}>
+            <RoleIcon role={role} size={120} label={`${role.jp}のアイコン`} class="mx-auto" />
+            <h1 class="title-page mt-2 [word-break:keep-all]">{title}</h1>
+            <div aria-hidden="true" class="mx-auto mt-2.5 h-1.25 w-30 rounded" style={`background: ${role.c}`}></div>
+            <p class="mt-3 font-redhat text-[17px] leading-normal font-semibold text-mute">404 Not Found</p>
+            <div class="mt-4.5 text-pretty text-sub @max-[520px]:text-left">
+              <p>
+                {before}<RoleLink id={role.id} />{after}
+              </p>
+              <p>{lead}</p>
+            </div>
+            <div class="mt-7 flex flex-wrap justify-center gap-3">
+              <Button href={`${base}roles/`}>役職一覧を見る</Button>
+              <Button href={base}>トップページへ戻る</Button>
+            </div>
+          </div>
+        ))
+      }
+      <script is:inline data-astro-rerun>
+        // URL から決めた役職（main の data-pick 番目）の画面に目印を付けて、それだけを見せる
+        {
+          const script = document.currentScript;
+          script.parentElement.children[script.closest('main').dataset.pick].dataset.on = '';
+        }
+      </script>
+    </div>
 
     <div class="hidden group-data-near/lost:block">
       <h1 class="title-page m-0">{title}</h1>
