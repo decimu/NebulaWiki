@@ -55,7 +55,9 @@
   "iy": 0,
   "tags": [
    "beginner"
-  ]
+  ],
+  "since": "v2.19",
+  "added": "2025-04-22"
  },
  {
   "id": "crewmates/collator",
@@ -68,7 +70,9 @@
   "c": "#259F94",
   "ix": 480,
   "iy": 0,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 23.12.30a",
+  "added": "2024-03-31"
  },
  {
   "id": "crewmates/comet",
@@ -109,7 +113,9 @@
   "c": "#BF67D7",
   "ix": 840,
   "iy": 0,
-  "tags": []
+  "tags": [],
+  "since": "v2.25",
+  "added": "2025-08-11"
  },
  {
   "id": "crewmates/echo",
@@ -124,7 +130,9 @@
   "iy": 0,
   "tags": [
    "beginner"
-  ]
+  ],
+  "since": "v2.13.0.1",
+  "added": "2024-12-26"
  },
  {
   "id": "crewmates/fixer",
@@ -139,7 +147,9 @@
   "iy": 0,
   "tags": [
    "beginner"
-  ]
+  ],
+  "since": "v2.25",
+  "added": "2025-08-11"
  },
  {
   "id": "crewmates/investigator",
@@ -152,7 +162,9 @@
   "c": "#7D6CA7",
   "ix": 1200,
   "iy": 0,
-  "tags": []
+  "tags": [],
+  "since": "v2.19",
+  "added": "2025-04-22"
  },
  {
   "id": "crewmates/jekyllAndHyde",
@@ -165,7 +177,9 @@
   "c": "#FFFFFF",
   "ix": 1320,
   "iy": 0,
-  "tags": []
+  "tags": [],
+  "since": "v2.19",
+  "added": "2025-04-22"
  },
  {
   "id": "crewmates/justice",
@@ -178,7 +192,9 @@
   "c": "#FF8000",
   "ix": 0,
   "iy": 120,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 23.12.30a",
+  "added": "2024-03-31"
  },
  {
   "id": "crewmates/madmate",
@@ -261,7 +277,9 @@
   "c": "#3B828C",
   "ix": 720,
   "iy": 120,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 26.08.14b",
+  "added": "2026-08-15"
  },
  {
   "id": "crewmates/niceSwapper",
@@ -274,7 +292,9 @@
   "c": "#AB4A92",
   "ix": 840,
   "iy": 120,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 26.02.21a",
+  "added": "2026-02-21"
  },
  {
   "id": "crewmates/niceTracker",
@@ -313,7 +333,9 @@
   "c": "#A083BB",
   "ix": 1200,
   "iy": 120,
-  "tags": []
+  "tags": [],
+  "since": "v2.8.0.2",
+  "added": "2024-08-02"
  },
  {
   "id": "crewmates/oracle",
@@ -430,7 +452,9 @@
   "tags": [
    "funny",
    "difficult"
-  ]
+  ],
+  "since": "Snapshot 23.12.30a",
+  "added": "2024-03-31"
  },
  {
   "id": "impostors/alien",
@@ -456,7 +480,9 @@
   "c": "#FF1919",
   "ix": 960,
   "iy": 240,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 25.11.30c",
+  "added": "2025-11-30"
  },
  {
   "id": "impostors/berserker",
@@ -471,7 +497,9 @@
   "iy": 240,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "v2.13.0.1",
+  "added": "2024-12-26"
  },
  {
   "id": "impostors/bountyHunter",
@@ -499,7 +527,9 @@
   "iy": 240,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "v2.13.0.1",
+  "added": "2024-12-26"
  },
  {
   "id": "impostors/camouflager",
@@ -529,7 +559,9 @@
   "iy": 360,
   "tags": [
    "beginner"
-  ]
+  ],
+  "since": "v2.8.0.2",
+  "added": "2024-08-02"
  },
  {
   "id": "impostors/cleaner",
@@ -555,7 +587,9 @@
   "c": "#FF1919",
   "ix": 360,
   "iy": 360,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 25.11.30c",
+  "added": "2025-11-30"
  },
  {
   "id": "impostors/cupid",
@@ -568,7 +602,9 @@
   "c": "#FF1919",
   "ix": 480,
   "iy": 360,
-  "tags": []
+  "tags": [],
+  "since": "v2.22",
+  "added": "2025-06-15"
  },
  {
   "id": "impostors/destroyer",
@@ -584,7 +620,9 @@
   "tags": [
    "beginner",
    "funny"
-  ]
+  ],
+  "since": "Snapshot 23.12.30a",
+  "added": "2024-03-31"
  },
  {
   "id": "impostors/disturber",
@@ -613,7 +651,9 @@
   "c": "#FF1919",
   "ix": 840,
   "iy": 360,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 23.12.30a",
+  "added": "2024-03-31"
  },
  {
   "id": "impostors/evilGuesser",
@@ -641,7 +681,9 @@
   "c": "#FF1919",
   "ix": 1080,
   "iy": 360,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 26.08.14b",
+  "added": "2026-08-15"
  },
  {
   "id": "impostors/evilSwapper",
@@ -654,7 +696,9 @@
   "c": "#FF1919",
   "ix": 1200,
   "iy": 360,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 26.02.21a",
+  "added": "2026-02-21"
  },
  {
   "id": "impostors/evilTracker",
@@ -693,7 +737,9 @@
   "c": "#FF1919",
   "ix": 120,
   "iy": 480,
-  "tags": []
+  "tags": [],
+  "since": "v2.22",
+  "added": "2025-06-15"
  },
  {
   "id": "impostors/graffiti",
@@ -708,7 +754,9 @@
   "iy": 480,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "v3.3",
+  "added": "2026-06-08"
  },
  {
   "id": "impostors/hadar",
@@ -721,7 +769,9 @@
   "c": "#FF1919",
   "ix": 360,
   "iy": 480,
-  "tags": []
+  "tags": [],
+  "since": "v2.8.0.2",
+  "added": "2024-08-02"
  },
  {
   "id": "impostors/illusioner",
@@ -737,7 +787,9 @@
   "tags": [
    "chaotic",
    "difficult"
-  ]
+  ],
+  "since": "Snapshot 23.10.26a",
+  "added": "2023-10-26"
  },
  {
   "id": "impostors/jailer",
@@ -796,7 +848,9 @@
   "iy": 480,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "v2.19",
+  "added": "2025-04-22"
  },
  {
   "id": "impostors/painter",
@@ -822,7 +876,9 @@
   "c": "#FF1919",
   "ix": 1200,
   "iy": 480,
-  "tags": []
+  "tags": [],
+  "since": "v2.21.0.10",
+  "added": "2025-05-31"
  },
  {
   "id": "impostors/raider",
@@ -868,7 +924,9 @@
   "iy": 600,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "v2.25",
+  "added": "2025-08-11"
  },
  {
   "id": "impostors/sculptor",
@@ -881,7 +939,9 @@
   "c": "#FF1919",
   "ix": 240,
   "iy": 600,
-  "tags": []
+  "tags": [],
+  "since": "v2.25",
+  "added": "2025-08-11"
  },
  {
   "id": "impostors/snatcher",
@@ -894,7 +954,9 @@
   "c": "#FF1919",
   "ix": 360,
   "iy": 600,
-  "tags": []
+  "tags": [],
+  "since": "v2.21.0.10",
+  "added": "2025-05-31"
  },
  {
   "id": "impostors/sniper",
@@ -925,7 +987,9 @@
   "iy": 600,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "Snapshot 23.11.28b",
+  "added": "2023-11-28"
  },
  {
   "id": "impostors/thurifer",
@@ -938,7 +1002,9 @@
   "c": "#FF1919",
   "ix": 720,
   "iy": 600,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 24.09.15a",
+  "added": "2024-09-16"
  },
  {
   "id": "impostors/whammy",
@@ -951,7 +1017,9 @@
   "c": "#FF1919",
   "ix": 840,
   "iy": 600,
-  "tags": []
+  "tags": [],
+  "since": "v2.21.0.10",
+  "added": "2025-05-31"
  },
  {
   "id": "impostors/zeal",
@@ -964,7 +1032,9 @@
   "c": "#FF1919",
   "ix": 960,
   "iy": 600,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 25.11.15a",
+  "added": "2025-11-15"
  },
  {
   "id": "neutral/arsonist",
@@ -1005,7 +1075,9 @@
   "iy": 600,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "v2.5",
+  "added": "2024-06-26"
  },
  {
   "id": "neutral/gambler",
@@ -1020,7 +1092,9 @@
   "iy": 720,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "v2.21.0.10",
+  "added": "2025-05-31"
  },
  {
   "id": "neutral/havoc",
@@ -1033,7 +1107,9 @@
   "c": "#B54200",
   "ix": 120,
   "iy": 720,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 26.10.24a",
+  "added": "2026-10-24"
  },
  {
   "id": "neutral/jackal",
@@ -1089,7 +1165,9 @@
   "iy": 720,
   "tags": [
    "chaotic"
-  ]
+  ],
+  "since": "Snapshot 26.11.27a",
+  "added": "2026-11-27"
  },
  {
   "id": "neutral/opportunist",
@@ -1131,7 +1209,9 @@
   "c": "#97C216",
   "ix": 960,
   "iy": 720,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 26.03.21a",
+  "added": "2026-03-21"
  },
  {
   "id": "neutral/scarlet",
@@ -1146,7 +1226,9 @@
   "iy": 720,
   "tags": [
    "beginner"
-  ]
+  ],
+  "since": "v2.13.0.1",
+  "added": "2024-12-26"
  },
  {
   "id": "neutral/spectre",
@@ -1174,7 +1256,9 @@
   "c": "#B998C5",
   "ix": 1320,
   "iy": 720,
-  "tags": []
+  "tags": [],
+  "since": "v2.15.3.4",
+  "added": "2025-02-13"
  },
  {
   "id": "neutral/immoralist",
@@ -1187,7 +1271,9 @@
   "c": "#B998C5",
   "ix": 0,
   "iy": 840,
-  "tags": []
+  "tags": [],
+  "since": "v2.15.3.4",
+  "added": "2025-02-13"
  },
  {
   "id": "neutral/superstar",
@@ -1202,7 +1288,9 @@
   "iy": 840,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "Snapshot 26.11.27a",
+  "added": "2026-11-27"
  },
  {
   "id": "neutral/tyrant",
@@ -1215,7 +1303,9 @@
   "c": "#B98900",
   "ix": 240,
   "iy": 840,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 25.10.12b",
+  "added": "2025-10-12"
  },
  {
   "id": "neutral/vanity",
@@ -1228,7 +1318,9 @@
   "c": "#AA8D22",
   "ix": 360,
   "iy": 840,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 25.11.15a",
+  "added": "2025-11-15"
  },
  {
   "id": "neutral/vulture",
@@ -1299,7 +1391,9 @@
   "iy": 840,
   "tags": [
    "beginner"
-  ]
+  ],
+  "since": "v2.13.0.1",
+  "added": "2024-12-26"
  },
  {
   "id": "modifiers/dyingMessage",
@@ -1314,7 +1408,9 @@
   "iy": 840,
   "tags": [
    "funny"
-  ]
+  ],
+  "since": "v3.3",
+  "added": "2026-06-08"
  },
  {
   "id": "modifiers/extraMission",
@@ -1327,7 +1423,9 @@
   "c": "#DE4566",
   "ix": 1200,
   "iy": 840,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 24.04.21b",
+  "added": "2024-04-22"
  },
  {
   "id": "modifiers/guesser",
@@ -1392,7 +1490,9 @@
   "c": "#FF1919",
   "ix": 120,
   "iy": 960,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 25.11.30c",
+  "added": "2025-11-30"
  },
  {
   "id": "modifiers/obsessional",
@@ -1405,7 +1505,9 @@
   "c": "#B1669C",
   "ix": 240,
   "iy": 960,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 23.12.30a",
+  "added": "2024-03-31"
  },
  {
   "id": "modifiers/secret",
@@ -1418,7 +1520,9 @@
   "c": "#D1D1D1",
   "ix": 360,
   "iy": 960,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 23.12.30a",
+  "added": "2024-01-17"
  },
  {
   "id": "modifiers/tieBreaker",
@@ -1457,7 +1561,9 @@
   "c": "#7AC4E8",
   "ix": 720,
   "iy": 960,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 26.08.19a",
+  "added": "2026-08-21"
  },
  {
   "id": "ghostRoles/clog",
@@ -1470,7 +1576,9 @@
   "c": "#FF1919",
   "ix": 840,
   "iy": 960,
-  "tags": []
+  "tags": [],
+  "since": "v2.8.0.2",
+  "added": "2024-08-02"
  },
  {
   "id": "ghostRoles/hallucination",
@@ -1483,7 +1591,9 @@
   "c": "#FF1919",
   "ix": 960,
   "iy": 960,
-  "tags": []
+  "tags": [],
+  "since": "v2.8.0.2",
+  "added": "2024-08-02"
  },
  {
   "id": "ghostRoles/grudge",
@@ -1496,7 +1606,9 @@
   "c": "#9A9350",
   "ix": 1080,
   "iy": 960,
-  "tags": []
+  "tags": [],
+  "since": "v2.8.0.2",
+  "added": "2024-08-02"
  },
  {
   "id": "ghostRoles/lumine",
@@ -1509,7 +1621,9 @@
   "c": "#F1EDB8",
   "ix": 1200,
   "iy": 960,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 24.04.21b",
+  "added": "2024-04-22"
  },
  {
   "id": "ghostRoles/poltergeist",
@@ -1535,7 +1649,9 @@
   "c": "#D8C7E8",
   "ix": 0,
   "iy": 1080,
-  "tags": []
+  "tags": [],
+  "since": "v2.8.0.2",
+  "added": "2024-08-02"
  },
  {
   "id": "impostors/viper",
@@ -1548,6 +1664,8 @@
   "c": "#FF1919",
   "ix": 120,
   "iy": 1080,
-  "tags": []
+  "tags": [],
+  "since": "Snapshot 25.09.13b",
+  "added": "2025-09-13"
  }
 ]

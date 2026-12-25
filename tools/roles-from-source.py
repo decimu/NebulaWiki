@@ -3,6 +3,7 @@
 # 陣営・名前・一言・説明・勝利条件・色・タグを、ゲームの C# と言語ファイルから取る。
 # ix / iy (アイコンの位置) は触らないので、役職が増えたら role-icons.py も流すこと。
 # 読んだソースの版（コミット）は src/data/game-source.json に書き残す。
+# 新しく見つけた役職には、その版と日付（since / added）を書く。
 import json
 import os
 import re
@@ -315,26 +316,37 @@ def git(*args):
     return subprocess.run(['git', '-C', str(NOVA), *args], capture_output=True, text=True, encoding='utf-8').stdout.strip()
 
 
-def record_source():
-    # 役職データをどの版のソースから作ったかを書き残す。zip で落としたソースなど、git で版がわからないときは何もしない
+def read_source():
+    # 読んでいるソースの版。zip で落としたソースなど、git で版がわからないときは None
     commit = git('log', '-1', '--format=%H')
     if not commit:
-        print('ソースの版がわからないので、game-source.json は書き換えません')
-        return
-    source = {
+        return None
+    version = re.search(r'^\s*public const string VisualVersion\s*=\s*"([^"]+)"', (NOVA / 'Nebula.cs').read_text(encoding='utf-8-sig'), re.M)
+    return {
         'repo': re.sub(r'^https://github\.com/|\.git$', '', git('remote', 'get-url', 'origin')),
         'commit': commit,
         'subject': git('log', '-1', '--format=%s'),
         'date': git('log', '-1', '--format=%cs'),
+        'version': version.group(1) if version else '',
     }
+
+
+def record_source(source):
+    # 役職データをどの版のソースから作ったかを書き残す。
+    # release は、取り込んだことのある最後の正式版。スナップショット版を取り込んでも進めない（SNAPSHOT の目印の判定に使う）
     old = json.loads(SOURCE_JSON.read_text(encoding='utf-8')) if SOURCE_JSON.exists() else {}
+    if source['version'].startswith('Snapshot') and 'release' in old:
+        source['release'] = old['release']
+    else:
+        source['release'] = {'version': source['version'], 'date': source['date']}
     if old != source:
-        print(f'ソースの版: {old.get("commit", "なし")[:7]} -> {commit[:7]} {source["subject"]}')
+        print(f'ソースの版: {old.get("commit", "なし")[:7]} -> {source["commit"][:7]} {source["subject"]}')
         SOURCE_JSON.write_text(json.dumps(source, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 
 
 def main():
     roles = json.loads(ROLES_JSON.read_text(encoding='utf-8'))
+    source = read_source()
     found = {(s['name'], s['f']): s for s in scan() if not s['hidden'] and (s['name'], s['f']) not in EXCLUDE}
     used = set()
     for role in roles:
@@ -357,10 +369,15 @@ def main():
         new = build(s)
         role = {'id': f'{PREFIX[s["f"]]}/{s["name"]}', 'f': new['f'], 'jp': new['jp'], 'en': new['en'], 'bl': new['bl'],
                 'doc': new['doc'], 'win': new.get('win', ''), 'c': new['c'], 'ix': -1, 'iy': -1, 'tags': new['tags']}
+        if source:  # 入った版と日付。NEW と SNAPSHOT の目印はここから決まる（src/data/meta.ts の markOf）
+            role['since'], role['added'] = source['version'], source['date']
         print('追加:', role['id'], role['jp'], s['file'])
         roles.append(role)
     ROLES_JSON.write_text(json.dumps(roles, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
-    record_source()
+    if source:
+        record_source(source)
+    else:
+        print('ソースの版がわからないので、game-source.json は書き換えません')
 
 
 main()

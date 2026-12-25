@@ -1,5 +1,6 @@
 import roleData from '@/data/roles.json';
 import pagelessData from '@/data/pageless.json';
+import source from '@/data/game-source.json';
 import embCrew from '@/assets/emblems/crew.png';
 import embImp from '@/assets/emblems/imp.png';
 import embNeu from '@/assets/emblems/neu.png';
@@ -70,16 +71,23 @@ export const marks = [
 
 export type Mark = (typeof marks)[number];
 
-// 役職 ID ごとの目印。本家の allAssignables.dat の <bdg n> / <bdg s> が元。
-// ネメシスとスーパースターは正式版（v3.8.6）に入っているので、Snapshot を外している
-const markData: Record<string, Mark['key']> = {
-  'crewmates/niceSlip': 'new',
-  'impostors/evilSlip': 'new',
-  'neutral/havoc': 'new',
-  'modifiers/twin': 'new',
-};
+// NEW を付ける期間。最新版（game-source.json の date）から、この月数だけさかのぼった日以降に入った役職に付く
+const newMonths = 4;
 
-export const markOf = (role: { id: string }) => marks.find((m) => m.key === markData[role.id]);
+const newFrom = (() => {
+  const d = new Date(source.date);
+  d.setUTCMonth(d.getUTCMonth() - newMonths);
+  return d.toISOString().slice(0, 10);
+})();
+
+// 目印は、役職が入った日（roles.json の added）と、取り込んだ本体の版（game-source.json）から決まる。手では付けない。
+// 取り込んだことのある最後の正式版より後に入った役職は SNAPSHOT、それ以外で期間内のものは NEW。
+// added の無い役職（古くからある役職）には付かない
+export const markOf = (role: { added?: string }) => {
+  if (!role.added) return undefined;
+  const key = role.added > source.release.date ? 'snapshot' : role.added >= newFrom ? 'new' : undefined;
+  return marks.find((m) => m.key === key);
+};
 
 // 能力グループ。役職は ID の後半（小文字）で指定する。
 // 同じ名前が2つの陣営にあって片方だけ入れるときは、陣営つきの ID（impostors/jailer）で書く
