@@ -77,7 +77,7 @@ const wins =
                 <span tabindex="0" aria-describedby="tag-mark" class="inline-flex min-h-10 cursor-help items-center rounded-lg focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover">
                   <MarkLabel mark={mark} class="text-[15px]" />
                 </span>
-                <span id="tag-mark" role="tooltip" data-pop-card class="invisible absolute top-full left-0 z-20 block w-80 translate-x-[var(--pop-shift,0px)] pt-2.5 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover/tag:visible group-hover/tag:opacity-100 group-has-focus-visible/tag:visible group-has-focus-visible/tag:opacity-100 pointer-coarse:group-focus-within/tag:visible pointer-coarse:group-focus-within/tag:opacity-100">
+                <span id="tag-mark" role="tooltip" data-pop-card class="invisible absolute top-full left-0 z-20 block w-80 max-w-[calc(100vw-16px)] translate-x-[var(--pop-shift,0px)] pt-2.5 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover/tag:visible group-hover/tag:opacity-100 group-has-focus-visible/tag:visible group-has-focus-visible/tag:opacity-100 pointer-coarse:group-focus-within/tag:visible pointer-coarse:group-focus-within/tag:opacity-100">
                   <span class="card block px-3.5 pt-3 pb-3.5 text-sm leading-[1.7] font-medium">
                     <b class="block font-black">{mark.label}</b>
                     {mark.desc}
@@ -91,7 +91,7 @@ const wins =
                   <img src={t.icon.src} alt="" width="26" height="26" class="block" />
                   {t.label}
                 </span>
-                <span id={`tag-${t.key}`} role="tooltip" data-pop-card class="invisible absolute top-full left-0 z-20 block w-80 translate-x-[var(--pop-shift,0px)] pt-2.5 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover/tag:visible group-hover/tag:opacity-100 group-has-focus-visible/tag:visible group-has-focus-visible/tag:opacity-100 pointer-coarse:group-focus-within/tag:visible pointer-coarse:group-focus-within/tag:opacity-100">
+                <span id={`tag-${t.key}`} role="tooltip" data-pop-card class="invisible absolute top-full left-0 z-20 block w-80 max-w-[calc(100vw-16px)] translate-x-[var(--pop-shift,0px)] pt-2.5 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover/tag:visible group-hover/tag:opacity-100 group-has-focus-visible/tag:visible group-has-focus-visible/tag:opacity-100 pointer-coarse:group-focus-within/tag:visible pointer-coarse:group-focus-within/tag:opacity-100">
                   <span class="card block px-3.5 pt-3 pb-3.5 text-sm leading-[1.7] font-medium">
                     <b class="block font-black">ゲーム内タグ「{t.label}」</b>
                     {t.desc}

@@ -62,7 +62,7 @@ const longest = Math.max(...parts.map((p) => p.length));
     role="tooltip"
     data-pop-card="above"
     class:list={[
-      'invisible absolute bottom-full left-1/2 z-20 w-80 translate-x-[calc(-50%+var(--pop-shift,0px))] pb-2 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2 data-below:pb-0',
+      'invisible absolute bottom-full left-1/2 z-20 w-80 max-w-[calc(100vw-16px)] translate-x-[calc(-50%+var(--pop-shift,0px))] pb-2 text-left opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 data-below:top-full data-below:bottom-auto data-below:pt-2 data-below:pb-0',
       linked ? 'pointer-events-none pointer-coarse:hidden group-focus-visible:visible group-focus-visible:opacity-100' : 'cursor-auto group-focus-visible:visible group-focus-visible:opacity-100 group-has-focus-visible:visible group-has-focus-visible:opacity-100 pointer-coarse:group-focus-within:visible pointer-coarse:group-focus-within:opacity-100',
     ]}
   >
