@@ -7,7 +7,8 @@ import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import trackButton from '@/assets/buttons/trackButton.png';
 import taskTrackButton from '@/assets/buttons/taskTrackButton.png';
-import minimapCrewmate from '@/assets/buttons/minimapCrewmate.png';
+import minimapCrewmate from '@/assets/buttons/documentsMinimapCrewmate.png';
+import trackArrow from '@/assets/buttons/documentsArrow.png';
 ---
 
 <RoleLayout
@@ -29,7 +30,7 @@ import minimapCrewmate from '@/assets/buttons/minimapCrewmate.png';
 
     <KeyList>
       <KeyItem name="選択" icon={trackButton}>位置を追跡するプレイヤーを選びます。「タスクフェイズ中の追跡対象の変更」がオンの部屋では、選びなおすと追跡する相手を変えられます。</KeyItem>
-      <KeyItem name="矢印">追跡している相手を指す白い矢印が見えます。「インポスターの追跡」がオンの部屋では、インポスターを指す赤い矢印も見えます。矢印が指す位置は設定された秒数ごとに更新されます。</KeyItem>
+      <KeyItem name="矢印" icon={trackArrow}>追跡している相手を指す白い矢印が見えます。「インポスターの追跡」がオンの部屋では、インポスターを指す赤い矢印も見えます。矢印が指す位置は設定された秒数ごとに更新されます。</KeyItem>
       <KeyItem name="ミニマップ" icon={minimapCrewmate}>「マップ上での追跡対象の表示」がオンの部屋では、追跡しているプレイヤーの位置がミニマップに表示されます。</KeyItem>
       <KeyItem name="タスク追跡" icon={taskTrackButton}>「タスクフェイズ中のタスク追跡」がオンの部屋では、会議中に追跡したタスクの進み具合を、会議のあとにも確認できます。</KeyItem>
     </KeyList>

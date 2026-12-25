@@ -1,0 +1,409 @@
+{
+ "role.agent.ability.agent": [
+  "agentButton.png"
+ ],
+ "role.amalgam.ability.amalgam": [
+  "amalgamButton.png"
+ ],
+ "role.arsonist.ability.douse": [
+  "douseButton.png"
+ ],
+ "role.arsonist.ability.ignite": [
+  "igniteButton.png"
+ ],
+ "role.berserker.ability.berserk": [
+  "berserkButton.png"
+ ],
+ "role.berserker.ability.calmDown": [
+  "berserkCalmButton.png"
+ ],
+ "role.bubblegun.ability.equip": [
+  "bubblegunButton.png"
+ ],
+ "role.bubblegun.ability.kill": [
+  "bubblegunKillButton.png"
+ ],
+ "role.busker.ability.pseudocide": [
+  "buskPseudocideButton.png"
+ ],
+ "role.busker.ability.revive": [
+  "buskReviveButton.png"
+ ],
+ "role.camouflager.ability.camo": [
+  "camoButton.png"
+ ],
+ "role.cannon.ability.cannon": [
+  "cannonButton.png"
+ ],
+ "role.cannon.ability.mark": [
+  "markButton.png"
+ ],
+ "role.cleaner.ability.clean": [
+  "cleanButton.png"
+ ],
+ "role.climber.ability.hookshot": [
+  "gustHookButton.png"
+ ],
+ "role.collator.ability.meeting": [
+  "collatorSampleButton.png"
+ ],
+ "role.collator.ability.sample": [
+  "collatorSampleButton.png"
+ ],
+ "role.comet.ability.blaze": [
+  "boostButton.png"
+ ],
+ "role.creeping.ability.depoison": [
+  "depoisonConsole-0.png"
+ ],
+ "role.creeping.ability.poison": [
+  "poisonButton.png"
+ ],
+ "role.cupid.ability.laser": [
+  "cupidStringButton.png"
+ ],
+ "role.cupid.ability.lover": [
+  "cupidLoverButton.png"
+ ],
+ "role.dancer.ability.dance": [
+  "danceButton.png"
+ ],
+ "role.dancer.ability.danceKill": [
+  "danceKillButton.png"
+ ],
+ "role.destroyer.ability.leftEvidence": [
+  "bloodPuddle.png"
+ ],
+ "role.disturber.ability.disturb": [
+  "disturbButton.png"
+ ],
+ "role.disturber.ability.place": [
+  "elecPolePlaceButton.png"
+ ],
+ "role.doctor.ability.vital": [],
+ "role.doppelganger.ability.despawn": [
+  "doppelgangerDespawnButton.png"
+ ],
+ "role.doppelganger.ability.map": [
+  "decoyMapCrewmateButton.png"
+ ],
+ "role.doppelganger.ability.swap": [
+  "doppelgangerSwapButton.png"
+ ],
+ "role.echo.ability.action": [
+  "echoIcon.png"
+ ],
+ "role.echo.ability.echo": [
+  "echoButton.png"
+ ],
+ "role.effacer.ability.efface": [
+  "effaceButton.png"
+ ],
+ "role.evilTracker.ability.arrow.onlyTarget": [
+  "documentsArrow.png"
+ ],
+ "role.evilTracker.ability.arrow.withImpostor": [
+  "documentsArrow.png"
+ ],
+ "role.evilTracker.ability.task": [
+  "taskTrackButton.png"
+ ],
+ "role.evilTracker.ability.track.canChange": [
+  "trackButton.png"
+ ],
+ "role.evilTracker.ability.track.cannotChange": [
+  "trackButton.png"
+ ],
+ "role.evilTracker.ability.track.minimap": [
+  "documentsMinimapCrewmate.png"
+ ],
+ "role.evilTrapper.ability.killTrap": [
+  "killTrap.png"
+ ],
+ "role.evilTrapper.ability.killTrapBroken": [
+  "killTrapBroken.png"
+ ],
+ "role.fixer.ability.blocked": [
+  "meetingNoSignalPlayer.png"
+ ],
+ "role.fixer.ability.jamming": [
+  "meetingButtons-7.png"
+ ],
+ "role.gambler.ability.deceive": [
+  "deceiveButton.png"
+ ],
+ "role.gimlet.ability.drill": [
+  "drillButton.png"
+ ],
+ "role.graffiti.ability.draw": [
+  "graffitiButton.png"
+ ],
+ "role.hadar.ability.dive": [
+  "hadarHideButton.png"
+ ],
+ "role.hadar.ability.evidence": [
+  "hadarEvidence-0.png"
+ ],
+ "role.hadar.ability.gush": [
+  "hadarAppearButton.png"
+ ],
+ "role.hadar.ability.gush.vent": [
+  "hadarAppearButton.png"
+ ],
+ "role.havoc.ability.devour": [
+  "havocDevourButton.png"
+ ],
+ "role.havoc.ability.devouredCorpse": [
+  "havocGuageIcon.png"
+ ],
+ "role.havoc.ability.havoc": [
+  "havocButton.png"
+ ],
+ "role.illusioner.ability.morph": [
+  "morphButton.png"
+ ],
+ "role.illusioner.ability.paint": [
+  "paintButton.png"
+ ],
+ "role.illusioner.ability.sample": [
+  "sampleButton.png"
+ ],
+ "role.investigator.ability.investigate": [
+  "investigatorButton.png"
+ ],
+ "role.jailer.ability.iconColor.both": [
+  "documentsMinimapCrewmate.png"
+ ],
+ "role.jailer.ability.iconColor.deadBodyOnly": [
+  "documentsMinimapCrewmate.png"
+ ],
+ "role.jailer.ability.iconColor.impostorOnly": [
+  "documentsMinimapCrewmate.png"
+ ],
+ "role.jekyllAndHyde.ability.drug": [
+  "jekyllDrugButton.png"
+ ],
+ "role.jester.ability.drag": [
+  "dragAndDropButton.png"
+ ],
+ "role.jester.ability.perk": [
+  "jesterPerkButton.png"
+ ],
+ "role.justice.ability.meeting": [
+  "meetingButtons-2.png"
+ ],
+ "role.madmate.ability.suicide": [
+  "madmateSuicideButton.png"
+ ],
+ "role.marionette.ability.destroy": [
+  "decoyDestroyButton.png"
+ ],
+ "role.marionette.ability.monitor": [
+  "decoyMonitorButton.png"
+ ],
+ "role.marionette.ability.place": [
+  "decoyButton.png"
+ ],
+ "role.marionette.ability.swap": [
+  "decoySwapButton.png"
+ ],
+ "role.morphing.ability.morph": [
+  "morphButton.png"
+ ],
+ "role.morphing.ability.sample": [
+  "sampleButton.png"
+ ],
+ "role.navvy.ability.seal": [
+  "closeVentButton.png"
+ ],
+ "role.necromancer.ability.drag": [
+  "dragAndDropButton.png"
+ ],
+ "role.necromancer.ability.revive": [
+  "reviveButton.png"
+ ],
+ "role.niceTracker.ability.track": [
+  "trackNiceButton.png"
+ ],
+ "role.niceTrapper.ability.commTrap": [
+  "commTrap.png"
+ ],
+ "role.nightmare.ability.nightmare": [
+  "nightmareButton.png"
+ ],
+ "role.nightmare.ability.place": [
+  "nightmarePlaceButton.png"
+ ],
+ "role.nighty.ability.place": [
+  "blindTrapButton.png"
+ ],
+ "role.oracle.ability.oracle": [
+  "oracleButton.png"
+ ],
+ "role.painter.ability.paint": [
+  "paintButton.png"
+ ],
+ "role.painter.ability.sample": [
+  "sampleButton.png"
+ ],
+ "role.paparazzo.ability.camera": [
+  "cameraButton.png"
+ ],
+ "role.phosphorus.ability.lantern": [
+  "lanternButton.png"
+ ],
+ "role.phosphorus.ability.place": [
+  "lanternPlaceButton.png"
+ ],
+ "role.plague.ability.infect": [
+  "infectButton.png"
+ ],
+ "role.plague.ability.plant": [
+  "plaguePod-1.png"
+ ],
+ "role.plague.ability.use": [
+  "plagueSampleButton.png"
+ ],
+ "role.provocateur.ability.embroil": [
+  "embroilButton.png"
+ ],
+ "role.psychic.ability.search": [
+  "searchButton.png"
+ ],
+ "role.quack.ability.vital": [
+  "impostorVitalsButton.png"
+ ],
+ "role.raider.ability.equip": [
+  "axeButton.png"
+ ],
+ "role.raider.ability.kill": [
+  "vanillaKillButton.png"
+ ],
+ "role.reaper.ability.drag": [
+  "dragAndDropButton.png"
+ ],
+ "role.reaper.ability.drag.cannotEnter": [
+  "dragAndDropButton.png"
+ ],
+ "role.rokurokubi.ability.reset": [
+  "rokurokubiResetButton.png"
+ ],
+ "role.rokurokubi.ability.rokurokubi": [
+  "rokurokubiButton.png"
+ ],
+ "role.scarlet.ability.favorite": [
+  "flirtatiousMainButton.png"
+ ],
+ "role.scarlet.ability.flirt": [
+  "flirtatiousSubButton.png"
+ ],
+ "role.scarlet.ability.hourglass": [
+  "hourglassButton.png"
+ ],
+ "role.scarlet.ability.meeting": [
+  "flirtatiousMeetingButton.png"
+ ],
+ "role.sculptor.ability.map": [
+  "decoyMapImpostorButton.png"
+ ],
+ "role.sculptor.ability.sample": [
+  "sampleButton.png"
+ ],
+ "role.sheriff.ability.kill": [
+  "sheriffKillButton.png"
+ ],
+ "role.sheriff.ability.seal": [
+  "lockedButton.png"
+ ],
+ "role.slip.ability.slip": [
+  "evilSlipButton.png",
+  "niceSlipButton.png"
+ ],
+ "role.snatcher.ability.clock.meeting": [
+  "snatcherClockButton.png"
+ ],
+ "role.snatcher.ability.clock.taskPhase": [
+  "snatcherClockButton.png"
+ ],
+ "role.snatcher.ability.snatch.meeting": [
+  "meetingButtons-6.png"
+ ],
+ "role.snatcher.ability.snatch.taskPhase": [
+  "snatchButton.png"
+ ],
+ "role.sniper.ability.equip": [
+  "snipeButton.png"
+ ],
+ "role.sniper.ability.kill": [
+  "vanillaKillButton.png"
+ ],
+ "role.spectre.ability.fries": [
+  "spectreDish-1.png"
+ ],
+ "role.spectre.ability.vanish": [
+  "spectreButton.png"
+ ],
+ "role.spectre.follower.ability.fries": [
+  "spectreDish-1.png"
+ ],
+ "role.spectre.immoralist.ability.alive": [
+  "immoralistAliveButton.png"
+ ],
+ "role.spectre.immoralist.ability.dead": [
+  "immoralistDeadButton.png"
+ ],
+ "role.spectre.immoralist.ability.suicide": [
+  "immoralistSuicideButton.png"
+ ],
+ "role.stirrer.ability.fakeSabo": [
+  "fakeSaboButton.png"
+ ],
+ "role.stirrer.ability.stir": [
+  "stirButton.png"
+ ],
+ "role.superstar.ability.dance": [
+  "superstarButton.png"
+ ],
+ "role.swapper.ability.swap": [
+  "meetingButtons-8.png"
+ ],
+ "role.thurifer.ability.curse": [
+  "thuriferButton.png"
+ ],
+ "role.thurifer.ability.impute": [
+  "thuriferButton.png"
+ ],
+ "role.trapper.ability.accelTrap": [
+  "accelTrap.png"
+ ],
+ "role.trapper.ability.decelTrap": [
+  "decelTrap.png"
+ ],
+ "role.ubiquitous.ability.callBack": [
+  "droneCallBackButton.png"
+ ],
+ "role.ubiquitous.ability.doorHack": [
+  "droneHackButton.png"
+ ],
+ "role.ubiquitous.ability.drone": [
+  "droneButton.png"
+ ],
+ "role.vanity.ability.kill": [
+  "sheriffKillButton.png"
+ ],
+ "role.vulture.ability.eat": [
+  "eatButton.png"
+ ],
+ "role.whammy.ability.minigame": [
+  "balloonConsole.png"
+ ],
+ "role.whammy.ability.place": [
+  "balloonButton.png"
+ ],
+ "role.zeal.ability.absorb": [
+  "zealButton.png"
+ ],
+ "role.zeal.ability.kill": [
+  "vanillaKillButton.png"
+ ]
+}
