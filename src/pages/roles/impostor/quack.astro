@@ -5,6 +5,7 @@ import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import impostorVitalsButton from '@/assets/buttons/impostorVitalsButton.png';
 ---
 
 <RoleLayout
@@ -25,7 +26,7 @@ import Tips from '@/components/tips.astro';
     </Ability>
 
     <KeyList>
-      <KeyItem name="バイタル">バイタルを開きます。</KeyItem>
+      <KeyItem name="バイタル" icon={impostorVitalsButton}>バイタルを開きます。</KeyItem>
     </KeyList>
 
     <Tips>

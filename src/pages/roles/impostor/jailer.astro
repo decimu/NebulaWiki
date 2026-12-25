@@ -5,6 +5,7 @@ import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import minimapCrewmate from '@/assets/buttons/documentsMinimapCrewmate.png';
 ---
 
 <RoleLayout
@@ -27,7 +28,7 @@ import Tips from '@/components/tips.astro';
     </Ability>
 
     <KeyList>
-      <KeyItem name="ミニマップ">「アドミン上での死体の識別」がオンの部屋では死体が灰色で、「アドミン上でのインポスターの識別」がオンの部屋ではインポスターが赤色で表示されます。</KeyItem>
+      <KeyItem name="ミニマップ" icon={minimapCrewmate}>「アドミン上での死体の識別」がオンの部屋では死体が灰色で、「アドミン上でのインポスターの識別」がオンの部屋ではインポスターが赤色で表示されます。</KeyItem>
     </KeyList>
 
     <Tips>

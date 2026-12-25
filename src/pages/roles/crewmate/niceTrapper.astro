@@ -5,9 +5,9 @@ import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
-import accelTrapButton from '@/assets/buttons/accelTrapButton.png';
-import decelTrapButton from '@/assets/buttons/decelTrapButton.png';
-import commTrapButton from '@/assets/buttons/commTrapButton.png';
+import accelTrap from '@/assets/buttons/accelTrap.png';
+import decelTrap from '@/assets/buttons/decelTrap.png';
+import commTrap from '@/assets/buttons/commTrap.png';
 ---
 
 <RoleLayout
@@ -29,9 +29,9 @@ import commTrapButton from '@/assets/buttons/commTrapButton.png';
     </Ability>
 
     <KeyList>
-      <KeyItem name="加速トラップ" icon={accelTrapButton}>踏むと移動速度が上昇するトラップです。</KeyItem>
-      <KeyItem name="減速トラップ" icon={decelTrapButton}>踏むと移動速度が低下するトラップです。</KeyItem>
-      <KeyItem name="探知トラップ" icon={commTrapButton}>ほかのプレイヤーからは見えないトラップです。プレイヤーが踏むと、ナイストラッパーは矢印で通知を受け取ります。</KeyItem>
+      <KeyItem name="加速トラップ" icon={accelTrap}>踏むと移動速度が上昇するトラップです。</KeyItem>
+      <KeyItem name="減速トラップ" icon={decelTrap}>踏むと移動速度が低下するトラップです。</KeyItem>
+      <KeyItem name="探知トラップ" icon={commTrap}>ほかのプレイヤーからは見えないトラップです。プレイヤーが踏むと、ナイストラッパーは矢印で通知を受け取ります。</KeyItem>
     </KeyList>
 
     <Tips>
