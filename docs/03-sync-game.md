@@ -480,4 +480,4 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 24 column 3 (char 72
 [ERROR] [build] Caught error rendering /roles/crewmate/agent: Error: unknown role: crewmates/agent
 ```
 
-`roles.json` に無い役職を、ページが参照しています。役職を消したあとなら「役職が消えたとき」の手順2 と 5 を、消したつもりが無いなら `git diff src/data/roles.json` で、消えた役職が無いかを確かめます。
+`roles.json` に無い役職を、ページが参照しています。役職を消したあとなら「役職が消えたとき」の手順2 と 5 を、消したつもりが無いなら `git diff src/data/roles.json` で、消えた役職が無いかを確かめます。ログの読み方は [エラーの読み方](errors.md) にあります。

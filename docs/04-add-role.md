@@ -18,7 +18,7 @@
 | 手順 | 触るファイル（サンプルの場合） |
 | --- | --- |
 | 1. ID とフォルダを確かめる | なし |
-| 2. 似た役職のページを複製する | `src/pages/roles/crewmate/sample.astro`（新しく作る） |
+| 2. ひな形を複製する | `src/pages/roles/crewmate/sample.astro`（新しく作る） |
 | 3. 紹介文を書く | 同上 |
 | 4. 能力の解説を書く | 同上 |
 | 5. ボタン画像を取り出して、ボタンの説明を書く | 同上と `src/assets/buttons/sampleKillButton.png`（ツールが書き出す） |
@@ -45,28 +45,51 @@
 | `modifiers` | `src/pages/roles/modifier/` |
 | `ghostRoles` | `src/pages/roles/ghost/` |
 
-## 2. 似た役職のページを複製する
+## 2. ひな形を複製する
 
-1. 同じフォルダから、形の近い役職のページを1つ選びます。ボタンのある役職なら `crewmate/sheriff.astro`、ボタンの無い役職なら `crewmate/bait.astro`、モディファイアなら `modifier/bloody.astro`、幽霊役職なら `ghost/clog.astro` が短くて見やすい例です。
-2. 選んだファイルを同じフォルダに複製し、名前を「ID の後半 + `.astro`」に変えます。サンプルなら `src/pages/roles/crewmate/sample.astro` です。大文字と小文字も ID とそろえます（ID が `crewmates/niceGuesser` なら `niceGuesser.astro`）。
+役職ページのひな形が、陣営ごとに `templates/` フォルダにあります。どの役職ページにも共通の形が入っていて、書き換える場所には `TODO` という目印が付いています。
+
+| 陣営 | ひな形 | 複製する先のフォルダ |
+| --- | --- | --- |
+| クルーメイト | `templates/crewmate.astro` | `src/pages/roles/crewmate/` |
+| インポスター | `templates/impostor.astro` | `src/pages/roles/impostor/` |
+| 第三陣営 | `templates/neutral.astro` | `src/pages/roles/neutral/` |
+| モディファイア | `templates/modifier.astro` | `src/pages/roles/modifier/` |
+| 幽霊役職 | `templates/ghost.astro` | `src/pages/roles/ghost/` |
+
+1. 陣営のひな形を、手順1 で決めたフォルダに複製し、名前を「ID の後半 + `.astro`」にします。サンプルなら `src/pages/roles/crewmate/sample.astro` です。大文字と小文字も ID とそろえます（ID が `crewmates/niceGuesser` なら `niceGuesser.astro`）。
 
    PowerShell なら、次の1行で複製できます。
 
    ```powershell
-   Copy-Item src\pages\roles\crewmate\sheriff.astro src\pages\roles\crewmate\sample.astro
+   Copy-Item templates\crewmate.astro src\pages\roles\crewmate\sample.astro
    ```
 
    エクスプローラーで複製するときは、拡張子を表示する設定にしておきます。隠れたままだと、`sample.astro.astro` という名前になることがあります。
-3. 複製したファイルを開き、`<RoleLayout` のすぐ次の行にある `id` を、新しい役職の ID に書き換えます。
+2. 複製したファイルを開き、`<RoleLayout` のすぐ次の行にある `id` の `TODO` を、新しい役職の ID の後半に書き換えます。
 
    ```astro
    <RoleLayout
      id="crewmates/sample"
    ```
 
-4. ブラウザで、手元のサイトの `/NebulaWiki/roles/crewmate/sample/` を開きます。新しい役職の名前、アイコン、キャッチコピー、勝利条件が出ていれば成功です。本文はまだ複製元のままです。
+3. ブラウザで、手元のサイトの `/NebulaWiki/roles/crewmate/sample/` を開きます。新しい役職の名前、アイコン、キャッチコピー、勝利条件が出ていれば成功です。本文には、`TODO:` で始まる仮の文が出ています。次の手順から、これを上から順に書き換えます。
+
+   `unknown role: crewmates/TODO` というエラーの画面が出たときは、`id` がまだ書き換わっていません。
 
 名前から勝利条件までと、ページの下のほうの設定項目は、役職データから自動で出ています。ページのファイルには書きません。
+
+ひな形は、陣営ごとに次の点が違います。
+
+| ひな形 | ほかとの違い |
+| --- | --- |
+| `crewmate.astro`、`impostor.astro`、`neutral.astro` | ID の前半と、例に使っている役職だけが違います |
+| `modifier.astro` | ボタンの説明（`<KeyList>`）がありません。能力の名前の左に出る種類（`label`）が「モディファイアの特徴」になっています |
+| `ghost.astro` | `label` が「幽霊役職の特徴」になっています。能力の説明の最初に、どの陣営の役職で死亡したプレイヤーに割り当てられるかを書く段落があります |
+
+ひな形の先頭にある `//` で始まる行は、使い方の説明です。ページには出ません。書き終わったら消します。
+
+書き上がったページを手本にしたいときは、いまある役職のページを開いて見比べます。ボタンのある役職なら `crewmate/sheriff.astro`、ボタンの無い役職なら `crewmate/bait.astro`、モディファイアなら `modifier/bloody.astro`、幽霊役職なら `ghost/clog.astro` が短くて見やすい例です。
 
 ## 3. 紹介文を書く
 
@@ -84,9 +107,13 @@
 
 ## 4. 能力の解説を書く
 
-本文の材料は、本体の言語ファイルにあります。場所は `NebulaPluginNova\Resources\Addons\DefaultLanguage\Language\Japanese\Roles\` の下で、陣営ごとのフォルダ（`Crewmate`、`Impostor`、`Neutral`、`Modifier`、`Ghost`）に役職ごとの `.dat` があります。ナイスとイビルで共通の役職は `Complex` フォルダにあります。
+能力の解説は、本体の言語ファイルを見ながら書きます。
 
-シェリフ（`Crewmate\Sheriff.dat`）を例に、言語ファイルとページの対応を示します。
+言語ファイルは、ゲームの中に出る文を、本体がまとめて持っているファイルです。役職の名前、ヘルプ画面に出る能力の説明、設定項目の名前などが、`"キー" : "文"` の形で1行ずつ入っています。キーは、その文がどこで使われるかを表す名前です。
+
+場所は、本体のソース（Nebula-Public）の `NebulaPluginNova\Resources\Addons\DefaultLanguage\Language\Japanese\Roles\` の下です。陣営ごとのフォルダ（`Crewmate`、`Impostor`、`Neutral`、`Modifier`、`Ghost`）に、役職ごとの `.dat` があります。メモ帳やエディタで開けます。ナイスとイビルで共通の役職は `Complex` フォルダにあります。
+
+シェリフの言語ファイル（`Crewmate\Sheriff.dat`）を例に、どのキーの文をページのどこに使うかを示します。
 
 | 言語ファイルのキー | 中身の例 | ページで使う場所 |
 | --- | --- | --- |
@@ -96,7 +123,13 @@
 | `options.role.sheriff.…` | 設定項目の名前と説明 | ページには書かない（03 で取り込み、自動で出る） |
 
 1. `<Ability>` の `name` を、言語ファイルの能力の名前に書き換えます。
-2. `<Ability>` の中に、能力の説明を `<p>` の段落で書きます。言語ファイルの文をそのまま写すのではなく、はじめて読む人にわかる文に書き直します。
+2. `<Ability>` の中に、能力の説明を `<p>` の段落で書きます。
+
+   言語ファイルの文は、ゲームの中のヘルプに出す短い文です。そのまま写さずに、ゲームをまだ知らない人が読んでもわかる文に書き直します。
+
+   - `<title>キル</title>` のようなタグや、行の頭の `・` は写しません。
+   - 省かれている主語や条件を補います（「誰が」「どんなときに」）。
+   - 設定で変わる数字は書かず、設定項目の名前で指します（下の「文章をそろえるための決まり」）。
 
    ```astro
    <Ability name="能力の名前">
@@ -111,9 +144,9 @@
 
 ## 5. ボタン画像を取り出して、ボタンの説明を書く
 
-ボタンの無い役職では、この手順の代わりに、`<KeyList>` から `</KeyList>` までと、ファイルの先頭にある `KeyItem`、`KeyList`、ボタン画像の import の行を消します。
+ボタンの無い役職では、この手順の代わりに、`<KeyList>` から `</KeyList>` までを消します。ファイルの先頭にある `KeyItem` と `KeyList` の import の行と、`// import sampleButton …` の行も消します。
 
-複製元にボタンの説明が無かったとき（ベイトやブラッディを複製したとき）は、この章の「完成したページの例」から、`<KeyList>` の部分と、`KeyItem`、`KeyList`、ボタン画像の import の行を写してから始めます。
+モディファイアのひな形には `<KeyList>` がありません。ボタンのあるモディファイアでは、この章の「完成したページの例」から、`<KeyList>` の部分と、`KeyItem`、`KeyList`、ボタン画像の import の行を写してから始めます。
 
 1. 画像をツールに取り出させます。本体のヘルプ画面がその役職の能力に付けている画像が、`src/assets/buttons/` に書き出されます。
 
@@ -128,13 +161,13 @@
    ```
 
 2. 書き出された画像の名前を控えます。上の一覧の左が画像のファイル名、右がどの能力の画像か（言語ファイルのキー）です。同じ対応は `src/data/help-images.json` にもあります。本体のヘルプに画像が無い能力は、画像なしで書きます（`icon` を付けません）。
-3. ファイルの先頭にあるボタン画像の import の行を、書き出された画像に書き換えます。ボタンが複数あるときは、行を増やします。
+3. ファイルの先頭にある `// import sampleButton from '@/assets/buttons/sampleButton.png';` の行から、先頭の `// ` を消します。`//` で始まる行はコメントで、消すとその行が働くようになります。続けて、`sampleButton`（2か所）を、書き出された画像の名前に書き換えます。ボタンが複数あるときは、行を増やします。
 
    ```astro
    import sampleKillButton from '@/assets/buttons/sampleKillButton.png';
    ```
 
-4. `<KeyItem>` を書き換えます。`name` はゲーム内のボタンの名前（言語ファイルの `<title>` の部分）、`icon` は import で付けた名前です。
+4. `<KeyItem>` を書き換えます。`name` はゲーム内のボタンの名前（言語ファイルの `<title>` の部分）、`icon` は import で付けた名前です。ひな形の `<KeyItem>` には `icon` が無いので、`name` のあとに足します。
 
    ```astro
    <KeyList>
@@ -244,7 +277,11 @@ NEW と SNAPSHOT の目印は、役職が入った日と、取り込んだ本体
 
 ## 11. 確かめる
 
-1. 新しい役職のページを上から下まで読み、複製元の文が残っていないことを確かめます。
+1. 新しい役職のページを上から下まで読み、`TODO` で始まる仮の文が残っていないことを確かめます。次のコマンドで何も表示されなければ、残っていません。ひな形の先頭にあった `//` の説明の行も、ここで消しておきます。
+
+   ```powershell
+   git grep -n --untracked "TODO" -- src/pages
+   ```
 2. ブラウザの幅を狭めて、スマホの幅でも読めることを確かめます。
 3. 役職一覧を開き、新しい役職のタイルを押します。役職ページが開けば成功です。ページが見つからない（404）ときは、ファイルを置いたフォルダと名前が ID と合っていません。
 4. 検索ボックスに、役職の名前と、本文に書いたことばを入れます。どちらでも新しい役職が出れば成功です。
@@ -422,11 +459,15 @@ git grep -n "crewmates/bait" -- src tools
 
 ブラウザが「An error occurred.」という画面になったときと、`bun run build` が `[ERROR]` で止まったときは、エラーの文を次の表でさがします。ブラウザのエラー画面は、直して保存すると、数秒で元のページに戻ります。
 
+エラーの画面とログのどこを読めばよいか、直す場所をどうさがすかは、[エラーの読み方](errors.md) にあります。
+
 | エラーの文 | 原因 | 直し方 |
 | --- | --- | --- |
 | `unknown role: crewmates/sample` | ページの `id`、`related`、`<RoleLink>` に書いた ID が役職データに無い | ID のつづりを `roles.json` と見比べる。前半は `crewmates` のように ID の形（フォルダの名前 `crewmate` ではない）。データがまだ無いなら 03 に戻る |
+| `unknown role: crewmates/TODO` | ひな形の `id` を書き換えていない | `<RoleLayout` のすぐ次の行の `id` を、新しい役職の ID にする |
 | `Cannot find module '@/assets/buttons/sampleKillButton.png' imported from '…/sample.astro'`（ビルドでは `Rolldown failed to resolve import "@/assets/buttons/…"`） | import に書いた画像が `src/assets/buttons/` に無い | 画像を置く。名前のつづりと大文字小文字を import の行とそろえる |
-| `RoleLink is not defined`（`KeyItem` など、ほかの部品の名前でも同じ） | 使っている部品の import の行が、ファイルの先頭に無い | 複製元のページから、その部品の import の行を写す |
+| `RoleLink is not defined`（`KeyItem` など、ほかの部品の名前でも同じ） | 使っている部品の import の行が、ファイルの先頭に無い | ひな形か、ほかの役職のページから、その部品の import の行を写す |
+| `sampleKillButton is not defined`（画像の名前のとき） | `icon={…}` に書いた名前の import の行が無いか、行の先頭に `//` が残っている。名前のつづりが import の行と違う | import の行の先頭の `//` を消し、`icon` と import の名前をそろえる |
 | `Image's and getImage's src parameter must be an imported image or a URL, it cannot be a string filepath.` | `icon="sampleKillButton.png"` のように、画像の名前を文字で渡した | `icon={sampleKillButton}` のように、import で付けた名前を `{ }` で渡す |
 | `Expected corresponding JSX closing tag for 'Ability'.`（`'p'` など、ほかのタグでも同じ） | 閉じタグ（`</Ability>`）が無い | エラーに出る行番号の少し上で、閉じ忘れをさがす |
 | `Cannot read properties of undefined (reading 'map')`（`'replaceAll'`、`'slice'`、`'key'`、`'split'`、`'localeCompare'` でも同じ） | `roles.json` に手で足した項目に、書いていないものがある | 「役職データに手で1件足す」の表を見て、11個とも書く |

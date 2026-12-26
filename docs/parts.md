@@ -46,6 +46,7 @@ import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
 </RoleLayout>
 ```
 
+- 新しいページは、この形が入ったひな形（`templates/` の陣営ごとのファイル）を複製して作ります。手順は [役職を足す](04-add-role.md) にあります。
 - 先頭の `---` で挟まれた部分で、このページが使う部品とボタン画像を読み込みます（import）。使う部品の行が無いと、`RoleLink is not defined` のようなエラーになります。使わない部品の行が残っていても、エラーにはなりません。
 - `<RoleLayout>` から `</RoleLayout>` までが、ページの中身です。
 - 本文の中で使う `<p>`、`<br />`、太字、リンクの書き方は、[役職ページの文面を直す](02-edit-page.md) の「本文の書き方」にあります。
