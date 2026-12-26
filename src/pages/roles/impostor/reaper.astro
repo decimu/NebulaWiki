@@ -10,10 +10,7 @@ import dragAndDropButton from '@/assets/buttons/dragAndDropButton.png';
 
 <RoleLayout
   id="impostors/reaper"
-  related={[
-    { title: '死体を運べる役職', ids: ['crewmates/necromancer', 'neutral/jester', 'ghostRoles/poltergeist'] },
-    { title: '死体を消す役職', ids: ['impostors/cleaner', 'impostors/viper', 'impostors/destroyer', 'neutral/vulture'] },
-  ]}
+  relatedGroups={['erase-body']}
 >
   <Fragment slot="intro">
     <p>死体を運べるインポスターです。<br />死体が見つかる場所は、あなたが決める。ベントからベントへ、誰にも気づかれずに運び去りましょう。</p>

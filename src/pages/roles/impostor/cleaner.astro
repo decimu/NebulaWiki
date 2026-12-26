@@ -10,10 +10,7 @@ import cleanButton from '@/assets/buttons/cleanButton.png';
 
 <RoleLayout
   id="impostors/cleaner"
-  related={[
-    { title: '死体を消す役職', ids: ['impostors/viper', 'impostors/destroyer', 'neutral/vulture'] },
-    { title: '死体を運べる役職', ids: ['impostors/reaper', 'crewmates/necromancer', 'ghostRoles/poltergeist', 'neutral/jester'] },
-  ]}
+  relatedGroups={['carry-body']}
 >
   <Fragment slot="intro">
     <p>死体を消し去れるインポスターです。<br />死体がなければ、通報はされない。証拠を消して、次のキルまでの時間を稼ぎましょう。</p>
