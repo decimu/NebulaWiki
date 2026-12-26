@@ -1,0 +1,45 @@
+---
+// モディファイアのページのひな形です。
+//
+// 使い方（くわしい手順は docs/04-add-role.md）
+//   1. このファイルを src/pages/roles/modifier/ に複製し、名前を「ID の後半 + .astro」にします。
+//   2. TODO と書いてある所を、上から順に書き換えます。
+//   3. 書き終わったら、// で始まる説明の行を消します。
+//
+// TODO の場所と、書く内容
+//   id        役職データ（src/data/roles.json）にある、その役職の id
+//   related   関連する役職の見出しと、役職の id の並び
+//   intro     紹介文。1行目は「〜するモディファイアです。」の形の1文にする
+//   Ability   能力の名前と説明。本体に能力の名前があるときは、label を消す
+//   KeyList   ふつうは無い。ボタンのあるモディファイアは、templates/crewmate.astro から KeyList の部分と import の行を写す
+//   Tips      仕様の補足と、立ち回りのこつ
+//
+// 名前、アイコン、キャッチコピー、勝利条件、設定項目は、役職データから自動で出ます。ここには書きません。
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/TODO"
+  related={[
+    { title: 'TODO: 関連する役職の見出し', ids: ['modifiers/bloody'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>TODO: 何ができる役職かを1文で書きます。<br />TODO: 2行目に、どんな役職かの紹介を書きます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="TODO: 能力の名前" label="モディファイアの特徴">
+      <p>TODO: 能力の説明を書きます。大事な言葉は<b class="font-black">太字</b>にできます。</p>
+      <p>TODO: ほかの役職は<RoleLink id="modifiers/bloody" />のように書くと、リンクと説明カードが付きます。</p>
+    </Ability>
+
+    <Tips>
+      <p>TODO: 立ち回りのこつを、1段落に1つずつ書きます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
