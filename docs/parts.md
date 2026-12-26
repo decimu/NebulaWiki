@@ -63,6 +63,8 @@ import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
 | `shot` | | ページの冒頭に出すゲーム画面のスクリーンショット（import した画像） |
 | `shotNote` | | スクリーンショットがまだ無いときのメモ。`bun dev` で見ているときだけ枠の中に出て、公開されるページには出ない |
 
+背景に薄く出るイラストも、この枠が自動で出します。`src/assets/illustrations/` に、役職 ID の `/` より後ろと同じ名前の絵（`sheriff.png`）がある役職だけに出ます。絵は [本体の更新をデータに取り込む](03-sync-game.md) のツールが作るので、ページのファイルには書きません。
+
 `id` は、必ず `<RoleLayout` のすぐ次に書きます。検索はこの並びを目印にしてページの本文を読み取ります。ほかの項目を先に書くと、ページは表示されますが、本文のことばで検索できなくなります。
 
 `related` の書き方:
