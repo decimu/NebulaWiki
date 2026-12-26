@@ -96,8 +96,8 @@ const groupData = [
     label: 'キル',
     groups: [
       ['remote-kill', '遠隔キル', 'sniper raider rokurokubi cupid bubblegun eviltrapper'],
-      ['mass-kill', '大量キルが狙える', 'bountyhunter gimlet berserker zeal cupid raider havoc'],
-      ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis'],
+      ['mass-kill', '大量キル', 'bountyhunter gimlet berserker zeal cupid raider havoc bubblegun'],
+      ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis guesser damned'],
       ['delayed-kill', '遅延キル', 'creeping thurifer whammy stirrer'],
     ],
   },
@@ -105,10 +105,12 @@ const groupData = [
     label: '死体',
     groups: [
       ['carry-body', '死体を運ぶ', 'reaper necromancer jester poltergeist'],
-      ['erase-body', '死体を消す', 'cleaner viper destroyer bubblegun vulture whammy'],
-      ['find-body', '死体の位置がわかる', 'dancer vulture noisemaker psychic seer havoc jailer'],
+      ['erase-body', '死体を消す', 'cleaner viper destroyer vulture'],
+      ['special-body', '特殊な死体', 'destroyer bubblegun whammy'],
+      ['find-body', '死体の位置がわかる', 'dancer vulture noisemaker psychic seer havoc jailer necromancer'],
       ['revive', '死亡後の蘇生', 'necromancer busker'],
-      ['on-death', '死亡時に発動する', 'bait noisemaker provocateur madmate dyingmessage damned bloody avenger seer lover twin obsessional scarlet sidekick spectrefollower immoralist dancer impostors/jailer'],
+      ['on-death', '死亡時に発動する', 'bait noisemaker dyingmessage damned bloody avenger impostors/jailer'],
+      ['take-along', '道連れ', 'provocateur madmate lover twin obsessional scarlet sidekick spectrefollower immoralist dancer'],
     ],
   },
   {
@@ -116,16 +118,17 @@ const groupData = [
     groups: [
       ['track', '位置を追跡する', 'nicetracker eviltracker bountyhunter avenger spectre scarlet'],
       ['remote-watch', '遠隔で状況を把握する', 'jailer marionette echo ubiquitous doctor quack doppelganger nicetrapper'],
-      ['investigate', '情報を集める', 'investigator collator oracle doctor psychic gambler eviltracker scarlet'],
+      ['investigate', '情報を集める', 'investigator collator oracle doctor psychic gambler eviltracker scarlet nicetrapper'],
       ['guess', '役職を推察する', 'guesser niceguesser evilguesser nemesis snatcher'],
-      ['fake-info', '偽の情報をつくる', 'alien graffiti stirrer noiseghost spy busker'],
+      ['fake-info', '情報の撹乱', 'alien graffiti stirrer noiseghost spy busker hallucination poltergeist'],
+      ['widen-vision', '視界を広げる', 'phosphorus lumine comet spectre investigator superstar'],
     ],
   },
   {
     label: '妨害',
     groups: [
       ['block-move', '移動を妨害する', 'cannon disturber clog navvy eviltrapper nicetrapper'],
-      ['vision', '視界を変える', 'comet phosphorus lumine nighty nightmare spectre investigator superstar'],
+      ['block-vision', '視界を妨害する', 'nighty nightmare superstar'],
       ['device', '端末・設備を妨害する', 'alien navvy havoc'],
       ['task', 'タスク・サボを妨害する', 'whammy stirrer'],
     ],
@@ -134,7 +137,7 @@ const groupData = [
     label: 'だます',
     groups: [
       ['disguise', '見た目を変える', 'camouflager morphing painter illusioner confused superstar'],
-      ['invisible', '透明になる', 'effacer comet spectre hadar'],
+      ['invisible', '透明になる', 'effacer comet spectre'],
       ['fake-player', '偽のプレイヤー', 'doppelganger sculptor marionette hallucination grudge'],
       ['vote', '投票を操作する', 'niceswapper evilswapper mayor tiebreaker fixer justice scarlet'],
       ['swap-role', '役職を操作する', 'snatcher chainshifter amalgam damned jackal cupid'],
@@ -143,7 +146,11 @@ const groupData = [
   {
     // ほかのどのグループにも入らない、その役職だけの能力を持つ役職
     label: 'その他',
-    groups: [['unique', '独自性', 'agent climber niceslip evilslip arsonist opportunist paparazzo plague disclosure extramission secret trilemma']],
+    groups: [
+      ['long-move', '長距離移動ができる', 'hadar marionette doppelganger climber'],
+      ['approach', 'プレイヤーにすり寄る', 'arsonist oracle zeal grudge'],
+      ['unique', 'ユニーク', 'agent niceslip evilslip opportunist paparazzo plague disclosure extramission secret trilemma'],
+    ],
   },
 ];
 
