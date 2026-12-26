@@ -60,18 +60,19 @@ NebulaWiki/
 │   │   ├── roles/ghost/        役職ページ(幽霊役職)
 │   │   ├── roles/groups/       能力グループのページ(1つのファイルから全グループを作ります)
 │   │   ├── search/             検索ページ
+│   │   ├── 404.astro           無い URL を開いたときに出るページ
 │   │   └── assignable.html.ts  旧サイトの URL を新しいページへ送る転送
 │   ├── layouts/            ページの共通の枠(ヘッダーとフッター、役職ページの骨組み)
 │   ├── components/         ページの部品
-│   ├── data/               役職データ(roles.json)、設定項目(options.json)、陣営と能力グループ(meta.ts)
-│   ├── assets/             画像(役職アイコン、ボタン、陣営の紋章、タグ)
+│   ├── data/               役職データ(roles.json)、取り込んだ本体の版(game-source.json)、設定項目(options.json)、陣営と能力グループ(meta.ts)
+│   ├── assets/             画像(役職アイコン、能力の説明の画像、陣営の紋章、タグ)
 │   ├── scripts/            ブラウザで動くスクリプト(検索、説明カードなど)
 │   └── styles/             色と共通のスタイル(global.css)
 ├── public/                 そのまま公開されるファイル(favicon、SNS 用の画像)
-├── tools/                  本体のソースから役職データとアイコンを作り直す Python スクリプト
+├── tools/                  本体のソースから役職データ、アイコン、能力の説明の画像を作り直す Python スクリプト
 ├── legacy/                 旧サイトのファイル。設定項目の説明の元として tools が読みます
 ├── docs/                   このマニュアル
-├── .github/workflows/      公開の自動化(deploy.yml)
+├── .github/workflows/      公開の自動化(deploy.yml)と、能力の説明の画像の確認(check-images.yml)
 ├── astro.config.mjs        サイトの設定(公開先の URL、フォント、手元のサーバーのポート)
 └── package.json、bun.lock  使うパッケージとその版
 ```
@@ -81,3 +82,5 @@ NebulaWiki/
 ## 公開のしくみ
 
 `main` ブランチに入った変更は、GitHub Actions が自動でビルドして GitHub Pages に公開します。push から公開までは1分ほどです。手順と設定は [確かめて公開する](docs/05-publish.md) にあります。
+
+プルリクエストを出すと、能力の説明の画像が本体とそろっているかの確認も自動で動きます。中身は [本体の更新をデータに取り込む](docs/03-sync-game.md) の「能力の説明の画像を合わせる」にあります。
