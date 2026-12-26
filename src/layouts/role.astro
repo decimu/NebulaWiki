@@ -8,7 +8,7 @@ import Options from '@/components/options.astro';
 import RoleIcon from '@/components/role-icon.astro';
 import RoleTile from '@/components/role-tile.astro';
 import Section from '@/components/section.astro';
-import YouTube from '@/components/youtube.astro';
+import Videos from '@/components/videos.astro';
 import optionData from '@/data/options.json';
 import { docOf, factionHref, factionName, factionOf, groupHref, groupsOf, lighten, markOf, roleById, sharesName, tagByKey } from '@/data/meta';
 
@@ -18,8 +18,8 @@ interface Props {
   shot?: ImageMetadata;
   shotNote?: string;
   related?: { title: string; ids: string[] }[];
-  // 関連動画（YouTube）。投稿者の許可を取ったものだけを入れる。無ければセクションごと出ない
-  videos?: { id: string; title: string; by?: string; url?: string }[];
+  // 関連動画（YouTube）。Nebula on the Ship の公式チャンネルの動画を入れる。無ければセクションごと出ない
+  videos?: { id: string; title: string }[];
 }
 
 const { id, shot, shotNote, related = [], videos = [] } = Astro.props;
@@ -164,9 +164,7 @@ const wins =
     {
       videos.length > 0 && (
         <Section id="videos" title="関連動画">
-          <div class="mt-3.5 flex flex-col gap-6">
-            {videos.map((v) => <YouTube {...v} />)}
-          </div>
+          <Videos videos={videos} />
         </Section>
       )
     }

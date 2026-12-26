@@ -74,11 +74,16 @@ related={[
 ]}
 ```
 
-`videos` の書き方です。`id` は動画の URL（`https://www.youtube.com/watch?v=XXXXXXXXXXX`）の `v=` のあとの11文字、`by` は投稿者の名前、`url` は投稿者のチャンネルか動画のページです。`by` と `url` は省けます。載せるのは、投稿者の許可を取った動画だけにします。
+`videos` の書き方です。`id` は動画の URL（`https://www.youtube.com/watch?v=XXXXXXXXXXX`）の `v=` のあとの11文字、`title` は動画の題です。載せるのは、Nebula on the Ship の公式チャンネルの動画だけにします。
 
 ```astro
-videos={[{ id: 'XXXXXXXXXXX', title: '動画の題', by: '投稿者の名前', url: 'https://www.youtube.com/@example' }]}
+videos={[
+  { id: 'XXXXXXXXXXX', title: '1本目の動画の題' },
+  { id: 'YYYYYYYYYYY', title: '2本目の動画の題' },
+]}
 ```
+
+1本だけ書くと、動画と題がそのまま出ます。2本以上書くと、大きな動画の下に、全部の動画の小さな画像と題が並びます。小さな画像を押すか、動画を横に払うと、その動画に切り替わります。小さな画像は YouTube から自動で読み込むので、用意しなくてかまいません。
 
 `<RoleLayout>` の中には、2種類の中身を書きます。
 
@@ -261,7 +266,7 @@ import HintItem from '@/components/hint-item.astro';
 
 | 部品 | 役割 |
 | --- | --- |
-| `youtube.astro` | 関連動画の埋め込み。`RoleLayout` の `videos` から使われる |
+| `videos.astro`、`youtube.astro` | 関連動画の並びと、YouTube の埋め込み。`RoleLayout` の `videos` から使われる。2本以上のときの切り替えは `src/scripts/videos.ts`（Embla Carousel） |
 | `options.astro` | 設定項目の一覧。`src/data/options.json` から出る |
 | `role-tile.astro`、`role-card.astro`、`role-icon.astro` | 役職タイル、説明カード、アイコン。役職データから出る |
 | `mark-label.astro` | NEW と SNAPSHOT の目印。役職タイルの左上と、役職ページのタグの並びに自動で出る（[役職を足す](04-add-role.md) の「NEW の目印を確かめる」） |
