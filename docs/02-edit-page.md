@@ -12,7 +12,7 @@
 2. URL の `roles/` から後ろを、`src/pages/roles/` の下のファイルに読み替えます。シェリフなら `src/pages/roles/crewmate/sheriff.astro` です。
 3. そのファイルをエディタで開きます。上のほうに `id="crewmates/sheriff"` と書いてあれば、目当てのファイルです。
 
-   ![エディタで sheriff.astro を開いた画面。左の一覧で src/pages/roles/crewmate の中の sheriff.astro を選んであり、13行目に id="crewmates/sheriff" がある](images/02-editor-file.png)
+   ![エディタで sheriff.astro を開いた画面。左の一覧で src/pages/roles/crewmate の中の sheriff.astro を選んであり、14行目に id="crewmates/sheriff" がある](images/02-editor-file.png)
 
    画面は Visual Studio Code 系のエディタの例です。左の一覧で `src`、`pages`、`roles`、`crewmate` の順に開くと、ファイルが見つかります。色やアイコンは設定で変わります。
 
@@ -85,7 +85,7 @@ ID の後半、ファイルの名前、URL の最後の部分は、大文字と�
 
    Visual Studio Code 系のエディタでは、直した行の行番号の横に印が付きます。保存すると、変えたファイルの名前の横に `M` が付きます。どちらの印も、コミットすると消えます。
 
-   ![直したあとのエディタの画面。38行目の行番号の横に印が付き、左の一覧の sheriff.astro の横に M が付いている](images/02-editor-edited.png)
+   ![直したあとのエディタの画面。40行目の行番号の横に印が付き、左の一覧の sheriff.astro の横に M が付いている](images/02-editor-edited.png)
 
 5. 文が思ったとおりに出ているかを、ブラウザで読んで確かめます。
 
