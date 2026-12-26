@@ -193,7 +193,9 @@
 
 ## 7. 関連する役職を書く
 
-1. `related` を書き換えます。見出し（`title`）と、役職の ID の並び（`ids`）の組を、1つから3つ書きます。
+「関連する役職」のうち、能力グループと同じ顔ぶれの見出し（「死体を消す役職」など）は、次の「8. 能力グループに入れる」を済ませると自動で出ます。ここで書くのは、能力グループに無い関係だけです。書くものが無ければ、`related={[` から `]}` までを消します。
+
+1. `related` を書き換えます。見出し（`title`）と、役職の ID の並び（`ids`）の組を書きます。
 
    ```astro
    related={[
@@ -209,18 +211,19 @@
 能力グループは、「遠隔キル」「死体を運ぶ」のように、できることで役職をまとめた一覧です。`src/data/meta.ts` の `groupData` に、1グループが1行で書いてあります。
 
 ```ts
-['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis'],
+['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis guesser damned'],
 ```
 
 1. 新しい役職が当てはまるグループの行をさがします。グループの名前が言うことを、実際にできる役職を入れます。設定をオンにしたときだけ使える能力も含めます。
 2. その行の3つ目（役職の並び）の最後に、半角の空白で区切って、ID の後半を全部小文字にしたものを足します。サンプルなら `sample`、`niceGuesser` なら `niceguesser` です。
 
    ```ts
-   ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis sample'],
+   ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis guesser damned sample'],
    ```
 
 3. 保存して、新しい役職のページを開きます。勝利条件の上の「能力グループ」に、グループの名前のボタンが出ていれば成功です。
 4. そのボタンを押して、グループのページに新しい役職のタイルが出ていることを確かめます。
+5. 行の4つ目に見出し（`'離れた相手をキルできる役職'` のような文）が書いてあるグループなら、新しい役職のページの下の「関連する役職」にその見出しが出て、同じグループのほかの役職のページにも新しい役職が出ます。相手のページを書き換える必要はありません。
 
    ![能力グループ「インポスター以外のキル」のページ](images/04-group.png)
 
@@ -432,16 +435,16 @@ import sampleKillButton from '@/assets/buttons/sampleKillButton.png';
 
 当てはまるグループが無く、同じことができる役職がいくつかあるときは、グループを足せます。
 
-1. `src/data/meta.ts` の `groupData` で、近い分類（`label: 'キル'` などのまとまり）の `groups` に、1行足します。1つ目は URL に使う英小文字とハイフンの名前、2つ目は画面に出る名前、3つ目は役職の並びです。
+1. `src/data/meta.ts` の `groupData` で、近い分類（`label: 'キル'` などのまとまり）の `groups` に、1行足します。1つ目は URL に使う英小文字とハイフンの名前、2つ目は画面に出る名前、3つ目は役職の並びです。4つ目は、役職ページの「関連する役職」に出す見出しです。4つ目を書かなければ、「関連する役職」には出ません。
 
    ```ts
-   ['delayed-kill', '遅延キル', 'creeping thurifer whammy stirrer'],
-   ['sample-group', '手順の確認', 'sample sheriff'],
+   ['delayed-kill', '遅延キル', 'creeping thurifer whammy stirrer', '時間差でキルする役職'],
+   ['sample-group', '手順の確認', 'sample sheriff', '手順の確認に使う役職'],
    ```
 
 2. 保存して、手元のサイトの `/NebulaWiki/roles/groups/sample-group/` を開きます。足した役職のタイルが並んでいれば成功です。
 
-グループのページ、トップページのグループの一覧、各役職ページの「能力グループ」のボタンは、この1行から自動でできます。
+グループのページ、トップページのグループの一覧、各役職ページの「能力グループ」のボタンと「関連する役職」の見出しは、この1行から自動でできます。
 
 ## 役職を消す
 

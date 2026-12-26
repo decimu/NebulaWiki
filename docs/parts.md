@@ -58,7 +58,8 @@ import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
 | 項目 | 必須 | 中身 |
 | --- | --- | --- |
 | `id` | 必須 | 役職の ID（`crewmates/sheriff`）。`<RoleLayout` のすぐ次に書く |
-| `related` | | 「関連する役職」に出す役職。見出し（`title`）と ID の並び（`ids`）の組を、いくつでも書ける。書かなければ「関連する役職」は出ない |
+| `related` | | 「関連する役職」に、手で足す見出し。見出し（`title`）と ID の並び（`ids`）の組を、いくつでも書ける。能力グループから決まる見出しは自動で出るので、ここには書かない |
+| `relatedGroups` | | その役職は入っていないが、「関連する役職」に出したい能力グループのキー（`['erase-body']`） |
 | `videos` | | 「関連動画」に出す YouTube の動画。書かなければ「関連動画」は出ない |
 | `shot` | | ページの冒頭に出すゲーム画面のスクリーンショット（import した画像） |
 | `shotNote` | | スクリーンショットがまだ無いときのメモ。`bun dev` で見ているときだけ枠の中に出て、公開されるページには出ない |
@@ -67,13 +68,23 @@ import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
 
 `id` は、必ず `<RoleLayout` のすぐ次に書きます。検索はこの並びを目印にしてページの本文を読み取ります。ほかの項目を先に書くと、ページは表示されますが、本文のことばで検索できなくなります。
 
+「関連する役職」に出る見出しは、2通りで決まります。
+
+- 能力グループから自動で出る見出し。`src/data/meta.ts` の `groupData` の行の4つ目に見出しが書いてあるグループは、入っている役職のページに、その見出しと、同じグループのほかの役職が出ます。ページには何も書きません。
+- ページに手で書く見出し。能力グループに無い関係（「ジャッカルの仲間」など）だけを、`related` に書きます。手で書いた見出しが先に、能力グループの見出しがそのあとに並びます。
+
 `related` の書き方:
 
 ```astro
 related={[
-  { title: '死体を運べる役職', ids: ['impostors/reaper', 'neutral/jester', 'ghostRoles/poltergeist'] },
-  { title: '復活に関係する役職', ids: ['crewmates/busker'] },
+  { title: 'ジャッカルの仲間', ids: ['neutral/sidekick'] },
 ]}
+```
+
+`relatedGroups` は、その役職自身は当てはまらないが、近い役職として案内したいグループがあるときに使います。`groupData` の行の1つ目（キー）を書きます。4つ目に見出しの無いグループや、無いキーを書くと、`unknown related group` で止まります。
+
+```astro
+relatedGroups={['erase-body']}
 ```
 
 `videos` の書き方です。`id` は動画の URL（`https://www.youtube.com/watch?v=XXXXXXXXXXX`）の `v=` のあとの11文字、`by` は投稿者の名前、`url` は投稿者のチャンネルか動画のページです。`by` と `url` は省けます。載せるのは、投稿者の許可を取った動画だけにします。

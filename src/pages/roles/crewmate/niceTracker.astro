@@ -10,10 +10,7 @@ import trackNiceButton from '@/assets/buttons/trackNiceButton.png';
 
 <RoleLayout
   id="crewmates/niceTracker"
-  related={[
-    { title: '位置を追跡する役職', ids: ['impostors/evilTracker', 'impostors/bountyHunter', 'neutral/avenger', 'neutral/scarlet', 'neutral/spectre'] },
-    { title: '離れた場所の状況がわかる役職', ids: ['crewmates/echo', 'crewmates/ubiquitous', 'crewmates/doctor', 'crewmates/doppelganger', 'crewmates/niceTrapper', 'impostors/jailer', 'impostors/marionette', 'impostors/quack', 'modifiers/jailer'] },
-  ]}
+  relatedGroups={['remote-watch']}
 >
   <Fragment slot="intro">
     <p>選んだプレイヤーの移動を追跡するクルーメイトです。<br />怪しい相手から目を離さない。離れていても、行き先は筒抜けです。</p>

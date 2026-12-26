@@ -91,73 +91,75 @@ export const markOf = (role: { added?: string }) => {
 
 // 能力グループ。役職は ID の後半（小文字）で指定する。
 // 同じ名前が2つの陣営にあって片方だけ入れるときは、陣営つきの ID（impostors/jailer）で書く
+// 4つ目は、役職ページの「関連する役職」に出す見出し。書いてあるグループは、入っている役職のページに自動で出る。
+// 書いていないグループ（役職が多い、共通の能力が無い）は、関連する役職には出ない
 const groupData = [
   {
     label: 'キル',
     groups: [
-      ['remote-kill', '遠隔キル', 'sniper raider rokurokubi cupid bubblegun eviltrapper'],
-      ['mass-kill', '大量キル', 'bountyhunter gimlet berserker zeal cupid raider havoc bubblegun'],
+      ['remote-kill', '遠隔キル', 'sniper raider rokurokubi cupid bubblegun eviltrapper', '離れた相手をキルできる役職'],
+      ['mass-kill', '大量キル', 'bountyhunter gimlet berserker zeal cupid raider havoc bubblegun', '大量キルが狙える役職'],
       ['non-impostor-kill', 'インポスター以外のキル', 'sheriff vanity tyrant jackal sidekick avenger jekyllandhyde havoc dancer niceguesser nemesis guesser damned'],
-      ['delayed-kill', '遅延キル', 'creeping thurifer whammy stirrer'],
+      ['delayed-kill', '遅延キル', 'creeping thurifer whammy stirrer', '時間差でキルする役職'],
     ],
   },
   {
     label: '死体',
     groups: [
-      ['carry-body', '死体を運ぶ', 'reaper necromancer jester poltergeist'],
-      ['erase-body', '死体を消す', 'cleaner viper destroyer vulture'],
-      ['special-body', '特殊な死体', 'destroyer bubblegun whammy'],
+      ['carry-body', '死体を運ぶ', 'reaper necromancer jester poltergeist', '死体を運べる役職'],
+      ['erase-body', '死体を消す', 'cleaner viper destroyer vulture', '死体を消す役職'],
+      ['special-body', '特殊な死体', 'destroyer bubblegun whammy', '特殊な死体をつくる役職'],
     ],
   },
   {
     label: '死亡',
     groups: [
-      ['on-death', '死亡時に発動する', 'bait noisemaker dyingmessage damned bloody avenger impostors/jailer'],
-      ['take-along', '道連れ', 'provocateur madmate lover twin obsessional scarlet sidekick spectrefollower immoralist dancer'],
-      ['revive', '死亡後の蘇生', 'necromancer busker'],
+      ['on-death', '死亡時に発動する', 'bait noisemaker dyingmessage damned bloody avenger impostors/jailer', '死亡時に能力が発動する役職'],
+      ['take-along', '道連れ', 'provocateur madmate lover twin obsessional scarlet sidekick spectrefollower immoralist dancer', '道連れに関わる役職'],
+      ['revive', '死亡後の蘇生', 'necromancer busker', '復活に関係する役職'],
     ],
   },
   {
     label: '情報',
     groups: [
-      ['track', '位置を追跡する', 'nicetracker eviltracker bountyhunter avenger spectre scarlet'],
-      ['remote-watch', '遠隔で状況を把握する', 'jailer marionette echo ubiquitous doctor quack doppelganger nicetrapper'],
-      ['investigate', '情報を集める', 'investigator collator oracle doctor psychic gambler eviltracker scarlet nicetrapper'],
-      ['guess', '役職を推察する', 'guesser niceguesser evilguesser nemesis snatcher'],
-      ['find-body', '死体の位置がわかる', 'dancer vulture noisemaker psychic seer havoc jailer necromancer'],
-      ['widen-vision', '視界を広げる', 'phosphorus lumine comet spectre investigator superstar'],
+      ['track', '位置を追跡する', 'nicetracker eviltracker bountyhunter avenger spectre scarlet', '位置を追跡する役職'],
+      ['remote-watch', '遠隔で状況を把握する', 'jailer marionette echo ubiquitous doctor quack doppelganger nicetrapper', '離れた場所の状況がわかる役職'],
+      ['investigate', '情報を集める', 'investigator collator oracle doctor psychic gambler eviltracker scarlet nicetrapper', '情報を集める役職'],
+      ['guess', '役職を推察する', 'guesser niceguesser evilguesser nemesis snatcher', '役職を推察する役職'],
+      ['find-body', '死体の位置がわかる', 'dancer vulture noisemaker psychic seer havoc jailer necromancer', '死体の位置がわかる役職'],
+      ['widen-vision', '視界を広げる', 'phosphorus lumine comet spectre investigator superstar', '視界を広げる役職'],
     ],
   },
   {
     label: '妨害',
     groups: [
-      ['block-move', '移動を妨害する', 'cannon disturber clog navvy eviltrapper nicetrapper'],
-      ['block-vision', '視界を妨害する', 'nighty nightmare superstar'],
-      ['device', '端末・設備を妨害する', 'alien navvy havoc'],
+      ['block-move', '移動を妨害する', 'cannon disturber clog navvy eviltrapper nicetrapper', '移動を妨害する役職'],
+      ['block-vision', '視界を妨害する', 'nighty nightmare superstar', '視界を妨害する役職'],
+      ['device', '端末・設備を妨害する', 'alien navvy havoc', '端末・設備を妨害する役職'],
       ['task', 'タスク・サボを妨害する', 'whammy stirrer'],
-      ['fake-info', '情報の撹乱', 'alien graffiti stirrer noiseghost spy busker hallucination poltergeist'],
+      ['fake-info', '情報の撹乱', 'alien graffiti stirrer noiseghost spy busker hallucination poltergeist', '情報を撹乱する役職'],
     ],
   },
   {
     label: 'だます',
     groups: [
-      ['disguise', '見た目を変える', 'camouflager morphing painter illusioner confused superstar'],
-      ['invisible', '透明になる', 'effacer comet spectre'],
-      ['fake-player', '偽のプレイヤー', 'doppelganger sculptor marionette hallucination grudge'],
+      ['disguise', '見た目を変える', 'camouflager morphing painter illusioner confused superstar', '見た目を変える役職'],
+      ['invisible', '透明になる', 'effacer comet spectre', '透明になる役職'],
+      ['fake-player', '偽のプレイヤー', 'doppelganger sculptor marionette hallucination grudge', '偽のプレイヤーをつくる役職'],
     ],
   },
   {
     label: '操作',
     groups: [
-      ['vote', '投票を操作する', 'niceswapper evilswapper mayor tiebreaker fixer justice scarlet'],
-      ['swap-role', '役職を操作する', 'snatcher chainshifter amalgam damned jackal cupid'],
+      ['vote', '投票を操作する', 'niceswapper evilswapper mayor tiebreaker fixer justice scarlet', '投票を操作する役職'],
+      ['swap-role', '役職を操作する', 'snatcher chainshifter amalgam damned jackal cupid', '役職を操作する役職'],
     ],
   },
   {
     label: '移動',
     groups: [
-      ['long-move', '長距離移動ができる', 'hadar marionette doppelganger climber'],
-      ['approach', 'プレイヤーにすり寄る', 'arsonist oracle zeal grudge'],
+      ['long-move', '長距離移動ができる', 'hadar marionette doppelganger climber', '長距離を移動できる役職'],
+      ['approach', 'プレイヤーにすり寄る', 'arsonist oracle zeal grudge', 'プレイヤーにすり寄る役職'],
     ],
   },
   {
@@ -173,10 +175,10 @@ const shortId = (role: Role) => role.id.split('/')[1].toLowerCase();
 
 export const groupCategories = groupData.map((c) => ({
   label: c.label,
-  groups: c.groups.map(([key, label, ids]) => {
+  groups: c.groups.map(([key, label, ids, related]) => {
     const names = ids.split(' ');
     const listed = (r: Role) => names.includes(shortId(r)) || names.includes(r.id.toLowerCase());
-    return { key, label, category: c.label, roles: roles.filter(listed) };
+    return { key, label, category: c.label, related: related as string | undefined, roles: roles.filter(listed) };
   }),
 }));
 
@@ -185,6 +187,15 @@ export const groups = groupCategories.flatMap((c) => c.groups);
 export type Group = (typeof groups)[number];
 
 export const groupsOf = (role: Role) => groups.filter((g) => g.roles.includes(role));
+
+// 役職ページの「関連する役職」のうち、能力グループから決まる分。
+// その役職が入っているグループと、ページが名指ししたグループ（extraKeys）を、見出しと自分以外の役職の組にする
+export const relatedByGroups = (role: Role, extraKeys: string[] = []) => {
+  for (const key of extraKeys) if (!groups.some((g) => g.key === key && g.related)) throw new Error(`unknown related group: ${key}`);
+  return groups
+    .filter((g) => g.related && (g.roles.includes(role) || extraKeys.includes(g.key)))
+    .map((g) => ({ title: g.related!, ids: g.roles.filter((r) => r !== role).map((r) => r.id) }));
+};
 
 export const roleById = (id: string) => {
   const role = roles.find((r) => r.id === id) ?? pageless.find((r) => r.id === id);

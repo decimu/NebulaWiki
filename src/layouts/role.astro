@@ -10,20 +10,25 @@ import RoleTile from '@/components/role-tile.astro';
 import Section from '@/components/section.astro';
 import YouTube from '@/components/youtube.astro';
 import optionData from '@/data/options.json';
-import { docOf, factionHref, factionName, factionOf, groupHref, groupsOf, lighten, markOf, roleById, sharesName, tagByKey } from '@/data/meta';
+import { docOf, factionHref, factionName, factionOf, groupHref, groupsOf, lighten, markOf, relatedByGroups, roleById, sharesName, tagByKey } from '@/data/meta';
 
 interface Props {
   id: string;
   // 冒頭のスクショ。まだ無いときは shotNote に何を入れるかを書いておく（開発中だけ表示）
   shot?: ImageMetadata;
   shotNote?: string;
+  // 関連する役職のうち、手で書く分。能力グループから決まる見出しは自動で出るので、ここには書かない
   related?: { title: string; ids: string[] }[];
+  // 自分は入っていないが、関連する役職に出したい能力グループのキー（meta.ts の groupData の1つ目）
+  relatedGroups?: string[];
   // 関連動画（YouTube）。投稿者の許可を取ったものだけを入れる。無ければセクションごと出ない
   videos?: { id: string; title: string; by?: string; url?: string }[];
 }
 
-const { id, shot, shotNote, related = [], videos = [] } = Astro.props;
+const { id, shot, shotNote, related: ownRelated = [], relatedGroups = [], videos = [] } = Astro.props;
 const role = roleById(id);
+// 手で書いた見出しを先に、能力グループから決まる見出しをそのあとに並べる
+const related = [...ownRelated, ...relatedByGroups(role, relatedGroups)];
 const faction = factionOf(role);
 const mark = markOf(role);
 const roleTags = role.tags.map(tagByKey).filter((t) => t !== undefined);
