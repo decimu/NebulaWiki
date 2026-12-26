@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import MarkLabel from '@/components/mark-label.astro';
 import Layout from '@/layouts/index.astro';
 import Button from '@/components/button.astro';
@@ -29,6 +29,9 @@ const mark = markOf(role);
 const roleTags = role.tags.map(tagByKey).filter((t) => t !== undefined);
 const roleGroups = groupsOf(role);
 const options = (optionData as Record<string, { name: string; desc: string }[]>)[id] ?? [];
+// 本体の設定画面に出るイラスト。ある役職だけ、ページの背景に薄く透かす（tools/role-illustrations.py が書き出す）
+const illustrations = import.meta.glob<{ default: ImageMetadata }>('/src/assets/illustrations/*.png', { eager: true });
+const illustration = illustrations[`/src/assets/illustrations/${id.split('/')[1]}.png`]?.default;
 const hasShot = Boolean(shot) || (Boolean(shotNote) && import.meta.env.DEV);
 
 // ブラウザのタブ、検索結果、共有したときに出る題と説明。同じ名前の役職がほかの陣営にもあるときは、陣営を添える
@@ -50,6 +53,7 @@ const wins =
 ---
 
 <Layout title={title} description={description}>
+  {illustration && <Picture src={illustration} formats={['avif', 'webp']} alt="" loading="eager" pictureAttributes={{ class: 'role-backdrop', 'aria-hidden': 'true' }} class="block w-full" />}
   <main class="@container mx-auto max-w-280 px-5 pt-7 pb-20">
     <Media image={shot} alt={`${role.jp}のゲーム画面`} note={shotNote} class="mx-auto max-h-110 max-w-240" />
 
