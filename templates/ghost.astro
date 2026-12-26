@@ -1,0 +1,55 @@
+---
+// 幽霊役職のページのひな形です。
+//
+// 使い方（くわしい手順は docs/04-add-role.md）
+//   1. このファイルを src/pages/roles/ghost/ に複製し、名前を「ID の後半 + .astro」にします。
+//   2. TODO と書いてある所を、上から順に書き換えます。
+//   3. 書き終わったら、// で始まる説明の行を消します。
+//
+// TODO の場所と、書く内容
+//   id        役職データ（src/data/roles.json）にある、その役職の id
+//   related   関連する役職の見出しと、役職の id の並び
+//   intro     紹介文。1行目は「〜できる、（陣営）の幽霊役職です。」の形の1文にする
+//   Ability   能力の名前と説明
+//   KeyList   ボタンの名前と説明。ボタンの無い役職は、<KeyList> から </KeyList> までを消す
+//   Tips      仕様の補足と、立ち回りのこつ
+//
+// 名前、アイコン、キャッチコピー、勝利条件、設定項目は、役職データから自動で出ます。ここには書きません。
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+// ボタンの画像があるときは、次の行の先頭の // を消して sampleButton を画像の名前に書き換え、
+// <KeyItem> に icon={sampleButton} を足します。
+// import sampleButton from '@/assets/buttons/sampleButton.png';
+---
+
+<RoleLayout
+  id="ghostRoles/TODO"
+  related={[
+    { title: 'TODO: 関連する役職の見出し', ids: ['ghostRoles/clog'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>TODO: 何ができる役職かを1文で書きます。<br />TODO: 2行目に、どんな役職かの紹介を書きます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="TODO: 能力の名前" label="幽霊役職の特徴">
+      <p>TODO: どの陣営の役職で死亡したプレイヤーに割り当てられる幽霊役職かを書きます。</p>
+      <p>TODO: 能力の説明を書きます。大事な言葉は<b class="font-black">太字</b>にできます。</p>
+      <p>TODO: ほかの役職は<RoleLink id="ghostRoles/clog" />のように書くと、リンクと説明カードが付きます。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="TODO: ボタンの名前">TODO: ボタンを押すと何が起きるかを書きます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>TODO: 立ち回りのこつを、1段落に1つずつ書きます。</p>
+    </Tips>
+  </Section>
+</RoleLayout>
