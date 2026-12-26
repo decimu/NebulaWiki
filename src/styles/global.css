@@ -109,3 +109,31 @@
   line-height: 1.5;
   font-weight: 900;
 }
+
+/* 役職ページの背景に透かすイラスト。画面の右に固定し、本文の側へ向かって消えていく */
+.role-backdrop {
+  position: fixed;
+  top: 96px;
+  left: calc(50% + 150px);
+  z-index: -1;
+  width: 520px;
+  opacity: 0.26;
+  pointer-events: none;
+  user-select: none;
+  mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+}
+/* 幅の狭い画面では本文の字のうしろに重なるので、小さく、薄くする */
+@media (max-width: 700px) {
+  .role-backdrop {
+    top: 70px;
+    right: -90px;
+    left: auto;
+    width: 300px;
+    opacity: 0.16;
+  }
+}
+@media print {
+  .role-backdrop {
+    display: none;
+  }
+}
