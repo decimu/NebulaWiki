@@ -4,13 +4,14 @@
 
 ## どのデータがどこから来ているか
 
-Wiki の役職まわりのデータは、次の8つにあります。`roles.json`、`game-source.json`、`roleicons.webp`、`buttons/` の画像、`help-images.json`、`options.json` はツールが作るので、手では直しません。
+Wiki の役職まわりのデータは、次の9つにあります。`roles.json`、`game-source.json`、`roleicons.webp`、`illustrations/` の画像、`buttons/` の画像、`help-images.json`、`options.json` はツールが作るので、手では直しません。
 
 | ファイル | 中身 | 作り方 |
 | --- | --- | --- |
 | `src/data/roles.json` | 役職データ。役職の ID、陣営、名前（日本語と英語）、キャッチコピー、概要、勝利条件、色、タグ、アイコンの位置、入った版と日付 | `tools/roles-from-source.py` が本体の C# と言語ファイルから作る |
 | `src/data/game-source.json` | 役職データを作るのに読んだ本体の版。リポジトリ、コミットの番号、件名、日付、版の名前、取り込んだことのある最後の正式版。NEW と SNAPSHOT の目印は、ここと役職の入った日付から自動で決まる | `tools/roles-from-source.py` が、渡された本体のフォルダの git から読んで書く |
 | `src/assets/roleicons.webp` | 全役職のアイコンを1枚に並べた画像 | `tools/role-icons.py` が本体のアセットから作る。同時に `roles.json` と `pageless.json` の `ix` / `iy`（画像の中の位置）を書き換える |
+| `src/assets/illustrations/` | 役職ページの背景に透かすイラスト。本体の設定画面の右側に出る絵で、絵がある役職のぶんだけある | `tools/role-illustrations.py` が本体のアセットから作る |
 | `src/assets/buttons/` | 役職ページの能力の説明に付けるボタンなどの画像 | `tools/button-images.py` が、本体のヘルプ画面の定義をたどって本体の画像から作る |
 | `src/data/help-images.json` | 本体のヘルプのどの能力に、どの画像が当たるかの表 | 同上 |
 | `src/data/options.json` | 役職ページの「設定項目」に出る項目 | `tools/options-from-legacy.py` が、下の `options-overrides.json` と旧サイトのファイル（`legacy/`）から作る |
@@ -35,7 +36,7 @@ Wiki の役職まわりのデータは、次の8つにあります。`roles.json
    python -m pip install UnityPy numpy Pillow
    ```
 
-   このライブラリを使うのは `role-icons.py` と `button-images.py` です。ほかの2つのツールは Python 本体だけで動きます。動作は Python 3.13、UnityPy 1.25.4、numpy 2.5.3、Pillow 13.0.0 の組み合わせで確かめています。
+   このライブラリを使うのは `role-icons.py`、`role-illustrations.py`、`button-images.py` です。ほかの2つのツールは Python 本体だけで動きます。動作は Python 3.13、UnityPy 1.25.4、numpy 2.5.3、Pillow 13.0.0 の組み合わせで確かめています。
 
 3. 本体のソースを、Wiki のリポジトリの隣に clone します。`NebulaWiki` フォルダで次を実行して、`NebulaWiki` の隣に `Nebula-Public` フォルダができれば成功です。
 
@@ -98,6 +99,21 @@ Wiki の役職まわりのデータは、次の8つにあります。`roles.json
    ```
 
    各行は左から、Wiki の役職 ID、見つかった本体のクラス（フォルダ/ファイル:クラス名）、使った絵の名前です。最後の行は、並べた絵の数、画像の大きさ、ファイルの大きさです。
+
+   続けて、役職ページの背景に透かすイラストを作り直します。
+
+   ```powershell
+   python tools/role-illustrations.py ..\Nebula-Public\NebulaPluginNova
+   ```
+
+   イラストがある役職が1行ずつ表示され、最後に次のような行が出れば成功です。
+
+   ```text
+   ghostRoles/grudge                grudge
+   35 枚
+   ```
+
+   各行は左から、Wiki の役職 ID、使った絵の名前です。絵は `src/assets/illustrations/` に、役職 ID の `/` より後ろの名前（`sheriff.png`）で書き出されます。このフォルダに絵がある役職のページだけ、背景にイラストが出ます。本体でイラストが足された役職は次にこのツールを流したときに絵が増え、外された役職は絵が消えます。ページのファイルは直しません。
 
    役職も色も絵も変わっていなければ、このツールを流しても差分は出ません。手順2 で何も表示されなかったときも、本体の絵だけが変わっていることがあるので、毎回流してかまいません。
 
