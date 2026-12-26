@@ -9,15 +9,21 @@ import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import dragAndDropButton from '@/assets/buttons/dragAndDropButton.png';
 import reviveButton from '@/assets/buttons/reviveButton.png';
+// 見本: 画像が入ったときの見え方を確かめるための仮の画像
+import sampleShot from '@/assets/shots/sample-cover.png';
+// 見本: 動画が入ったときの見え方を確かめるための仮の動画
+import sampleVideo from '@/assets/videos/sample.mp4?url';
 ---
 
 <RoleLayout
   id="crewmates/necromancer"
+  shot={sampleShot}
   shotNote="[スクショ] ネクロマンサーが死体を運んでいるゲーム画面"
   related={[
     { title: '死体を運べる役職', ids: ['impostors/reaper', 'neutral/jester', 'ghostRoles/poltergeist'] },
     { title: '復活に関係する役職', ids: ['crewmates/busker'] },
   ]}
+  videos={[{ id: 'XQoukEiZCwU', title: '見本の動画（Among Us の The Fungle の予告）' }]}
 >
   <Fragment slot="intro">
     <p>死体を運んで復活させられるクルーメイトです。<br />死んだらおしまい、とは限らない。死体を復活部屋へ運び、死者を船内に呼び戻します。<br />ただし、死体を運ぶところを見られると、疑われることもあります。</p>
@@ -30,7 +36,7 @@ import reviveButton from '@/assets/buttons/reviveButton.png';
       <p>自分の近くに死体があると、画面が紫がかります。どこまで近づくと紫がかるかは「死体探知可能範囲」で決まります。</p>
     </Ability>
 
-    <Media note="[動画] 死体を運んで復活させるまで（字幕つき）" class="mt-6" />
+    <Media video={sampleVideo} alt="見本の動画" note="[動画] 死体を運んで復活させるまで（字幕つき）" class="mt-6" />
 
     <KeyList>
       <KeyItem name="掴む/離す" icon={dragAndDropButton}>死体を掴んで運びます。もう一度押すと、死体を離します。掴んでいるあいだは画面に「（部屋の名前）に連れて行って...」と表示され、復活部屋に着くまで矢印がその方向を指します。</KeyItem>
