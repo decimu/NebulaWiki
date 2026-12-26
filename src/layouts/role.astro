@@ -39,6 +39,9 @@ const description = `${role.jp}（${twin ? `${role.en}、${faction.label}` : rol
 // 第三陣営は役職ごとに勝ち方が違うので、勝利条件の枠は陣営の黄色ではなく、その役職の色にする
 const winTint = faction.key === 'neu' ? `--tint: ${role.c}` : undefined;
 
+// 役職ごとの勝利条件を持つ第三陣営、マッドメイト、ジキルとハイドは、見出しのアイコンを陣営の紋章ではなく、その役職のアイコンにする
+const ownWin = faction.key === 'neu' || (faction.key === 'crew' && Boolean(role.win));
+
 const wins =
   role.win ? [{ text: role.win, note: '' }]
   : faction.key === 'crew' ? [
@@ -116,7 +119,7 @@ const wins =
         wins.length > 0 && (
           <section aria-labelledby="win" class:list={['frame panel-tint-top px-5 py-4', faction.tint]} style={winTint}>
             <h2 id="win" class="title-panel flex items-center gap-2">
-              <Image src={faction.emblem} alt="" width={32} height={32} class="block" />
+              {ownWin ? <RoleIcon role={role} size={32} /> : <Image src={faction.emblem} alt="" width={32} height={32} class="block" />}
               勝利条件
             </h2>
             <ul class="mt-1.5 list-none p-0 text-sub">
