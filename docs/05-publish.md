@@ -6,7 +6,8 @@
 
 - 公開の手順は `.github/workflows/deploy.yml` に書いてあります。`main` か `feature/rework` ブランチに push があるたびに、GitHub Actions がサイトをビルドして GitHub Pages に公開します。
 - ビルドは GitHub の側でやり直します。手元の `dist/` フォルダは公開には使われず、Git にも入りません。
-- プルリクエストを作っただけでは、ビルドも公開も行われません。問題が無いかどうかは、マージする前に手元の `bun run build` で確かめます。
+- プルリクエストを作っただけでは、サイトのビルドも公開も行われません。ビルドが通るかどうかは、マージする前に手元の `bun run build` で確かめます。
+- プルリクエストで自動で動くのは、「Check button images」（`.github/workflows/check-images.yml`）という確認だけです。役職ページの能力の説明に付けている画像が、本体とそろっているかを見ます。30秒ほどで終わり、結果はプルリクエストのページに出ます。
 
 ## 公開前のチェックリスト
 
@@ -28,7 +29,7 @@ bun run build
 ページごとに `├─ /roles/crewmate/agent/index.html` のような行が流れ、最後に次の2行が出れば成功です。
 
 ```text
-12:01:05 [build] 138 page(s) built in 8.20s
+12:01:05 [build] 140 page(s) built in 8.20s
 12:01:05 [build] Complete!
 ```
 
@@ -105,13 +106,15 @@ git push -u origin fix-sheriff-text
 
 push が終わったら、GitHub のリポジトリのページを開きます。上に出る「Compare & pull request」を押し、マージ先が `main` になっていることを確かめて、プルリクエストを作ります。
 
+作ってから30秒ほどで、プルリクエストのページの下のほうに「Check button images」の結果が出ます。緑のチェックが付けば成功です。赤い × が付いたときは、「うまくいかないとき」の「プルリクエストの Check button images に赤い × が付いた」を見ます。
+
 ### 9. マージする
 
 プルリクエストの内容を確かめて、マージします。`main` に入った時点で、公開の処理が自動で始まります。
 
 ### 10. 公開の処理が終わったことを確かめる
 
-リポジトリの「Actions」タブを開き、左の一覧から「Deploy to GitHub Pages」を選びます。一番上が最新の実行で、題名はコミットのメッセージです。
+リポジトリの「Actions」タブを開き、左の一覧から「Deploy to GitHub Pages」を選びます。一番上が最新の実行で、題名はコミットのメッセージです。同じ一覧にある「Check button images」は画像の確認で、公開はしません。
 
 | 印 | 意味 |
 | --- | --- |
@@ -197,9 +200,10 @@ error: script "build" exited with code 1
 
 ### `bun run preview` で開くと 404 になる
 
-直前のビルドが失敗していると、`dist/` が作りかけのまま残ります。`bun run build` が `Complete!` で終わることを確かめてから、もう一度 `bun run preview` を実行します。
+404 の画面は2種類あります。
 
-URL の最後の `/` が抜けているときも 404 になります。`…/roles/crewmate/sheriff/` のように、`/` で終わる URL を開きます。
+- 大きく「ページが見つかりません」と出て、サイトのヘッダーが付いている画面は、この Wiki の 404 ページです。その URL のページが `dist/` にありません。URL のつづりを確かめます。合っているのに出るときは、直前のビルドが失敗して `dist/` が作りかけのまま残っています。`bun run build` が `Complete!` で終わることを確かめてから、もう一度 `bun run preview` を実行します。
+- 英語で `404: Not Found` とだけ出る画面は、Astro が出しています。URL が `/NebulaWiki/` で始まっていないか、最後の `/` が抜けています。`…/roles/crewmate/sheriff/` のように、`/` で終わる URL を開きます。
 
 ### `error: Missing entrypoints. What would you like to bundle?` と出る
 
@@ -220,6 +224,14 @@ Branch "feature/rework" is not allowed to deploy to github-pages due to environm
 ```
 
 リポジトリの「Settings」から「Environments」の「github-pages」を開き、「Deployment branches and tags」に、公開したいブランチを足します。
+
+### プルリクエストの Check button images に赤い × が付いた
+
+能力の説明の画像（`src/assets/buttons/`）が本体とそろっていません。結果の行を押すとログが開きます。ログには、絵が本体と違う画像（`古い:` の行）か、本体のヘルプにあるのにどのページにも出していない画像の一覧が出ています。
+
+直し方は [本体の更新をデータに取り込む](03-sync-game.md) の「能力の説明の画像を合わせる」にあります。手元でツールを流し、書き換わったファイルをコミットして push すると、確認がもう一度動きます。
+
+役職ページの文面を直しただけなら、この確認は通ります。ページから能力の画像を外したときと、`src/data/game-source.json` や `src/assets/buttons/` を変えたときに、× が付くことがあります。
 
 ### Actions の実行が cancelled になった
 

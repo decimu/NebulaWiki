@@ -136,6 +136,8 @@ videos={[{ id: 'XXXXXXXXXXX', title: '動画の題', by: '投稿者の名前', u
 
 ゲーム内のボタンを1つずつ説明します。`<KeyList>` の中に `<KeyItem>` を並べます。ボタンの無い役職では、`<KeyList>` ごと書きません。
 
+ボタンのほかに、本体のヘルプ画面に画像がある能力（トラップ、会議中のボタン、画面に出るアイコンなど）も、同じ形で並べています。
+
 ```astro
 <KeyList>
   <KeyItem name="掴む/離す" icon={dragAndDropButton}>死体を掴んで運びます。もう一度押すと、死体を離します。</KeyItem>
@@ -145,9 +147,9 @@ videos={[{ id: 'XXXXXXXXXXX', title: '動画の題', by: '投稿者の名前', u
 
 | 項目 | 中身 |
 | --- | --- |
-| `name` | ゲーム内のボタンの名前。本体の言語ファイルの `<title>キル</title>` の部分 |
+| `name` | ゲーム内のボタンの名前。本体の言語ファイルの `<title>キル</title>` の部分。ボタンでないものは、何の画像かがわかる名前（`加速トラップ` など） |
 | `action` | ボタンの名前を確かめられていないときに、`name` の代わりに「何をするボタンか」を書く。今のページでは使っていない |
-| `icon` | ボタンの画像。import した画像を `{ }` で渡す。書かなければ画像なしで出る |
+| `icon` | ボタンなどの画像。import した画像を `{ }` で渡す。書かなければ画像なしで出る |
 
 `icon` に渡す画像は、ファイルの先頭で import します。
 
@@ -155,7 +157,9 @@ videos={[{ id: 'XXXXXXXXXXX', title: '動画の題', by: '投稿者の名前', u
 import reviveButton from '@/assets/buttons/reviveButton.png';
 ```
 
-- 画像は `src/assets/buttons/` に置いた PNG です。広い画面では 120px、狭い画面では 96px の大きさで出ます。
+- 画像は `src/assets/buttons/` の PNG です。本体のヘルプ画面にある画像は、`tools/button-images.py` が本体から取り出します。どの能力にどの画像が当たるかは、`src/data/help-images.json` で調べられます。取り出し方は [本体の更新をデータに取り込む](03-sync-game.md) の「能力の説明の画像を合わせる」にあります。
+- 本体のヘルプ画面にある画像は、どれかのページに出しておきます。ページから外したままにすると、プルリクエストの確認（Check button images）に赤い × が付きます。
+- 広い画面では 120px、狭い画面では 96px の大きさで出ます。
 - `icon="reviveButton.png"` のようにファイル名を文字で渡すと、`LocalImageUsedWrongly` というエラーになります。import した名前を `{ }` で渡します。
 - KeyItem の中身は、`<p>` で囲まずにそのまま書きます。
 
@@ -259,5 +263,6 @@ import HintItem from '@/components/hint-item.astro';
 | `youtube.astro` | 関連動画の埋め込み。`RoleLayout` の `videos` から使われる |
 | `options.astro` | 設定項目の一覧。`src/data/options.json` から出る |
 | `role-tile.astro`、`role-card.astro`、`role-icon.astro` | 役職タイル、説明カード、アイコン。役職データから出る |
+| `mark-label.astro` | NEW と SNAPSHOT の目印。役職タイルの左上と、役職ページのタグの並びに自動で出る（[役職を足す](04-add-role.md) の「NEW の目印を確かめる」） |
 | `pageless-note.astro` | ページを持たない役職の説明カードに出る注意書き |
 | `button.astro` | 能力グループなどのボタン |
