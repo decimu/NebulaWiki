@@ -1,6 +1,6 @@
 # Nebula on the Ship 公式Wiki
 
-Among Us に役職や新機能を追加する Mod「Nebula on the Ship」（NoS）の公式 Wiki のソースです。[Astro](https://astro.build/) で組み立てた静的サイトで、GitHub Pages で公開しています。
+Among Us に役職や新機能を追加する Mod「Nebula on the Ship」（NoS）の公式 Wiki のソースです。[Astro](https://astro.build/) で組み立てた静的サイト（あらかじめ作っておいた HTML のファイルを、そのまま配るサイト）で、GitHub Pages で公開しています。
 
 公開先: <https://dolly1016.github.io/NebulaWiki/>
 
@@ -44,6 +44,7 @@ bun dev
 | 新しい役職のページを作りたい | [役職を足す](docs/04-add-role.md) |
 | 直した内容を公開したい | [確かめて公開する](docs/05-publish.md) |
 | 役職ページで使える部品を調べたい | [役職ページの部品](docs/parts.md) |
+| エラーが出たので、読み方と直し方を知りたい | [エラーの読み方](docs/errors.md) |
 
 ## フォルダの地図
 
@@ -69,6 +70,7 @@ NebulaWiki/
 │   ├── scripts/            ブラウザで動くスクリプト(検索、説明カードなど)
 │   └── styles/             色と共通のスタイル(global.css)
 ├── public/                 そのまま公開されるファイル(favicon、SNS 用の画像)
+├── templates/              役職ページのひな形(陣営ごとに1つ)。新しい役職のページは、これを複製して作ります
 ├── tools/                  本体のソースから役職データ、アイコン、能力の説明の画像を作り直す Python スクリプト
 ├── legacy/                 旧サイトのファイル。設定項目の説明の元として tools が読みます
 ├── docs/                   このマニュアル

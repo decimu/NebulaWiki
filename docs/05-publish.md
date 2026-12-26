@@ -35,7 +35,7 @@ bun run build
 
 ページの数は、役職の数で変わります。はじめてのビルドは画像の変換があるので時間がかかります（数十秒かかることがあります）。2回目からは、数秒から10秒ほどで終わります。
 
-`[ERROR]` の行と `error: script "build" exited with code 1` が出たときは失敗です。この章の「うまくいかないとき」を見て直し、通るまでビルドをやり直します。
+`[ERROR]` の行と `error: script "build" exited with code 1` が出たときは失敗です。この章の「うまくいかないとき」を見て直し、通るまでビルドをやり直します。ログのどの行を読めばよいかは、[エラーの読み方](errors.md) の「`bun run build` のログ」にあります。
 
 ### 2. ビルドした結果を開く
 
@@ -197,6 +197,14 @@ error: script "build" exited with code 1
 ```text
 11:58:17 [ERROR] unknown role: crewmates/madmatee
 ```
+
+ID がどのファイルの何行目に書いてあるかは、次のコマンドでわかります。
+
+```powershell
+git grep -n "crewmates/madmatee" -- src
+```
+
+ほかのエラーの文と、画面やログの読み方は [エラーの読み方](errors.md) にあります。
 
 ### `bun run preview` で開くと 404 になる
 
