@@ -50,6 +50,16 @@ const winTint = faction.key === 'neu' ? `--tint: ${role.c}` : undefined;
 // 役職ごとの勝利条件を持つ第三陣営、マッドメイト、ジキルとハイドは、見出しのアイコンを陣営の紋章ではなく、その役職のアイコンにする
 const ownWin = faction.key === 'neu' || (faction.key === 'crew' && Boolean(role.win));
 
+// ジキルとハイドは人格ごとに味方する陣営が違うので、勝利条件を2つに分け、ジキルをクルーメイトの色、ハイドをインポスターの色にする
+// roles.json の win は「ジキルの場合: …」「ハイドの場合: …」の2行
+const splitWin =
+  role.id === 'crewmates/jekyllAndHyde' && role.win ?
+    role.win.split('\n').map((line, i) => {
+      const [who, ...rest] = line.split(': ');
+      return { who: who.replace(/の場合$/, 'のとき'), text: rest.join(': '), color: i === 0 ? 'text-crewmate' : 'text-impostor' };
+    })
+  : null;
+
 const wins =
   role.win ? [{ text: role.win, note: '' }]
   : faction.key === 'crew' ? [
@@ -126,19 +136,34 @@ const wins =
 
       {
         wins.length > 0 && (
-          <section aria-labelledby="win" class:list={['frame panel-tint-top px-5 py-4', faction.tint]} style={winTint}>
+          <section
+            aria-labelledby="win"
+            class:list={['frame px-5 py-4', splitWin ? 'panel-tint-split' : 'panel-tint-top', faction.tint]}
+            style={splitWin ? '--tint-2: var(--color-impostor)' : winTint}
+          >
             <h2 id="win" class="title-panel flex items-center gap-2">
               {ownWin ? <RoleIcon role={role} size={32} /> : <Image src={faction.emblem} alt="" width={32} height={32} class="block" />}
               勝利条件
             </h2>
-            <ul class="mt-1.5 list-none p-0 text-sub">
-              {wins.map((w) => (
-                <li>
-                  {w.text}
-                  {w.note && <span class="whitespace-nowrap text-mute">（{w.note}）</span>}
-                </li>
-              ))}
-            </ul>
+            {
+              splitWin ?
+                <div class="mt-2 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {splitWin.map((w, i) => (
+                    <div class:list={[i === 1 && 'sm:text-right']}>
+                      <div class:list={['text-[15px] font-black', w.color]}>{w.who}</div>
+                      <p class="m-0 text-sub">{w.text}</p>
+                    </div>
+                  ))}
+                </div>
+              : <ul class="mt-1.5 list-none p-0 text-sub">
+                  {wins.map((w) => (
+                    <li>
+                      {w.text}
+                      {w.note && <span class="whitespace-nowrap text-mute">（{w.note}）</span>}
+                    </li>
+                  ))}
+                </ul>
+            }
           </section>
         )
       }

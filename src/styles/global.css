@@ -69,6 +69,18 @@
     var(--panel-sheen);
 }
 
+/* 2つの陣営の勝ち方を持つ役職（ジキルとハイド）の勝利条件。左から --tint、右から --tint-2 を重ねる。1列に積む幅では上と下から */
+@utility panel-tint-split {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--tint) 20%, transparent) 0, color-mix(in srgb, var(--tint) 5%, transparent) 38%, transparent 50%, color-mix(in srgb, var(--tint-2) 5%, transparent) 62%, color-mix(in srgb, var(--tint-2) 22%, transparent) 100%),
+    var(--panel-sheen);
+  @variant sm {
+    background-image:
+      linear-gradient(90deg, color-mix(in srgb, var(--tint) 20%, transparent) 0, color-mix(in srgb, var(--tint) 5%, transparent) 38%, transparent 50%, color-mix(in srgb, var(--tint-2) 5%, transparent) 62%, color-mix(in srgb, var(--tint-2) 22%, transparent) 100%),
+      var(--panel-sheen);
+  }
+}
+
 /* トップの陣営ボタン */
 @utility panel-tint-left {
   background-image:
