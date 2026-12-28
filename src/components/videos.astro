@@ -1,0 +1,64 @@
+---
+import YouTube from '@/components/youtube.astro';
+
+// 関連動画の並び。1本ならそのまま出す。2本以上なら、大きな動画の下に小さな画像と題を並べ、
+// 選んだ動画に切り替える（Embla Carousel）。大きな動画も小さな画像の並びも、横に払って送れる
+// スクリプトが動かないときは小さな画像の並びを出さず、大きな動画を横にスクロールして見る
+interface Props {
+  videos: { id: string; title: string }[];
+}
+
+const { videos } = Astro.props;
+const many = videos.length > 1;
+---
+
+{
+  many ? (
+    <div data-videos role="group" aria-roledescription="カルーセル" aria-label="関連動画" class="mt-3.5">
+      <div data-videos-main class="-m-0.5 snap-x snap-mandatory overflow-x-auto p-0.5 data-ready:snap-none data-ready:overflow-hidden">
+        <div class="flex gap-4">
+          {videos.map((v, i) => (
+            <div role="group" aria-roledescription="スライド" aria-label={`${i + 1} / ${videos.length}`} class="min-w-0 flex-[0_0_100%] snap-center">
+              <YouTube {...v} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div data-videos-thumbs hidden class="mt-3.5 overflow-hidden">
+        <div class="flex gap-3 max-sm:gap-2.5">
+          {videos.map((v, i) => (
+            <button
+              type="button"
+              data-videos-thumb
+              aria-current={i === 0 ? 'true' : undefined}
+              class:list={[
+                'group block min-w-0 text-left text-mute transition-colors hover:text-hover aria-[current=true]:text-text',
+                'rounded-lg focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-hover',
+                // PC は3本までなら3つがちょうど並び、4本以上は4つ目の端が見える。スマホは2つと少し
+                videos.length > 3 ? 'flex-[0_0_calc((100%-1.875rem)/3.4)]' : 'flex-[0_0_calc((100%-1.5rem)/3)]',
+                'max-sm:flex-[0_0_42%]',
+              ]}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}
+                alt=""
+                width="320"
+                height="180"
+                loading="lazy"
+                decoding="async"
+                class="block aspect-video w-full rounded-lg border-3 border-edge bg-well object-cover transition-colors group-hover:border-hover group-aria-[current=true]:border-active"
+              />
+              <span class="mt-1.5 line-clamp-2 text-[13px] leading-normal font-bold">{v.title}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="mt-3.5">
+      <YouTube {...videos[0]} />
+    </div>
+  )
+}
+
+{many && <script src="@/scripts/videos.ts"></script>}
