@@ -29,7 +29,7 @@ bun run build
 ページごとに `├─ /roles/crewmate/agent/index.html` のような行が流れ、最後に次の2行が出れば成功です。
 
 ```text
-12:01:05 [build] 140 page(s) built in 8.20s
+12:01:05 [build] 145 page(s) built in 8.20s
 12:01:05 [build] Complete!
 ```
 

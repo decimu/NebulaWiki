@@ -85,7 +85,7 @@ import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
 | 7 | 能力の名前と説明 | `<Ability>` |
 | 8 | ボタンの名前と説明 | `<KeyItem>` |
 | 9 | Tips | `<Tips>` の中 |
-| 11 | 関連する役職（見出しと、並べる役職） | 上のほうの `related` |
+| 11 | 関連する役職（見出しと、並べる役職） | 上のほうの `related`。シェリフの2つの見出しは、どちらもここに書いてある |
 
 データから出ている部分は次のとおりです。ページのファイルには書いてありません。
 
@@ -95,6 +95,8 @@ import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
 | 図には無い | 概要（役職タイルや文中のリンクにカーソルを乗せると出る説明カードと、検索結果に出る短い説明） | `src/data/roles.json` の `doc` | 同上 |
 | 10 | 設定項目 | `src/data/options.json`（ツールで作る） | 同上 |
 | 5 | 能力グループ | `src/data/meta.ts` | [役職を足す](04-add-role.md) の「能力グループに入れる」 |
+| 図には無い | 関連する役職のうち、能力グループと同じ顔ぶれの見出し（「死体を消す役職」など。シェリフのページには無い） | `src/data/meta.ts`（グループに入っている役職から自動で出る） | 同上 |
+| 図の右上 | 背景に薄く出るイラスト（絵がある役職だけ） | `src/assets/illustrations/`（ツールで作る） | [本体の更新をデータに取り込む](03-sync-game.md) |
 | 4 | NEW、SNAPSHOT の目印（タグの並びに出る） | `src/data/roles.json` と `src/data/game-source.json`（ツールで作る。自動で付く） | [役職を足す](04-add-role.md) の「NEW の目印を確かめる」 |
 
 `roles.json` と `options.json` は、ツールが本体の内容から書き出すファイルです。手で直しても、次にツールを流したときに書き直されます。直したいときは 03 の手順で、元になるほうを直します。
@@ -193,7 +195,7 @@ import sheriffKillButton from '@/assets/buttons/sheriffKillButton.png';
 上の画面は、シェリフのページの `<RoleLink>` に、役職データに無い ID（`neutral/vanitiy`）を書いたときのものです。ヴァニティの正しい ID は `neutral/vanity` で、`i` が1つ多くなっています。
 
 - 赤い字（`unknown role: neutral/vanitiy`）がエラーの文です。「`neutral/vanitiy` という役職は知らない」という意味で、コロンのあとが、ページに書かれていた ID です。
-- その下の枠（`data/meta.ts:169:20`）は、エラーが見つかった場所です。ここには、ID が役職データにあるかを調べるコードが出ています。この行は正しく動いているので、`meta.ts` は直しません。
+- その下の枠（`data/meta.ts:202:20`）は、エラーが見つかった場所です。ここには、ID が役職データにあるかを調べるコードが出ています。この行は正しく動いているので、`meta.ts` は直しません。
 - 直すのは、いま編集しているページのファイルです。エディタで `neutral/vanitiy` を検索し、`neutral/vanity` に書き直して保存します。正しい ID は `src/data/roles.json` の `"id"` で確かめられます。
 
 エラーの画面とターミナルのログの読み方、直す場所のさがし方は、[エラーの読み方](errors.md) にまとめてあります。この章で起きやすいエラーは次のとおりです。

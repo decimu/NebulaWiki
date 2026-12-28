@@ -23,7 +23,7 @@
 | 4. 能力の解説を書く | 同上 |
 | 5. ボタン画像を取り出して、ボタンの説明を書く | 同上と `src/assets/buttons/sampleKillButton.png`（ツールが書き出す） |
 | 6. Tips を書く | 同上 |
-| 7. 関連する役職を書く | 同上と、相手の役職のページ |
+| 7. 関連する役職を書く | 同上と、同じ見出しを使っているページ |
 | 8. 能力グループに入れる | `src/data/meta.ts` |
 | 9. NEW の目印を確かめる | なし（自動で付く） |
 | 10. 検索の読みを足す（名前に漢字があるときだけ） | `src/data/search.ts` |
@@ -199,12 +199,23 @@
 
    ```astro
    related={[
-     { title: 'インポスター以外でキルできる役職', ids: ['crewmates/sheriff', 'neutral/jackal'] },
+     { title: 'インポスター以外でキルできる役職', ids: ['crewmates/sheriff', 'neutral/vanity', 'neutral/jackal', 'neutral/tyrant'] },
    ]}
    ```
 
+   いまあるページと同じ見出しを使うときは、並べる役職もそのページとそろえます。同じ見出しを使っているページは、次のコマンドでさがせます。
+
+   ```powershell
+   git grep -n "インポスター以外でキルできる役職" -- src/pages
+   ```
+
+   ```text
+   src/pages/roles/crewmate/sheriff.astro:16:    { title: 'インポスター以外でキルできる役職', ids: ['neutral/vanity', 'neutral/jackal', 'neutral/tyrant'] },
+   src/pages/roles/neutral/vanity.astro:15:    { title: 'インポスター以外でキルできる役職', ids: ['crewmates/sheriff', 'neutral/tyrant', 'neutral/jackal'] },
+   ```
+
 2. 保存して、ページの下の「関連する役職」に、見出しと役職のタイルが出ていれば成功です。
-3. 相手の役職のページ（上の例なら `crewmate/sheriff.astro` と `neutral/jackal.astro`）を開き、そちらの `related` の `ids` にも新しい役職の ID を足します。足さなくてもエラーにはなりませんが、相手のページから新しい役職へたどれません。
+3. 同じ見出しを使っているページ（上の例なら `crewmate/sheriff.astro` と `neutral/vanity.astro`）を開き、その見出しの `ids` にも新しい役職の ID（`'crewmates/sample'`）を足します。足さなくてもエラーにはなりませんが、相手のページから新しい役職へたどれません。
 
 ## 8. 能力グループに入れる
 
@@ -297,7 +308,7 @@ NEW と SNAPSHOT の目印は、役職が入った日と、取り込んだ本体
    最後に次の2行が出れば成功です。数字は例です。`page(s) built` の数は、足す前より、足した役職の数だけ増えます。
 
    ```text
-   [build] 141 page(s) built in 10.16s
+   [build] 146 page(s) built in 10.16s
    [build] Complete!
    ```
 
@@ -313,7 +324,7 @@ NEW と SNAPSHOT の目印は、役職が入った日と、取り込んだ本体
    modified:   src/data/meta.ts
    modified:   src/data/roles.json
    modified:   src/pages/roles/crewmate/sheriff.astro
-   modified:   src/pages/roles/neutral/jackal.astro
+   modified:   src/pages/roles/neutral/vanity.astro
 
    Untracked files:
            src/assets/buttons/sampleKillButton.png
@@ -343,7 +354,7 @@ import sampleKillButton from '@/assets/buttons/sampleKillButton.png';
 <RoleLayout
   id="crewmates/sample"
   related={[
-    { title: 'インポスター以外でキルできる役職', ids: ['crewmates/sheriff', 'neutral/jackal'] },
+    { title: 'インポスター以外でキルできる役職', ids: ['crewmates/sheriff', 'neutral/vanity', 'neutral/jackal', 'neutral/tyrant'] },
   ]}
 >
   <Fragment slot="intro">
@@ -428,6 +439,10 @@ import sampleKillButton from '@/assets/buttons/sampleKillButton.png';
 `win` が `""` のとき、クルーメイトとインポスターのページには陣営共通の勝利条件が出ます。第三陣営、モディファイア、幽霊役職のページには、勝利条件の枠が出ません。
 
 第三陣営のページでは、勝利条件の枠の背景が、陣営の色ではなく役職の色（`c`）になります。
+
+勝利条件の見出しの左のアイコンは、ふつうは陣営の紋章です。第三陣営のページと、`win` を書いたクルーメイト（いまはマッドメイトと、ジキルとハイド）のページでは、その役職のアイコンになります。
+
+ジキルとハイド（`crewmates/jekyllAndHyde`）のページだけは、勝利条件の枠を2つに分け（幅の広い画面では左右、スマホの幅では上下）、ジキルを青、ハイドを赤で出します。`win` の1行目をジキル、2行目をハイドとして読み、行の中の `: ` より前を名前、後ろを文にします。本体の更新でこの文の形が変わったときは、`src/layouts/role.astro` の `splitWin` を合わせて直します。
 
 アイコンの絵は、03 のツールが本体から取り出して、位置（`ix`、`iy`）を書き込みます。手で足しただけの役職には、その役職の絵がありません。`ix` と `iy` を `0` にしておくと、仮にエージェントの絵が出ます。
 

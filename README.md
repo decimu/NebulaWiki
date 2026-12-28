@@ -66,12 +66,12 @@ NebulaWiki/
 │   ├── layouts/            ページの共通の枠(ヘッダーとフッター、役職ページの骨組み)
 │   ├── components/         ページの部品
 │   ├── data/               役職データ(roles.json)、取り込んだ本体の版(game-source.json)、設定項目(options.json)、陣営と能力グループ(meta.ts)
-│   ├── assets/             画像(役職アイコン、能力の説明の画像、陣営の紋章、タグ)
+│   ├── assets/             画像(役職アイコン、背景のイラスト、能力の説明の画像、陣営の紋章、タグ)
 │   ├── scripts/            ブラウザで動くスクリプト(検索、説明カードなど)
 │   └── styles/             色と共通のスタイル(global.css)
 ├── public/                 そのまま公開されるファイル(favicon、SNS 用の画像)
 ├── templates/              役職ページのひな形(陣営ごとに1つ)。新しい役職のページは、これを複製して作ります
-├── tools/                  本体のソースから役職データ、アイコン、能力の説明の画像を作り直す Python スクリプト
+├── tools/                  本体のソースから役職データ、アイコン、背景のイラスト、能力の説明の画像を作り直す Python スクリプト
 ├── legacy/                 旧サイトのファイル。設定項目の説明の元として tools が読みます
 ├── docs/                   このマニュアル
 ├── .github/workflows/      公開の自動化(deploy.yml)と、能力の説明の画像の確認(check-images.yml)

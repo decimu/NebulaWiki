@@ -31,8 +31,8 @@ Web の知識は要りません。C や C# でコンパイルエラーを読ん�
 | --- | --- | --- | --- |
 | 1 | エラーの種類 | `Error` | 小さい赤い字です。`CompilerError` なら、タグの書き方の間違いです |
 | 2 | エラーの文 | `unknown role: neutral/vanitiy` | 何が起きたかです。最初にここを読みます |
-| 3 | 場所 | `data/meta.ts:169:20` | エラーが見つかったファイル、行、行の中の位置です。`ファイル:行:位置` の並びは、C のコンパイラと同じです |
-| 4 | コード | 169行目が赤い | 見つかった行と、その前後です |
+| 3 | 場所 | `data/meta.ts:202:20` | エラーが見つかったファイル、行、行の中の位置です。`ファイル:行:位置` の並びは、C のコンパイラと同じです |
+| 4 | コード | 202行目が赤い | 見つかった行と、その前後です |
 | 5 | Stack Trace | `Error: unknown role: …` から下 | そこに来るまでの呼び出しの順です。デバッガのバックトレースと同じものです |
 
 この画面は、手元のサーバー（`bun dev`）で見ているときだけ出ます。直して保存すると、数秒で元のページに戻ります。
@@ -57,7 +57,7 @@ Web の知識は要りません。C や C# でコンパイルエラーを読ん�
 
 エラーの文 `unknown role: neutral/vanitiy` は、「`neutral/vanitiy` という役職は知らない」という意味です。コロンのあとが、ページに書かれていた ID です。
 
-場所の `data/meta.ts:169:20` に出ているコードは、次の行です。
+場所の `data/meta.ts:202:20` に出ているコードは、次の行です。
 
 ```ts
 if (!role) throw new Error(`unknown role: ${id}`);
@@ -70,7 +70,7 @@ if (!role) throw new Error(`unknown role: ${id}`);
 ```text
 sheriff.astro の39行目        <RoleLink id="neutral/vanitiy" /> と書いた    … 間違えた所
   components/role-link.astro    受け取った ID を roleById に渡す
-    data/meta.ts の169行目      役職データに無いので、エラーを出して止める    … 見つかった所
+    data/meta.ts の202行目      役職データに無いので、エラーを出して止める    … 見つかった所
 ```
 
 `<RoleLink id="…" />` は、部品に ID を渡す書き方です。関数に引数を渡すのと同じです。C でいえば、ライブラリの関数に間違った引数を渡して、関数の中の `assert` で止まった状態です。止まった行はライブラリの中ですが、直すのは呼び出した側です。
@@ -149,7 +149,7 @@ C で `;` や `}` を忘れると、次の行や、もっと先の行でエラ�
 12:00:50 [200] /roles/crewmate/sheriff/ 156ms
 12:00:50 [ERROR] unknown role: neutral/vanitiy
   Stack trace:
-    at roleById (…\NebulaWiki\src\data\meta.ts:169:20)
+    at roleById (…\NebulaWiki\src\data\meta.ts:202:20)
     [...] See full stack trace in the browser, or rerun with --verbose.
 ```
 
@@ -157,7 +157,7 @@ C で `;` や `}` を忘れると、次の行や、もっと先の行でエラ�
 | --- | --- |
 | `[200] /roles/crewmate/sheriff/` | ブラウザがこのページを開いた、という記録です。エラーの直前に出ているこの行で、どのページかがわかります |
 | `[ERROR] …` | エラーの文です。画面の赤い字と同じです |
-| `at roleById (…:169:20)` | エラーが見つかった場所です。`at 関数の名前 (ファイル:行:位置)` の形です |
+| `at roleById (…:202:20)` | エラーが見つかった場所です。`at 関数の名前 (ファイル:行:位置)` の形です |
 | `[...] See full stack trace in the browser` | 続きは省かれています。全部はブラウザのエラーの画面の Stack Trace にあります |
 
 `…` は、clone したフォルダまでの道です。閉じタグの間違いのときは、`[ERROR]` のあとに `[CompilerError]` と付き、`at` の行にページのファイルと行（`…/sheriff.astro:41:6`）が出ます。
@@ -170,7 +170,7 @@ C で `;` や `}` を忘れると、次の行や、もっと先の行でエラ�
 
 ```text
 Error: unknown role: neutral/vanitiy
-    at roleById (…\src\data\meta.ts:169:20)
+    at roleById (…\src\data\meta.ts:202:20)
     at …\src\components\role-link.astro:3:1
     at AstroComponentInstance.role-link (…\node_modules\@astrojs\runtime\…)
     （このあと node_modules の行が続く）
@@ -190,7 +190,7 @@ Error: unknown role: neutral/vanitiy
 ```text
 19:12:13   ├─ /roles/crewmate/seer/index.html (+8ms)
 19:12:13   ├─ /roles/crewmate/sheriff/index.html19:12:13 [ERROR] Error: unknown role: neutral/vanitiy
-    at roleById (file:///…/NebulaWiki/dist/.prerender/chunks/meta_Bt5BLsbG.mjs:474:19)
+    at roleById (file:///…/NebulaWiki/dist/.prerender/chunks/meta_B0Mp8A0M.mjs:542:19)
     （at の行が続く）
 19:12:13 [ERROR] [build] Caught error rendering /roles/crewmate/sheriff: Error: unknown role: neutral/vanitiy
 unknown role: neutral/vanitiy
@@ -216,6 +216,7 @@ push したあとのビルドが失敗すると、リポジトリの「Actions�
 | エラーの文 | 意味 | 見る所と直し方 |
 | --- | --- | --- |
 | `unknown role: …` | 書いた ID の役職が、役職データに無い | ページの `id`、`related`、`<RoleLink>` の ID のつづりを、`src/data/roles.json` と見比べる（例1） |
+| `unknown related group: …` | `relatedGroups` に書いた能力グループのキーが無いか、そのグループに「関連する役職」の見出しが無い | ページの `relatedGroups` のキーを、`src/data/meta.ts` の `groupData` の行の1つ目と見比べる（[役職ページの部品](parts.md) の「RoleLayout」） |
 | `Expected corresponding JSX closing tag for '…'.` | 閉じタグ（`</p>` など）が無い | 場所に出た行から上へさかのぼって、閉じていないタグをさがす（例2） |
 | `… is not defined`（部品の名前のとき。`RoleLink is not defined` など） | その部品を読み込む import の行が無い | ファイルの先頭の `---` で挟まれた部分に、その部品の import の行を足す |
 | `… is not defined`（本文の言葉のとき） | 本文に `{誤射}` のように波かっこを書いた。波かっこの中は、プログラムとして読まれる | 全角の `｛` `｝` にするか、`&#123;` と `&#125;` と書く |
