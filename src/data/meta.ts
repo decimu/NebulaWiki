@@ -166,7 +166,7 @@ const groupData = [
     // ほかのどのグループにも入らない、その役職だけの能力を持つ役職
     label: 'その他',
     groups: [
-      ['unique', 'ユニーク', 'agent niceslip evilslip opportunist paparazzo plague disclosure extramission secret trilemma'],
+      ['unique', 'ユニーク', 'agent niceslip evilslip opportunist paparazzo plague disclosure extramission secret trilemma snitch'],
     ],
   },
 ];
