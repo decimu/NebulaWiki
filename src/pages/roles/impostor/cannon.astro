@@ -24,7 +24,7 @@ import cannonButton from '@/assets/buttons/cannonButton.png';
 
     <KeyList>
       <KeyItem name="マーク" icon={markButton}>その場に、空気砲を撃ちこむ着弾点をマークします。マークはほかのプレイヤーからは見えません。同時に置けるマークの数には上限があります。</KeyItem>
-      <KeyItem name="空気砲" icon={cannonButton}>専用のマップを開き、着弾点を指定して空気砲を撃ちます。</KeyItem>
+      <KeyItem name="空気砲" icon={cannonButton}>専用のマップを開き、着弾点を指定して空気砲を撃ちます。撃ちこんだ着弾点のマークは消えます。</KeyItem>
     </KeyList>
 
     <Tips>
@@ -32,6 +32,8 @@ import cannonButton from '@/assets/buttons/cannonButton.png';
       <p>マークはほかのプレイヤーから見えないので、人が集まりやすい場所にあらかじめ置いておけます。</p>
       <p>空気砲は専用のマップから撃つので、着弾点から離れた場所にいても使えます。</p>
       <p>「タスク中のプレイヤーを吹っ飛ばし可能」がオンの部屋では、タスクをしているプレイヤーも吹き飛ばせます。</p>
+      <p>着弾点のまわりにいれば、カノン自身も仲間のインポスターも吹き飛ばされます。</p>
+      <p>ベントの中にいるプレイヤーや、はしごや昇降機を使っているプレイヤーは吹き飛ばせません。</p>
     </Tips>
   </Section>
 </RoleLayout>
