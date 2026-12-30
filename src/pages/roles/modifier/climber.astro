@@ -1,0 +1,43 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import KeyItem from '@/components/key-item.astro';
+import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="modifiers/climber"
+  related={[
+    { title: '同じ能力を持つ役職', ids: ['crewmates/climber'] },
+    { title: '移動が得意な役職', ids: ['crewmates/climber', 'crewmates/comet', 'crewmates/niceSlip', 'crewmates/agent', 'impostors/evilSlip'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>フックショットを使って長距離を移動できるようになるモディファイアです。<br />自分の役職の能力に加えて、<RoleLink id="crewmates/climber" />と同じフックショットが使えます。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="フックショット">
+      <p>フックショットを遠くの壁に引っ掛けて、一気に大移動できます。</p>
+      <p>このモディファイアを持つプレイヤーは、フックショットを<b class="font-black">専用のパーク</b>として使います。フックショットはマウスカーソルの向きに飛びます。</p>
+      <p>設定は役職の<RoleLink id="crewmates/climber" />と共通です。</p>
+    </Ability>
+
+    <KeyList>
+      <KeyItem name="フックショット">画面の左側に表示されるフックショットのパークをクリックするか、パークの下に表示されているキーを押すと、フックショットを発射します。うまく壁に引っかかると、引っ掛けた地点まで引き寄せられます。</KeyItem>
+    </KeyList>
+
+    <Tips>
+      <p>エアシップの昇降機や船外、ザ・ファングルの崖など、開けた場所ではより遠くまでフックショットを飛ばせます。</p>
+      <p>向きを決めるのはキャラクターの向きではなくマウスカーソルです。クールダウンが明けているあいだは、カーソルの向きを示すガイドが表示されます。</p>
+      <p>壁に引っかからなかったときも、クールダウンは始まります。</p>
+      <p>フックショットはほかのプレイヤーからも見えます。「視界外のフックショットを視認可能」がオンの部屋では、視界の外からでも見えます。</p>
+      <p>ほかにパークを持っていなければ、フックショットのパークはパークアクション 1 のキー（既定は1）で使えます。</p>
+      <p>このモディファイアは、クルーメイト、インポスター、第三陣営のどの陣営の役職にも付けられます。ただし、役職の<RoleLink id="crewmates/climber" />には付きません。</p>
+      <p>このモディファイアは役職についてまわります。<RoleLink id="neutral/chainShifter" />に役職を入れ替えられたときは、役職と一緒に相手へ移ります。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

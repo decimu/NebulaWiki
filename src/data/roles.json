@@ -1667,5 +1667,35 @@
   "tags": [],
   "since": "Snapshot 25.09.13b",
   "added": "2025-09-13"
+ },
+ {
+  "id": "crewmates/snitch",
+  "f": "crew",
+  "jp": "スニッチ",
+  "en": "Snitch",
+  "bl": "チクってやるぜ！",
+  "doc": "タスクノルマを達成すると敵の位置が分かるクルーメイトです。",
+  "win": "",
+  "c": "#B8FB4F",
+  "ix": 240,
+  "iy": 1080,
+  "tags": [],
+  "since": "Snapshot 26.12.30a",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "modifiers/climber",
+  "f": "mod",
+  "jp": "クライマー",
+  "en": "Climber",
+  "bl": "掴め！勝利の頂",
+  "doc": "フックショットを使って長距離移動ができます。",
+  "win": "",
+  "c": "#56ABF6",
+  "ix": 360,
+  "iy": 0,
+  "tags": [],
+  "since": "Snapshot 26.12.30a",
+  "added": "2026-12-30"
  }
 ]

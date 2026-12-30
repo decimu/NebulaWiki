@@ -1,0 +1,41 @@
+---
+import RoleLayout from '@/layouts/role.astro';
+import Ability from '@/components/ability.astro';
+import RoleLink from '@/components/role-link.astro';
+import Section from '@/components/section.astro';
+import Tips from '@/components/tips.astro';
+---
+
+<RoleLayout
+  id="crewmates/snitch"
+  related={[
+    { title: 'タスクが鍵になる役職', ids: ['crewmates/agent', 'crewmates/doctor', 'crewmates/jekyllAndHyde', 'crewmates/spy'] },
+  ]}
+>
+  <Fragment slot="intro">
+    <p>タスクノルマを達成すると敵の位置が分かるクルーメイトです。<br />ただし、タスクが残りわずかになると、敵にもスニッチの存在を知られます。最後のタスクを終えるまで生き残りましょう。</p>
+  </Fragment>
+
+  <Section id="ability" title="能力の解説">
+    <Ability name="チクり魔の刺激的な毎日">
+      <p>自分のタスクノルマをすべてこなすと、タスクフェイズのあいだ<b class="font-black">スニッチ対象</b>の位置を確認できます。</p>
+      <p>スニッチ対象は「スニッチ対象」の設定で決まります。「非クルー」の部屋では、対象はインポスターと第三陣営の全員です。「キラー」の部屋では、対象はインポスター、<RoleLink id="neutral/jackal" />、<RoleLink id="neutral/sidekick" />、<RoleLink id="neutral/tyrant" />、<RoleLink id="neutral/havoc" />だけです。</p>
+      <p>「スニッチ対象の表示方法」が「ミニマップ」の部屋では、マップを開くと対象の位置が灰色のアイコンで表示されます。「矢印」の部屋では、対象のいる方向を指す白い矢印が表示されます。どちらの表示でも、相手が誰なのかまでは分かりません。</p>
+      <p>残りのタスクノルマが「存在が開示される残りタスクノルマ数」以下になると、生存しているスニッチ対象の画面に「スニッチがいるようだ！」と表示されます。</p>
+    </Ability>
+
+    <Tips>
+      <p>位置が分かるのは、生存している対象だけです。透明になっている相手、ベントの中にいる相手、<RoleLink id="impostors/hadar" />のように地底に潜っている相手は表示されません。</p>
+      <p>「矢印」の部屋では、矢印の位置は「スニッチ対象の表示オプション」の「矢印の位置更新間隔」ごとに更新されます。</p>
+      <p>スニッチが死亡すると、対象の位置は分からなくなります。死亡したあとにタスクを終えても、能力は使えません。</p>
+      <p>自分のタスクノルマが「存在が開示される残りタスクノルマ数」以下の部屋では、ゲームが始まった直後に存在を知られます。</p>
+      <p>「スニッチのプレイヤー名を変化」がオフの部屋では、存在を知られたあと、スニッチが生きているあいだは、会議が始まるたびに対象の会議画面にアイコンが出ます。アイコンにカーソルを乗せると「スニッチはまだ生きている。」と表示されます。</p>
+      <p>「スニッチのプレイヤー名を変化」がオンの部屋では、存在を知られたあと、対象の画面ではスニッチの名前がスニッチの色に変わり、誰がスニッチなのかまで知られます。</p>
+      <p>「スニッチを指す矢印」がオンの部屋では、存在を知られたあと、スニッチのいる方向を指す矢印が対象の画面に表示されます。矢印の位置は「スニッチ存在の開示オプション」の「矢印の位置更新間隔」ごとに更新されます。</p>
+      <p><RoleLink id="crewmates/madmate" />と<RoleLink id="crewmates/jekyllAndHyde" />は、スニッチ対象になりません。「マッドメイトにも存在を開示」がオンの部屋では、この2役職にも、スニッチの存在がスニッチ対象と同じように知らされます。</p>
+      <p>対象になるかどうかは役職で決まります。<RoleLink id="modifiers/lover" />のようなモディファイアが付いていても変わりません。</p>
+      <p>「タスクノルマ達成時にゲッサーを喪失」がオンの部屋では、タスクノルマを達成した時点で、スニッチが持っている<RoleLink id="modifiers/guesser" />が失われます。</p>
+      <p>位置が分かっても、相手が誰なのかは分かりません。表示された場所にいるプレイヤーを自分の目で確かめてから、会議で報告しましょう。</p>
+    </Tips>
+  </Section>
+</RoleLayout>

@@ -122,7 +122,7 @@ const groupData = [
   {
     label: '情報',
     groups: [
-      ['track', '位置を追跡する', 'nicetracker eviltracker bountyhunter avenger spectre scarlet', '位置を追跡する役職'],
+      ['track', '位置を追跡する', 'nicetracker eviltracker bountyhunter avenger spectre scarlet snitch', '位置を追跡する役職'],
       ['remote-watch', '遠隔で状況を把握する', 'jailer marionette echo ubiquitous doctor quack doppelganger nicetrapper', '離れた場所の状況がわかる役職'],
       ['investigate', '情報を集める', 'investigator collator oracle doctor psychic gambler eviltracker scarlet nicetrapper', '情報を集める役職'],
       ['guess', '役職を推察する', 'guesser niceguesser evilguesser nemesis snatcher', '役職を推察する役職'],
