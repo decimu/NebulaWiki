@@ -5,6 +5,7 @@ import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import RoleLink from '@/components/role-link.astro';
 import chainShiftButton from '@/assets/buttons/chainShiftButton.png';
 ---
 
@@ -22,15 +23,18 @@ import chainShiftButton from '@/assets/buttons/chainShiftButton.png';
     </Ability>
 
     <KeyList>
-      <KeyItem name="シフト" icon={chainShiftButton}>プレイヤーにシフトを仕掛けます。仕掛けられる相手は次の会議までに1人だけです。</KeyItem>
+      <KeyItem name="シフト" icon={chainShiftButton}>プレイヤーにシフトを仕掛けます。仕掛けられる相手は次の会議までに1人だけです。仕掛けた相手のアイコンは、会議が始まるまでボタンに表示されます。</KeyItem>
     </KeyList>
 
     <Tips>
       <p>会議が始まった時点でチェインシフターが生存していれば、そのあとに死亡しても役職は入れ替わります。ただし、推察に失敗して死亡したときは入れ替わりません。</p>
       <p>会議と追放が終わった時点で相手が死亡していると、役職は入れ替わりません。その会議で追放されそうな相手は避けましょう。</p>
-      <p>クルーメイトのタスクが残っている相手と入れ替わると、残っているタスクも引き継ぎます。</p>
+      <p>クルーメイトのタスクが残っている相手と入れ替わると、相手の残りと同じ数のタスクを受け取ります。</p>
       <p>シフトされた相手はチェインシフターになります。その相手も別の誰かにシフトを仕掛けられます。</p>
       <p>相手の役職を引き継いだあとは、その役職の勝利条件で戦うことになります。引き継いでから勝てそうな役職かどうかを考えて、相手を選びましょう。</p>
+      <p>会議が始まった時点で相手もチェインシフターだったときは、役職は入れ替わりません。</p>
+      <p>チェインシフターが2人以上いて同じ相手にシフトを仕掛けたときは、先に仕掛けた1人だけが入れ替わります。</p>
+      <p><RoleLink id="modifiers/guesser" />、<RoleLink id="modifiers/jailer" />、<RoleLink id="modifiers/nighty" />のように役職についてまわるモディファイアは、役職と一緒に相手へ移ります。<RoleLink id="modifiers/lover" />などそのほかのモディファイアは、元のプレイヤーに残ります。</p>
     </Tips>
   </Section>
 </RoleLayout>

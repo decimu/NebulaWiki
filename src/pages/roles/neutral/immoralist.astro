@@ -27,17 +27,19 @@ import immoralistSuicideButton from '@/assets/buttons/immoralistSuicideButton.pn
     </Ability>
 
     <KeyList>
-      <KeyItem name="奉納" icon={immoralistAliveButton}>生きているあいだは、空の皿にお揚げを奉納できます。空の皿のそばでボタンを押し、その場で少し待つとお揚げが現れます。</KeyItem>
-      <KeyItem name="消去" icon={immoralistDeadButton}>死亡したあとは、皿に載ったお揚げを消し去れます。お揚げを消しすぎると、妖狐が飢えやすくなります。</KeyItem>
-      <KeyItem name="自決" icon={immoralistSuicideButton}>「自決可能」がオンの部屋では、好きなときに自決できます。</KeyItem>
+      <KeyItem name="奉納" icon={immoralistAliveButton}>生きているあいだは、空の皿にお揚げを奉納できます。空の皿のそばでボタンを押し、その場で少し待つとお揚げが現れます。壁を挟んだ皿には奉納できません。待っているあいだに皿から離れると中断されます。</KeyItem>
+      <KeyItem name="消去" icon={immoralistDeadButton}>死亡したあとは皿に載ったお揚げを消し去れます。消去にクールダウンはありません。お揚げを消しすぎると、妖狐が飢えやすくなります。</KeyItem>
+      <KeyItem name="自決" icon={immoralistSuicideButton}>「自決可能」がオンの部屋では、タスクフェイズ中の好きなときに自決できます。</KeyItem>
     </KeyList>
 
     <Tips>
-      <p>背徳者はインポスターと同じ視界を持ちます。</p>
-      <p>「キルフラッシュの表示」がオンの部屋では、誰かがキルされたときに画面が光ります。</p>
+      <p>背徳者はインポスターと同じ視界を持ち、停電の影響も受けません。</p>
+      <p>「キルフラッシュの表示」がオンの部屋では、誰かがキルされたときに画面が光ります。会議中の死亡では光りません。</p>
       <p>「マップ上でのお揚げの表示」がオンの部屋では、マップを開くとお揚げの皿の場所を確かめられます。</p>
       <p>妖狐がこれから通る場所の皿に奉納しておくと、妖狐はお揚げを探しまわらずに済みます。</p>
       <p>死亡したあとにお揚げを消すと、お揚げの減り方から妖狐を探すプレイヤーを混乱させられます。お揚げを消せるのは妖狐が生きているあいだだけです。</p>
+      <p>妖狐と仲間の子狐、背徳者は、お互いの名前が妖狐の色で表示されます。</p>
+      <p>背徳者はお揚げを食べられません。</p>
     </Tips>
   </Section>
 </RoleLayout>

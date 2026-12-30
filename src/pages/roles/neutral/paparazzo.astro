@@ -5,6 +5,7 @@ import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import RoleLink from '@/components/role-link.astro';
 import cameraButton from '@/assets/buttons/cameraButton.png';
 ---
 
@@ -20,7 +21,7 @@ import cameraButton from '@/assets/buttons/cameraButton.png';
 
   <Section id="ability" title="能力の解説">
     <Ability name="激震を呼ぶスクープ">
-      <p>タスクフェイズ中は画面にファインダーが現れ、写真を撮影できます。撮影した写真は画面の左下にストックされます。誰も写っていない写真は破棄されます。</p>
+      <p>タスクフェイズ中は画面にファインダーが現れ、写真を撮影できます。ファインダーはマウスカーソルのある方向へ動き、撮影のクールダウンが明けると現れます。撮影した写真は画面の左下にストックされます。誰も写っていない写真は破棄されます。</p>
       <p>会議中に写真をクリックすると、その写真を全員に開示できます。砂時計のタイマーが時間切れになると、その会議では写真を開示できなくなります。</p>
     </Ability>
 
@@ -35,7 +36,12 @@ import cameraButton from '@/assets/buttons/cameraButton.png';
       <p>透明になっているプレイヤーと死亡したプレイヤーは、写真に写っても人数に数えられません。開示のときに数えられるのもその時点で生存しているプレイヤーだけです。</p>
       <p>写真を開示できるのは、会議が始まってから20秒のあいだに1枚だけです。開示する写真は会議が始まる前に決めておきましょう。</p>
       <p>勝利には、開示した写真の枚数も「勝利に必要な開示済み写真枚数」に届いている必要があります。</p>
-      <p>すでに開示したプレイヤーしか写っていない写真は、会議が始まるときに破棄されます。</p>
+      <p>すでに開示したプレイヤーしか写っていない写真は、撮ったときに破棄されます。ストックした写真も、写っているのが開示済みのプレイヤーか死亡したプレイヤーだけになると、会議の前後に破棄されます。</p>
+      <p>写ったかどうかは撮った瞬間にファインダーの枠の中にいたかどうかで決まります。壁の陰にいて写真では見えないプレイヤーも、枠の中にいれば人数に数えられます。</p>
+      <p>ベントの中にいるプレイヤーとパパラッチ自身は、人数に数えられません。</p>
+      <p>必要な人数と枚数に届いても、勝利が決まるのは会議が終わったあとです。その会議で追放されると勝利できません。</p>
+      <p><RoleLink id="crewmates/justice" />が開いた会議では、写真を開示できません。</p>
+      <p>撮影した人数と開示した人数は、タスク一覧で確かめられます。</p>
     </Tips>
   </Section>
 </RoleLayout>
