@@ -22,6 +22,7 @@ import collatorSampleButton from '@/assets/buttons/collatorSampleButton.png';
       <p>検査では2つの異なるサンプルを照合します。結果は<b class="font-black">適合</b>と<b class="font-black">不適合</b>の2通りで、採取元の2人が<b class="font-black">同じ陣営</b>なら適合します。陣営はサンプルを採取した時点のもので判定されます。</p>
       <p>「選択式の照合」がオフの部屋では、タスクフェイズ中に2つのサンプルを採取すると、会議のときに画面の上のほうに検査結果の通知が出ます。</p>
       <p>「選択式の照合」がオンの部屋では、2つ以上のサンプルを採取しておくと、会議のときにサンプルを2つ選んで検査を始められます。結果は画面の上のほうに出る通知からすぐに確認できます。</p>
+      <p>照合できる回数には試合を通しての上限があり、使い切るとサンプルも採取できなくなります。「選択式の照合」がオンの部屋では、1回の会議で照合できる回数にも上限があります。</p>
     </Ability>
 
     <KeyList>
@@ -31,6 +32,7 @@ import collatorSampleButton from '@/assets/buttons/collatorSampleButton.png';
 
     <Tips>
       <p>不適合が出ても、どちらが敵なのかまではわかりません。3人目のサンプルとも照合して、少しずつ絞り込みましょう。</p>
+      <p>会議で照合しなかったサンプルは、次のタスクフェイズが始まると無くなります。「選択式の照合」と「会議を跨いだ未使用サンプルの持越し」が両方オンの部屋でだけ、次の会議に持ち越せます。</p>
       <p>適合は「2人ともクルーメイト」とは限りません。インポスター同士でも適合します。「第三陣営の厳密な区別」がオフの部屋では、第三陣営同士も常に適合します。</p>
       <p><RoleLink id="crewmates/madmate" />のサンプルがインポスターとクルーメイトのどちらと適合するかは、設定で変わります。試合の前に確かめておきましょう。</p>
       <p>この役職は<a href="https://github.com/SuperNewRoles/SuperNewRoles" class="underline underline-offset-3 transition-colors hover:text-hover">SuperNewRoles</a>とのコラボ役職です（元の役職は「臨床検査技師」）。</p>
