@@ -21,14 +21,14 @@ import decoySwapButton from '@/assets/buttons/decoySwapButton.png';
   <Section id="ability" title="能力の解説">
     <Ability name="マリオネット人形">
       <p>その場に人形を設置できます。人形の見た目は設定で決まり、マネキンか、マリオネット本人と同じ見た目になります。</p>
-      <p>人形には有効時間があり、時間が過ぎるとなくなります。</p>
+      <p>人形には有効時間があり、時間が過ぎるとなくなります。一度に置ける人形は1体です。</p>
     </Ability>
 
     <KeyList>
-      <KeyItem name="設置" icon={decoyButton}>その場に人形を設置します。</KeyItem>
-      <KeyItem name="破壊" icon={decoyDestroyButton}>人形を撤去します。</KeyItem>
+      <KeyItem name="設置" icon={decoyButton}>その場に人形を設置します。設置すると、スワップのクールダウンも始まります。</KeyItem>
+      <KeyItem name="破壊" icon={decoyDestroyButton}>人形を撤去します。人形がなくなると、設置のクールダウンが始まります。</KeyItem>
       <KeyItem name="監視" icon={decoyMonitorButton}>人形とマリオネット自身のあいだで視点を切り替えます。人形を監視しているあいだ、自分はその場で硬直します。</KeyItem>
-      <KeyItem name="スワップ" icon={decoySwapButton}>人形と自分の位置を入れ替えます。</KeyItem>
+      <KeyItem name="スワップ" icon={decoySwapButton}>人形と自分の位置を入れ替えます。人形を監視している最中にも使え、スワップすると視点は自分に戻ります。</KeyItem>
       <KeyItem name="矢印">マリオネットには人形の位置を指す矢印が見えます。</KeyItem>
     </KeyList>
 
@@ -37,8 +37,9 @@ import decoySwapButton from '@/assets/buttons/decoySwapButton.png';
       <p>人形を置いてから離れた場所でキルし、スワップで人形の場所へ戻れば、現場から一瞬で離れられます。</p>
       <p>人形の視点で、近くに人がいないかを確かめてからスワップしましょう。入れ替わる瞬間を見られると、言い逃れができません。</p>
       <p>人形を監視しているあいだは動けません。自分のまわりに人が来ない場所で監視しましょう。</p>
-      <p>人形の見た目が「プレイヤー」の部屋では、人形を置いた場所にマリオネットがいるように見せかけられます。</p>
-      <p>監視とスワップは同じキーに割り当てられています。キーで発動するのは片方だけで、どちらにするかは切り替えアクションキー（既定は左Shift）で切り替えます。</p>
+      <p>人形の見た目が「プレイヤー」の部屋では、人形を置いた場所にマリオネットがいるように見せかけられます。「人形の見た目を固定」がオンなら、置いたあとに自分の見た目が変わっても、人形の見た目は変わりません。</p>
+      <p>「プレイヤー」の人形はキルされそうになると煙になって消えます。マリオネット本人は死亡しません。</p>
+      <p>監視とスワップは同じキーに割り当てられています。キーで発動するのは片方だけです。はじめはスワップで、切り替えアクションキー（既定は左Shift）を押すと入れ替わります。</p>
     </Tips>
   </Section>
 </RoleLayout>

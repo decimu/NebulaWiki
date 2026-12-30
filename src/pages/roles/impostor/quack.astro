@@ -25,10 +25,12 @@ import impostorVitalsButton from '@/assets/buttons/impostorVitalsButton.png';
     </Ability>
 
     <KeyList>
-      <KeyItem name="バイタル" icon={impostorVitalsButton}>バイタルを開きます。</KeyItem>
+      <KeyItem name="バイタル" icon={impostorVitalsButton}>バイタルを開きます。クールダウンはありません。死亡と表示されているプレイヤーの欄には通報ボタンが出て、押すとその死体を通報します。</KeyItem>
     </KeyList>
 
     <Tips>
+        <p>通報できるのは、死体がマップに残っているプレイヤーだけです。死体が消されたプレイヤーや追放されたプレイヤーは、バイタルで切断と同じ表示になり、通報ボタンは出ません。</p>
+        <p>通信妨害のあいだはバイタルに何も表示されず、通報もできません。</p>
       <p>キルしたあとに現場から十分に離れてから通報すれば、自分で会議を始めつつアリバイをつくれます。</p>
       <p>仲間がキルした死体も通報できます。仲間が現場を離れたのを見計らって通報しましょう。</p>
       <p>バイタルで、誰が死亡しているかをいつでも確かめられます。自分や仲間のほかに、キルをした誰かがいることにも気づけます。</p>
