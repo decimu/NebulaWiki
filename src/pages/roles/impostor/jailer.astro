@@ -5,6 +5,7 @@ import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import RoleLink from '@/components/role-link.astro';
 import minimapCrewmate from '@/assets/buttons/documentsMinimapCrewmate.png';
 ---
 
@@ -20,7 +21,7 @@ import minimapCrewmate from '@/assets/buttons/documentsMinimapCrewmate.png';
 
   <Section id="ability" title="能力の解説">
     <Ability name="獄卒の逃れられぬ目">
-      <p>ジェイラーはアドミン端末のある場所まで行かなくても、いつでもアドミン情報を確認できます。</p>
+      <p>ジェイラーはアドミン端末のある場所まで行かなくても、いつでもアドミン情報を確認できます。ミニマップかサボタージュマップを開くと、アドミン情報が重ねて表示されます。</p>
       <p>「アドミンマップを開きながらの移動」がオンの部屋では、歩きながら確認できます。オフの部屋ではアドミンを見ているあいだは移動できません。</p>
       <p>「継承ジェイラー」がオンの部屋では、ジェイラーが死亡したとき、この能力が生存している仲間のインポスターに継承されます。能力を継承しても、仲間の役職はそのまま残ります。</p>
     </Ability>
@@ -31,9 +32,12 @@ import minimapCrewmate from '@/assets/buttons/documentsMinimapCrewmate.png';
 
     <Tips>
       <p>ゲームの設定にかかわらず、ジェイラーのアドミンでは死体も人数に数えられます。</p>
+        <p>マップを開いているあいだは、「表示切替」ボタンでアドミンの表示とタスクの表示を切り替えられます。</p>
+        <p>ジェイラーのアドミンは通信妨害のあいだも使えます。</p>
+        <p>「アドミン上でのインポスターの識別」がオンの部屋では、<RoleLink id="crewmates/spy" />も赤色で表示されます。</p>
       <p>アドミンで、ひとりでいるクルーメイトを探しましょう。まわりに誰もいない部屋を狙えば、目撃されずにキルできます。</p>
       <p>キルしたあとは現場に近づいてくるプレイヤーがいないかを確かめられます。</p>
-      <p>「会議中のアドミンの使用」がオンの部屋では、会議中にもアドミンを確認できます。</p>
+      <p>「会議中のアドミンの使用」がオンの部屋では、会議中にもアドミンを確認できます。会議中のアドミンには、会議が始まる直前に生存者がいた場所が表示され、死体は数えられません。</p>
     </Tips>
   </Section>
 </RoleLayout>
