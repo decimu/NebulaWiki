@@ -20,10 +20,11 @@ import rokurokubiResetButton from '@/assets/buttons/rokurokubiResetButton.png';
     <Ability name="妖怪ろくろ首">
       <p>首を長く伸ばして、伸ばした首の先にいるプレイヤーをキルできます。首は壁をまたいで伸ばせます。</p>
       <p>首が伸びる速さと、伸ばせる長さの上限は設定で決まります。</p>
+      <p>首を伸ばせるのは、キルクールダウンが明けているときだけです。キルできるのは、首を1回伸ばすごとに1人です。</p>
     </Ability>
 
     <KeyList>
-      <KeyItem name="ろくろ首" icon={rokurokubiButton}>首を伸ばします。切り替えアクションキーを押しているあいだ、首が伸びるのを一時停止できます。</KeyItem>
+      <KeyItem name="ろくろ首" icon={rokurokubiButton}>首を伸ばします。首はボタンを押したときにマウスカーソルがある方向へ伸びます。伸ばしているあいだ、視点は頭の位置に移ります。切り替えアクションキー（既定は左Shift）を押しているあいだは、首が伸びるのを一時停止できます。</KeyItem>
       <KeyItem name="収縮" icon={rokurokubiResetButton}>収縮ボタンを押すか、キルすると、首の長さが元に戻ります。</KeyItem>
     </KeyList>
 

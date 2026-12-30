@@ -3,6 +3,7 @@ import RoleLayout from '@/layouts/role.astro';
 import Ability from '@/components/ability.astro';
 import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
+import RoleLink from '@/components/role-link.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
 import havocDevourButton from '@/assets/buttons/havocDevourButton.png';
@@ -38,6 +39,9 @@ import havocButton from '@/assets/buttons/havocButton.png';
       <p>遠吠えは全員に聞こえます。ハボックが生きていることは、遠吠えのたびにまわりに伝わります。</p>
       <p>死体を食い荒らせる回数には上限があります。上限まで食い荒らすと、能力は最大まで強化されます。</p>
       <p>遠吠えの音は、ハボックの近くでははっきりと、遠くではぼやけて聞こえます。はっきり聞こえる範囲は設定で決まります。</p>
+      <p>食い荒らせる死体がある方向は、矢印で示されます。</p>
+      <p>遠吠えを使った直後は、ハボック自身も少しのあいだ動けません。</p>
+      <p><RoleLink id="impostors/viper" />が溶かしている途中の死体は食い荒らせません。</p>
     </Tips>
   </Section>
 </RoleLayout>
