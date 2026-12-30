@@ -22,8 +22,8 @@ import lanternButton from '@/assets/buttons/lanternButton.png';
     </Ability>
 
     <KeyList>
-      <KeyItem name="設置" icon={lanternPlaceButton}>ランタンを設置します。すべてのランタンを設置するとこのボタンは消え、会議を挟んだあとに、下のランタンボタンを使えるようになります。</KeyItem>
-      <KeyItem name="ランタン" icon={lanternButton}>ランタンを点灯させます。効果時間が終わると、ランタンは消灯します。</KeyItem>
+      <KeyItem name="設置" icon={lanternPlaceButton}>ランタンを設置します。すべてのランタンを設置するとこのボタンは消え、会議を挟んだあとに、下のランタンボタンを使えるようになります。それまで、設置したランタンはほかのプレイヤーには見えません。</KeyItem>
+      <KeyItem name="ランタン" icon={lanternButton}>設置したすべてのランタンを同時に点灯させます。効果時間が終わると、ランタンは消灯します。クールダウンが明ければ、何度でも点灯できます。</KeyItem>
     </KeyList>
 
     <Tips>
