@@ -5,6 +5,7 @@ import KeyItem from '@/components/key-item.astro';
 import KeyList from '@/components/key-list.astro';
 import Section from '@/components/section.astro';
 import Tips from '@/components/tips.astro';
+import RoleLink from '@/components/role-link.astro';
 import blindTrapButton from '@/assets/buttons/blindTrapButton.png';
 ---
 
@@ -25,7 +26,7 @@ import blindTrapButton from '@/assets/buttons/blindTrapButton.png';
     </Ability>
 
     <KeyList>
-      <KeyItem name="設置" icon={blindTrapButton}>その場におやすみボムを設置します。おやすみボムは全インポスターが視認できます。</KeyItem>
+      <KeyItem name="設置" icon={blindTrapButton}>その場におやすみボムを設置します。おやすみボムは全インポスターが視認できます。インポスター以外のプレイヤーには見えません。</KeyItem>
     </KeyList>
 
     <Tips>
@@ -33,6 +34,10 @@ import blindTrapButton from '@/assets/buttons/blindTrapButton.png';
       <p>視界が制限される時間は「視界縮小の効果時間」、ボムが反応する範囲は「おやすみボムの当たり判定」で決まります。</p>
       <p>通路の曲がり角やタスクの前のように、プレイヤーが通る場所に置くと踏ませやすくなります。</p>
       <p>視界が狭くなったプレイヤーは、近くで起きたキルに気づきにくくなります。キルを狙う場所の手前に置いておきましょう。</p>
+      <p>ボムを踏むと、視界は通常の10分の1まで一気に狭くなります。</p>
+      <p>設置のボタンはサイドキックアクションキー（既定はX）に割り当てられています。</p>
+      <p>ボムは有効時間のあいだ残るので、クールダウンが明けるたびに置けば、同時に何個も仕掛けておけます。</p>
+      <p>このモディファイアは役職についてまわります。<RoleLink id="neutral/chainShifter" />に役職を入れ替えられたときは、役職と一緒に相手へ移ります。</p>
     </Tips>
   </Section>
 </RoleLayout>
